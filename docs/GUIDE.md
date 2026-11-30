@@ -239,6 +239,12 @@ Anyone can make a Big Picture of their own as a plugin, and you can use it in pl
 
 Want to make one? See [Make a Big Picture](PLUGINS.md#make-a-big-picture).
 
+### Big Picture from another app
+
+A separate app can be your Big Picture too, the way Mirmire Cartouche is: a 3D front end made in a game engine, for instance. Install the app, and it appears under **Settings › Layout › Big Picture style** by its own name. The first time you pick it, Mirmire lists what it will share with it (your games and their art, your console icons, your RetroAchievements name and points, and the ability to start games) and asks. Mirmire still starts every game, so saves, downloads, play time and achievements work as usual, and brings the app back when the game ends. Leaving the app leaves Big Picture.
+
+An app isn't sandboxed the way a plugin is, so only share with apps you trust. Making one: [Make a Big Picture app](BRIDGE.md).
+
 ### Big Picture in 3D (Mirmire Cartouche)
 
 [Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche) is a separate, free and open-source app built on [Cartouche](https://github.com/Hakimba/cartouche) by Hakimba. It turns Big Picture into a 3D home: your consoles as 3D models, your games as their discs, cartridges and UMDs with Mirmire's box art as their labels.

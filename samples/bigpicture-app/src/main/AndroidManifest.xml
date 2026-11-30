@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lets this app ask Mirmire to start a game or open one of its screens. -->
+    <uses-permission android:name="com.mirmire.permission.PLAY_GAMES" />
+
+    <!-- So it can send those requests to Mirmire (Android 11 and newer hide other apps by default). -->
+    <queries>
+        <package android:name="com.mirmire" />
+    </queries>
+
+    <application android:label="Plain List" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <!-- This is what makes it a Big Picture: Mirmire lists every app with an activity for this action under
+             Settings › Layout › Big Picture style, and opens that activity with a grant on the library. -->
+        <activity android:name=".BigPictureActivity" android:exported="true" android:screenOrientation="sensorLandscape">
+            <intent-filter>
+                <action android:name="com.mirmire.action.BIG_PICTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

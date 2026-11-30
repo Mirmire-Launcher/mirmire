@@ -1,0 +1,31 @@
+; A starter for a Mirmire Big Picture made in Godot. See README.md.
+config_version=5
+
+[application]
+
+config/name="Cover Row"
+config/description="A Mirmire Big Picture: your games as a row of covers."
+run/main_scene="res://main.tscn"
+config/icon="res://icon.svg"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+
+Mirmire="*res://addons/mirmire_bridge/mirmire.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/mirmire_bridge/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
