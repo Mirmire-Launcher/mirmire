@@ -1,15 +1,20 @@
-# Make widget plugins
+# Make plugins
 
-A **widget plugin** adds a widget to Mirmire's Home page: a pet, a clock, a quote of the day, a game picker, anything you can draw in a small web page. Plugins are ZIP files you import like a theme or an icon pack, so you can share them with anyone.
+A plugin is a small web page that Mirmire runs. There are two kinds:
 
-The easiest way to make one is the **Plugin** mode of **[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/)**. Pick a template, edit the code, and see it live on a copy of the Home page, with sample games and achievements. Then press **Download ZIP**.
+- A **widget plugin** adds a widget to Mirmire's Home page: a pet, a clock, a quote of the day, a game picker, anything you can draw in a small web page.
+- A **Big Picture plugin** is a whole [Big Picture](GUIDE.md#big-picture) of your own: it fills the screen, is driven by a controller, and is chosen in **Settings › Layout › Big Picture style** next to Mirmire's own styles. See [Make a Big Picture](#make-a-big-picture).
+
+Plugins are ZIP files you import like a theme or an icon pack, so you can share them with anyone.
+
+The easiest way to make one is the **Plugin** mode of **[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/)**. Pick a template, edit the code, and see it live on a copy of the Home page (or, for a Big Picture, full screen with your keyboard as the controller), with sample games and achievements. Then press **Download ZIP**.
 
 ## What's in a plugin
 
 ```
 my-plugin.zip
 ├── plugin.json     what it is, its sizes and its permissions
-├── index.html      the widget itself
+├── index.html      the widget (or the Big Picture) itself
 └── ...             any images, fonts, scripts or styles it uses
 ```
 
@@ -41,9 +46,10 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `sizes` | The sizes your widget can be: `small` (1×1), `wide` (2×1), `medium` (2×2) and `large` (4×2). |
 | `defaultSize` | The size it starts at. One of `sizes`. |
 | `permissions` | What else it may do: `internet`, `library`, `achievements` and `ai`. Leave it empty if it needs none. |
+| `kind` | Optional. `"widget"` (the default) or `"bigpicture"` for a [Big Picture](#make-a-big-picture). A Big Picture has no `sizes` or `defaultSize`, and needs `"api": 4`. |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Permissions
@@ -54,7 +60,7 @@ Players see a plugin's permissions before they install it, so ask only for what 
 |---|---|
 | *(none)* | Drawing itself, reacting to being selected, and keeping up to 64 KB of its own data. |
 | `internet` | Loading images and data from the web. Without it, every request outside the plugin's own files is blocked. With it, web requests go through Mirmire: they're cached, so what the plugin loaded once also works offline, and any site can be read with `fetch()`, whatever its CORS settings. |
-| `library` | `mirmire.games.recent()`, `all()` and `open(id)`. |
+| `library` | `mirmire.games.recent()`, `all()`, `get(id)`, `open(id)` and `play(id)`, each game's artwork with `mirmire.games.art()`, and the consoles with `mirmire.systems`. A Big Picture can also mark favorites. |
 | `achievements` | `mirmire.achievements()`: RetroAchievements points, rank, this week's unlocks and the streak. |
 | `ai` | `mirmire.ai`: short lines from an AI model the player sets up, about a game or their collection. See [AI](#ai). |
 
@@ -63,8 +69,8 @@ Players see a plugin's permissions before they install it, so ask only for what 
 Mirmire adds `window.mirmire` before your own scripts run.
 
 ```js
-mirmire.version        // 2
-mirmire.size           // "small", "wide", "medium" or "large"; "settings" on the options page
+mirmire.version        // 4
+mirmire.size           // "small", "wide", "medium" or "large"; "settings" on the options page; "bigpicture" for a Big Picture
 mirmire.theme          // { dark: true, colors: { primary: "#F5B54A", surface: "#1C1B22", ... } }
 
 mirmire.storage.get("key")          // a string, or null
@@ -76,6 +82,16 @@ mirmire.games.playing()  // the game being played right now (launched from Mirmi
                          // screen your widget stays visible while it runs
 mirmire.games.all()      // every visible game (up to 5,000)
 mirmire.games.open(id)   // opens that game's page
+mirmire.games.get(id)    // one game with its details (see below), or null
+mirmire.games.play(id)   // starts the game, as pressing A on it does; one that isn't on the device opens its page instead
+mirmire.games.art(id, "box", 300)
+                         // an address for the game's artwork, to use as an <img> src or a CSS background. Kinds: "box",
+                         // "box3d", "screenshot", "title", "mix", "cart", "fanart" and "marquee" (its logo). The last
+                         // argument is the largest side in pixels (48 to 1920; 480 when left out). Mirmire answers it
+                         // from wherever the artwork is kept, so it needs no "internet" permission. Each kind but
+                         // "marquee" falls back to another picture of the game; a game with none answers 404
+mirmire.systems.all()    // consoles that have games: [{ id: "snes", name: "Super Nintendo", games: 42, onDevice: 7 }]
+mirmire.systems.icon("snes", 300)   // an address for the console's icon, from the player's theme or icon pack
 
 mirmire.bubble("Hi!", { ms: 3000, ai: false, x: 0.5 })
                        // a speech bubble Mirmire draws just above the widget, so it isn't cut off at the edges;
@@ -98,7 +114,9 @@ A game looks like this:
   "cover": "https://...", "favorite": false, "lastPlayed": 1731580000000, "playTimeMinutes": 95, "onDevice": true }
 ```
 
-`cover` is a web address; showing it needs the `internet` permission too.
+`cover` is a web address; showing it needs the `internet` permission too. `mirmire.games.art(id)` doesn't, and also works for artwork kept on the player's own storage, so prefer it.
+
+From API 4, games in a list also have `added` (when the game joined the library), `genre`, `rating` (0 to 5; 0 when unknown) and `status` (`"want_to_play"`, `"playing"`, `"completed"`, or empty). `mirmire.games.get(id)` adds what's too long for a list: `description`, `developer`, `publisher`, `released`, `players`, `playCount`, and `achievements` and `achievementsEarned` (RetroAchievements).
 
 ### AI
 
@@ -148,6 +166,10 @@ window.addEventListener("mirmire:select", () => feed());
 
 // The player switched themes. mirmire.theme has the new colors.
 window.addEventListener("mirmire:theme", () => redraw());
+
+// The library changed: new games, a favorite, a finished download, a game just played. Ask for the lists again.
+// Sent to a Big Picture.
+window.addEventListener("mirmire:library", () => reload());
 ```
 
 ### Theme colors
@@ -169,6 +191,85 @@ Add `"settings": "settings.html"` to `plugin.json` and a `settings.html` next to
 
 Theme Studio previews the widget page only; add an options page (or other pages you open with `mirmire.openPage`) to the ZIP by hand. In the preview, `mirmire.ai` gives sample answers, `mirmire.bubble` shows along the top, and `mirmire.games.playing()` returns the first sample game.
 
+## Make a Big Picture
+
+A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall) in the catalog is a complete one in a single readable file, and Theme Studio's **New Big Picture** starts from it.
+
+```json
+{
+  "id": "game-wall",
+  "name": "Game Wall",
+  "author": "Your name",
+  "version": 1,
+  "description": "A Big Picture that is one wall of covers.",
+  "kind": "bigpicture",
+  "entry": "index.html",
+  "permissions": ["library"],
+  "api": 4
+}
+```
+
+Your page fills the screen, inside the camera cutout and system bars. The page background is transparent, so the player's theme wallpaper shows wherever you paint nothing; paint `html` or `body` to cover it. Theme colors arrive as the same CSS variables a widget gets.
+
+### The controller
+
+Presses arrive as `mirmire:button` events. There is no mouse and no browser focus to rely on: keep track of what's selected yourself, and draw it.
+
+```js
+window.addEventListener("mirmire:button", (e) => {
+  const { button, repeat } = e.detail;   // repeat is true while a direction is held
+  if (button === "right") move(+1);
+  else if (button === "a") mirmire.games.play(selected.id);
+  else if (button === "b") { if (!goBack()) return; }   // nowhere to go back to: leave B alone
+  else return;
+  e.preventDefault();                    // you used the press
+});
+```
+
+| `button` | Comes from |
+|---|---|
+| `up`, `down`, `left`, `right` | The D-pad, the left stick, or a keyboard's arrows. Held, they repeat with `repeat: true`. |
+| `a` | A, Enter, or OK on a remote. |
+| `b` | B, Esc, or Android's Back. |
+| `x`, `y`, `l1`, `r1`, `l2`, `r2`, `select` | Those buttons. |
+
+Players who swapped A and B, or remapped a button, get what they chose: you always see the button's meaning. Touch works as on any web page, so make covers and tabs tappable too.
+
+**Mirmire keeps a way out that your page can't take away:**
+
+- **Start** always opens Mirmire's own menu: volume, sounds, controllers, switching player, **All settings**, **Use Mirmire's Big Picture** and **Exit Big Picture**. Your page never sees Start.
+- **B** opens that menu when you don't call `preventDefault()` on it. Take B while you have somewhere to go back to, and leave it alone on your first screen. Three quick presses of B always open it.
+- **L3** (a press of the left stick) opens Mirmire's quick menu, as on every screen.
+- **By touch,** Mirmire draws a small **Menu** button of its own in the top right corner when Big Picture opens and for a few seconds after each touch. It opens the same menu. Keep that corner free of anything a player needs to tap, and consider a menu button of your own that calls `mirmire.bigPicture.menu()`, as Game Wall has.
+
+### What a Big Picture can do
+
+```js
+mirmire.bigPicture.menu()      // opens Mirmire's menu (the one on Start), for a button of your own
+mirmire.bigPicture.settings()  // opens Mirmire's Settings (asks for the parent's PIN when they're locked)
+mirmire.bigPicture.search()    // opens the quick menu's search
+mirmire.bigPicture.exit()      // leaves Big Picture, back to the home screen
+mirmire.bigPicture.select(id)  // tells Mirmire which game the player is on (null for none), so a handheld's
+                               // second screen shows it
+
+// With the "library" permission, as well as everything a widget gets:
+mirmire.games.favorite(id, true)   // marks a game as a favorite, or not (false)
+```
+
+`mirmire.openSettings()`, `openPage()` and `openSite()` work as in a widget, and open over your Big Picture. `mirmire.bubble()` does nothing here: draw your own.
+
+What you list is what Mirmire's own Big Picture would: games hidden by library cleanup or by a child's profile aren't in `mirmire.games.all()`.
+
+### Good to know
+
+- **Your page starts again** when the player comes back from a game's page or from Settings (not from a game itself). Save where they were with `mirmire.storage.set()` as they move, and go back there when you load.
+- **Draw only what's on screen.** A library can have thousands of games; a page with thousands of `<img>` elements crawls on a handheld. Game Wall keeps elements only for the rows in view.
+- **Ask for artwork at the size you draw it,** `mirmire.games.art(id, "box", 300)`, not full size.
+- **Scrolling areas can show the browser's focus outline.** Add `outline: none` to them.
+- **A text field** brings up the on-screen keyboard; while it has focus, the D-pad and A go to the field instead of your `mirmire:button` handler. B closes the keyboard first.
+- **Attract mode** (videos while Big Picture is left idle) belongs to Mirmire's own styles and doesn't run over a plugin.
+- **Test on a real device.** Theme Studio previews the layout and the buttons (arrows, Enter = A, Esc = B, X, Y, Q and E = L1 and R1, 1 and 3 = L2 and R2, Tab = Select, M = Start) with sample games; speed on a handheld is something only the handheld can tell you. In a debug build of Mirmire, the page shows up in `chrome://inspect`, and `console.log` goes to logcat under `MirmirePlugin`.
+
 ## Tips
 
 - **Size with the page, not with pixels.** The widget fills its card. Use `vh`, `vw`, percentages or flexbox, and check every size you list in Theme Studio.
@@ -188,7 +289,7 @@ Mirmire lists the plugins from **[mirmire-plugins](https://github.com/Mirmire-La
 - **Settings › Plugins › Add a plugin** for a ZIP, or
 - on the Home page, **Edit › Add widget › Plugins › Import a plugin ZIP**.
 
-Mirmire shows the plugin's name, author and permissions, and installs it when you press **Install**. Then add it from **Add widget › Plugins**. To turn a plugin off or remove it, open **Settings › Plugins**.
+Mirmire shows the plugin's name, author and permissions, and installs it when you press **Install**. Then add a widget from **Add widget › Plugins**, or choose a Big Picture in **Settings › Layout › Big Picture style** and turn on **Big Picture**. To turn a plugin off or remove it, open **Settings › Plugins**; a Big Picture that's off or removed gives way to Mirmire's own.
 
 ## Troubleshooting
 
@@ -199,3 +300,6 @@ Mirmire shows the plugin's name, author and permissions, and installs it when yo
 | An image or font doesn't load | Paths are relative to the ZIP's top, for example `img/cat.png`. Web addresses need the `internet` permission. |
 | `mirmire.games` returns nothing | Add `library` to `permissions`, then import the plugin again. |
 | The old version still shows | Use the same `id` to replace a plugin. |
+| A Big Picture shows up as a widget, or "needs a newer Mirmire" | Add `"kind": "bigpicture"` and `"api": 4`. Big Picture plugins need a Mirmire that offers plugin API 4. |
+| The D-pad does nothing in a Big Picture | Listen for `mirmire:button` on `window`, not for `keydown`. |
+| Stuck in a Big Picture | Press **Start**, or touch the screen and tap **Menu** in the top right corner (or press B or Back three times quickly), then **Use Mirmire's Big Picture** or **Exit Big Picture**. |

@@ -86,6 +86,10 @@ Big Picture is a full-screen, controller-first home for TVs that switches on by 
 |---|---|
 | ![Big Picture](screenshots/56-big-picture.jpg) | ![Dual screen](screenshots/57-dual-screen.jpg) |
 
+### 🎨 A Big Picture of your own
+
+Big Picture comes in styles, and anyone can add one. A **Big Picture plugin** is a web page that fills the screen and is driven by the controller: install one from **Settings › Plugins** (Game Wall, a wall of covers, is the first), then pick it in **Settings › Layout › Big Picture style**. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins).
+
 ### 🧊 Big Picture in 3D, with Mirmire Cartouche
 
 Prefer your consoles in 3D? [Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche), built on [Cartouche](https://github.com/Hakimba/cartouche) by Hakimba, makes Big Picture a 3D home: your consoles as 3D models and your games as their real discs, cartridges and UMDs, with Mirmire's box art as their labels. It's a free, open-source add-on: install it from **Settings › Plugins**, then pick **Settings › Layout › Big Picture style › Cartouche 3D**, or install it and turn on **Use as Big Picture** in setup's 3D Big Picture step. Mirmire still plays every game, so your emulators, saves, achievements and play time stay the same.
@@ -121,14 +125,14 @@ On Retroid and AYN handhelds, the stick lights follow the theme, the battery lev
 
 ## Make it yours with Theme Studio
 
-[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/) builds a theme, an icon pack or a widget plugin in your browser, with a live preview of the app. Nothing you add is uploaded.
+[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/) builds a theme, an icon pack, a widget plugin or a Big Picture of your own in your browser, with a live preview of the app. Nothing you add is uploaded.
 
 - **Colors from one color:** pick one and it builds a full palette, with readability checks.
 - **Remix or start fresh:** begin from any of Mirmire's 15 built-in themes, or open any theme or icon pack ZIP.
 - **Dual-screen preview:** see your theme on both screens of a dual-screen handheld.
 - **Bring your own files:** wallpaper, console icons, backdrops, sounds and music. Files that use another frontend's names, like ES-DE or muOS, are matched automatically.
 
-Download the ZIP and import it in **Settings › Look**. See [Make your own themes and icon packs](docs/CREATING.md) and [Make widget plugins](docs/PLUGINS.md). To offer your plugin to every player, add it to [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins) with a pull request.
+Download the ZIP and import it in **Settings › Look** (a plugin in **Settings › Plugins**). See [Make your own themes and icon packs](docs/CREATING.md) and [Make plugins](docs/PLUGINS.md). To offer your plugin to every player, add it to [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins) with a pull request.
 
 ![Theme Studio with a live preview of a Mirmire theme remix](docs/images/site/theme-studio.jpg)
 

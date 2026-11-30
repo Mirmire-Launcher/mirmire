@@ -1,4 +1,5 @@
-// Plugin mode: widget plugins for Mirmire's home page. A plugin is plugin.json + a web page (index.html) + any files it uses.
+// Plugin mode: widget plugins for Mirmire's home page, and Big Picture plugins that draw the whole of Big Picture.
+// A plugin is plugin.json + a web page (index.html) + any files it uses.
 // The preview runs the page in a sandboxed iframe with a stand-in for the app's window.mirmire API and sample data.
 
 import { SAMPLE_GAMES, SYSTEM } from "./data.js";
@@ -14,7 +15,7 @@ export const SIZES = [
 
 export const PERMISSIONS = [
   ["internet", "Use the internet", "Load images or data from the web, for example weather or news"],
-  ["library", "See your games and open them", "mirmire.games.recent(), all() and open(id)"],
+  ["library", "See your games and open them", "mirmire.games.recent(), all(), open(id) and play(id), covers with mirmire.games.art(), and consoles with mirmire.systems.all()"],
   ["achievements", "See RetroAchievements stats", "mirmire.achievements(): points, rank, this week, streak"],
   ["ai", "Ask Mirmire's AI about games", "mirmire.ai.ask() for a tip about a game; mirmire.ai.chat() on a full-screen page"],
 ];
@@ -25,10 +26,20 @@ export const TEMPLATES = [
   { id: "led-clock", name: "LED clock", detail: "A glowing retro clock", sizes: ["small", "wide", "large"], permissions: [] },
   { id: "game-of-the-day", name: "Game of the day", detail: "Picks a game from your library each day", sizes: ["wide", "medium"], permissions: ["library"] },
   { id: "trophy-meter", name: "Trophy meter", detail: "This week's RetroAchievements points toward a goal", sizes: ["wide"], permissions: ["achievements"] },
+  { id: "big-picture", name: "Game Wall", detail: "A whole Big Picture: a wall of covers you move around with the D-pad", kind: "bigpicture", sizes: [], permissions: ["library"] },
 ];
 
+/** What a plugin is: a widget on the Home page, or the whole of Big Picture. */
+export const KINDS = [
+  ["widget", "Widget", "A card on the Home page"],
+  ["bigpicture", "Big Picture", "The whole screen, driven by a controller"],
+];
+/** The first window.mirmire with Big Picture plugins; their plugin.json asks for it, so an older Mirmire says it needs a newer one. */
+export const BIG_PICTURE_API = 4;
+export const isBigPicture = (P) => P.plugin.kind === "bigpicture";
+
 export function blankPlugin() {
-  return { description: "", sizes: ["wide"], defaultSize: "wide", permissions: [], code: "", template: "", files: {}, previewSize: "wide", previewTheme: "firstlight" };
+  return { kind: "widget", description: "", sizes: ["wide"], defaultSize: "wide", permissions: [], code: "", template: "", files: {}, previewSize: "wide", previewTheme: "firstlight" };
 }
 
 export async function loadTemplate(id) {
@@ -41,6 +52,11 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 export function pluginManifest(P) {
   const p = P.plugin;
   const sizes = SIZES.map((s) => s[0]).filter((s) => p.sizes.includes(s));
+  if (isBigPicture(P)) return {
+    id: P.id, name: P.name, ...(P.author ? { author: P.author } : {}), version: 1,
+    ...(p.description ? { description: p.description } : {}),
+    kind: "bigpicture", entry: "index.html", permissions: p.permissions, api: BIG_PICTURE_API,
+  };
   return {
     id: P.id, name: P.name, ...(P.author ? { author: P.author } : {}), version: 1,
     ...(p.description ? { description: p.description } : {}),
@@ -51,7 +67,7 @@ export function pluginManifest(P) {
 export function pluginProblems(P) {
   const out = [];
   if (!P.plugin.code.trim()) out.push(["code", "Write the plugin's page, or start from a template."]);
-  if (!P.plugin.sizes.length) out.push(["options", "Choose at least one size."]);
+  if (!isBigPicture(P) && !P.plugin.sizes.length) out.push(["options", "Choose at least one size."]);
   return out;
 }
 
@@ -60,10 +76,10 @@ export function pluginProblems(P) {
 export function codePanel(P) {
   const p = P.plugin;
   return `<h2>Code</h2>
-    <p class="lede">A plugin is a small web page. It gets your theme's colors as CSS variables (<code>--primary</code>, <code>--on-surface</code>…) and talks to Mirmire through <code>window.mirmire</code>. The preview updates as you type.</p>
+    <p class="lede">A plugin is a small web page. It gets your theme's colors as CSS variables (<code>--primary</code>, <code>--on-surface</code>…) and talks to Mirmire through <code>window.mirmire</code>. The preview updates as you type.${isBigPicture(P) ? " A Big Picture fills the screen and hears the controller as <code>mirmire:button</code> events." : ""}</p>
     <h3>Start from a template</h3>
     <div class="stack">${TEMPLATES.map((t) => `<button class="tplrow ${p.template === t.id ? "on" : ""}" data-ptemplate="${t.id}">
-      <b>${esc(t.name)}</b><span>${esc(t.detail)}${t.permissions.length ? ` · needs ${t.permissions.join(", ")}` : ""}</span></button>`).join("")}</div>
+      <b>${esc(t.name)}${t.kind === "bigpicture" ? " · Big Picture" : ""}</b><span>${esc(t.detail)}${t.permissions.length ? ` · needs ${t.permissions.join(", ")}` : ""}</span></button>`).join("")}</div>
     <h3>index.html</h3>
     <textarea class="code" id="pcode" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(p.code)}</textarea>
     <h3>Other files (optional)</h3>
@@ -77,15 +93,18 @@ export function codePanel(P) {
 
 export function optionsPanel(P, presets) {
   const p = P.plugin;
+  const big = isBigPicture(P);
   return `<h2>Options</h2>
-    <p class="lede">The sizes your widget supports and what it's allowed to do. Players see the permissions when they install it.</p>
-    <h3>Sizes</h3>
+    <p class="lede">${big ? "What your Big Picture is allowed to do. Players see the permissions when they install it." : "The sizes your widget supports and what it's allowed to do. Players see the permissions when they install it."}</p>
+    <h3>Kind</h3>
+    <div class="chips">${KINDS.map(([k, l, d]) => `<button class="chip ${p.kind === k ? "on" : ""}" data-pkind="${k}">${l} <small style="opacity:.7">${d}</small></button>`).join("")}</div>
+    ${big ? `<p class="hint">A Big Picture needs Mirmire with plugin API ${BIG_PICTURE_API}. Players choose it in <b>Settings › Layout › Big Picture style</b>. Start always opens Mirmire's own menu, and so does B when your page doesn't use it.</p>` : `<h3>Sizes</h3>
     <div class="chips">${SIZES.map(([k, l, d]) => `<button class="chip ${p.sizes.includes(k) ? "on" : ""}" data-psize="${k}">${l} <small style="opacity:.7">${d}</small></button>`).join("")}</div>
     <h3>Starts as</h3>
-    <div class="chips">${SIZES.filter(([k]) => p.sizes.includes(k)).map(([k, l]) => `<button class="chip ${p.defaultSize === k ? "on" : ""}" data-pdefault="${k}">${l}</button>`).join("")}</div>
+    <div class="chips">${SIZES.filter(([k]) => p.sizes.includes(k)).map(([k, l]) => `<button class="chip ${p.defaultSize === k ? "on" : ""}" data-pdefault="${k}">${l}</button>`).join("")}</div>`}
     <h3>Permissions</h3>
     ${PERMISSIONS.map(([k, l, d]) => `<div class="toggle"><div><b>${l}</b><div class="hint">${d}</div></div><input type="checkbox" class="switch" data-pperm="${k}" ${p.permissions.includes(k) ? "checked" : ""}></div>`).join("")}
-    <p class="hint">Every plugin can draw itself, react to being selected and keep a little data of its own (<code>mirmire.storage</code>).</p>
+    <p class="hint">Every plugin can draw itself, ${big ? "hear the controller" : "react to being selected"} and keep a little data of its own (<code>mirmire.storage</code>).</p>
     <h3>Preview with theme</h3>
     <div class="chips">${presets.map((t) => `<button class="chip ${p.previewTheme === t.id ? "on" : ""}" data-ptheme="${t.id}">${esc(t.name)}</button>`).join("")}</div>`;
 }
@@ -95,29 +114,69 @@ export function optionsPanel(P, presets) {
 /** The fake window.mirmire for the preview, mirroring the app's API (see PluginWidget.kt). */
 function shim(P, theme, base) {
   const perms = P.plugin.permissions;
-  const games = SAMPLE_GAMES.map((g, i) => ({
+  const big = isBigPicture(P);
+  // A Big Picture needs a library worth scrolling: the sample games a few times over.
+  const sample = big ? [0, 1, 2, 3].flatMap((round) => SAMPLE_GAMES.map((g) => ({ ...g, title: round ? `${g.title} ${["", "II", "III", "IV"][round]}` : g.title }))) : SAMPLE_GAMES;
+  const systems = [...new Set(sample.map((g) => g.system))].map((id) => ({ id, name: SYSTEM[id]?.[1] || id, games: sample.filter((g) => g.system === id).length,
+    onDevice: sample.filter((g, i) => g.system === id && i % 2 === 0).length, color: SYSTEM[id]?.[3] || "#7C9CFF" }));
+  const games = sample.map((g, i) => ({
     id: i + 1, title: g.title, system: g.system, systemName: SYSTEM[g.system]?.[1] || g.system,
     cover: g.box ? new URL(g.box, base).href : "", favorite: i === 1, lastPlayed: i < 3 ? Date.now() - i * 864e5 : 0,
     playTimeMinutes: [200, 45, 12, 0, 300, 0][i] || 0, onDevice: i % 2 === 0,
+    added: Date.now() - i * 6048e5, genre: g.genre || "", rating: [4.5, 4, 3.5, 0, 5, 3][i % 6], status: i === 0 ? "playing" : "",
+    description: `${g.title}: a sample description, so you can lay out a game's details.`, developer: g.dev || "", publisher: "", released: g.year ? String(g.year) : "",
+    players: g.players || "", playCount: i < 3 ? 4 - i : 0, achievements: 24, achievementsEarned: i < 3 ? 9 - i * 3 : 0,
   }));
+  // games.all() and recent() return the short form; games.get(id) adds these.
+  const DETAILS = ["description", "developer", "publisher", "released", "players", "playCount", "achievements", "achievementsEarned"];
   const ach = { user: "player", points: 2350, rank: 48210, weekUnlocks: 6, weekPoints: 42, streakDays: 3, mastered: 2, beaten: 5 };
   return `<script>
 (function () {
-  var perms = ${JSON.stringify(perms)}, games = ${JSON.stringify(games)}, ach = ${JSON.stringify(ach)}, store = {};
+  var perms = ${JSON.stringify(perms)}, full = ${JSON.stringify(games)}, systems = ${JSON.stringify(systems)}, ach = ${JSON.stringify(ach)}, store = {};
+  var big = ${JSON.stringify(big)}, details = ${JSON.stringify(DETAILS)};
+  var games = full.map(function (g) { var s = {}; Object.keys(g).forEach(function (k) { if (details.indexOf(k) < 0) s[k] = g[k]; }); return s; });
+  function byId(list, id) { return list.filter(function (g) { return g.id === Number(id); })[0] || null; }
+  function say(text) { parent.postMessage({ mirmireSay: text }, '*'); }
+  function bigOnly(what) { if (!big) console.warn('window.mirmire: ' + what + ' is for Big Picture plugins (choose Big Picture under Options)'); return big; }
   function allow(p) { if (perms.indexOf(p) < 0) { console.warn('window.mirmire: add "' + p + '" to permissions to use this'); return false; } return true; }
   var t = ${JSON.stringify(theme)};
   var r = document.documentElement.style;
   Object.keys(t.colors).forEach(function (k) { r.setProperty('--' + k.replace(/[A-Z]/g, function (c) { return '-' + c.toLowerCase(); }), t.colors[k]); });
   r.background = 'transparent';
   window.mirmire = {
-    version: 1, size: ${JSON.stringify(P.plugin.previewSize)}, theme: t,
+    version: ${BIG_PICTURE_API}, size: ${JSON.stringify(big ? "bigpicture" : P.plugin.previewSize)}, theme: t,
     storage: { get: function (k) { return k in store ? store[k] : null; }, set: function (k, v) { if (v == null) delete store[k]; else store[k] = String(v); } },
     games: {
       recent: function (n) { return allow('library') ? games.filter(function (g) { return g.lastPlayed; }).slice(0, n || 5) : []; },
       all: function () { return allow('library') ? games : []; },
-      open: function (id) { if (allow('library')) parent.postMessage({ mirmireOpen: id }, '*'); },
+      open: function (id) { var g = allow('library') && byId(games, id); if (g) say('In Mirmire, this opens "' + g.title + '"'); },
+      get: function (id) { return allow('library') ? byId(full, id) : null; },
+      play: function (id) { var g = allow('library') && byId(games, id); if (g) say('In Mirmire, this starts "' + g.title + '"'); },
+      favorite: function (id, on) {
+        if (!allow('library') || !bigOnly('games.favorite()')) return;
+        [byId(games, id), byId(full, id)].forEach(function (g) { if (g) g.favorite = on !== false; });
+        window.dispatchEvent(new Event('mirmire:library'));
+      },
+      // In Mirmire this is an address Mirmire answers itself, whatever kind you ask for; here it's the sample cover.
+      art: function (id) { var g = byId(games, id); return g ? g.cover : ''; },
       // In the preview, the first sample game is "being played".
       playing: function () { return allow('library') ? games[0] : null; }
+    },
+    systems: {
+      all: function () { return allow('library') ? systems.map(function (s) { return { id: s.id, name: s.name, games: s.games, onDevice: s.onDevice }; }) : []; },
+      // A stand-in picture: the console's short name on its color.
+      icon: function (id) {
+        var s = systems.filter(function (x) { return x.id === id; })[0] || { color: '#7C9CFF' };
+        return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><rect width="200" height="120" rx="22" fill="' + s.color +
+          '"/><text x="100" y="74" font-family="system-ui,sans-serif" font-size="40" font-weight="800" text-anchor="middle" fill="#fff">' + String(id).toUpperCase() + '</text></svg>');
+      }
+    },
+    bigPicture: {
+      menu: function () { if (bigOnly('bigPicture.menu()')) say("In Mirmire, this opens Mirmire's own menu: quick settings, Settings and Exit"); },
+      settings: function () { if (bigOnly('bigPicture.settings()')) say('In Mirmire, this opens Settings'); },
+      search: function () { if (bigOnly('bigPicture.search()')) say("In Mirmire, this opens the quick menu's search"); },
+      exit: function () { if (bigOnly('bigPicture.exit()')) say('In Mirmire, this leaves Big Picture'); },
+      select: function () {}
     },
     achievements: function () { return allow('achievements') ? ach : null; },
     // Mirmire draws this above the widget; the preview shows it along the top.
@@ -156,6 +215,25 @@ function shim(P, theme, base) {
       };
     })()
   };
+  // Big Picture: the keyboard stands in for a controller. Arrows, Enter = A, Esc or Backspace = B, X, Y, Q and E = L1 and R1,
+  // 1 and 3 = L2 and R2, Tab = Select, M = Start (which is Mirmire's, like B when the page doesn't use it).
+  var KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'a', Escape: 'b', Backspace: 'b',
+    x: 'x', y: 'y', q: 'l1', e: 'r1', '1': 'l2', '3': 'r2', Tab: 'select', m: 'start' };
+  function press(name, repeat) {
+    if (name === 'start') return window.mirmire.bigPicture.menu();
+    if (name === 'a' && repeat) return;
+    var taken = !window.dispatchEvent(new CustomEvent('mirmire:button', { detail: { button: name, repeat: !!repeat }, cancelable: true }));
+    if (name === 'b' && !taken) window.mirmire.bigPicture.menu();
+  }
+  if (big) {
+    window.addEventListener('keydown', function (e) {
+      var t = e.target, name = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (!name || e.ctrlKey || e.metaKey || e.altKey || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault(); press(name, e.repeat);
+    });
+    // Keys pressed while the preview isn't the focused frame are passed in by Theme Studio.
+    window.addEventListener('message', function (e) { if (e.data && e.data.mirmireButton) press(e.data.mirmireButton, !!e.data.repeat); });
+  }
   window.addEventListener('error', function (e) { parent.postMessage({ mirmireError: e.message + ' (line ' + e.lineno + ')' }, '*'); });
   var log = console.warn; console.warn = function (m) { parent.postMessage({ mirmireError: String(m) }, '*'); log.apply(console, arguments); };
 })();
@@ -180,6 +258,19 @@ export function themeColors(preset) {
   return { dark: preset.dark, colors: { primary: c.primary, onPrimary: c.onPrimary, secondary: c.secondary, tertiary: c.tertiary, background: c.background,
     onBackground: c.onBackground, surface: c.surface, onSurface: c.onSurface, surfaceVariant: c.surfaceVariant, onSurfaceVariant: c.onSurfaceVariant,
     outline: c.outline, error: c.error } };
+}
+
+/** The keys Theme Studio passes to a Big Picture preview (see the shim's KEYS). */
+export const PREVIEW_KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", Enter: "a", Escape: "b", Backspace: "b",
+  x: "x", y: "y", q: "l1", e: "r1", 1: "l2", 3: "r2", Tab: "select", m: "start" };
+
+/** Big Picture: the plugin's page over the theme's wallpaper, filling the screen. */
+export function bigPictureMock(P, preset, wall) {
+  const c = themeColors(preset).colors;
+  return `<div class="pm" style="--bg:${c.background};--on:${c.onSurface}">
+    <div class="pm-wall" style="background-image:linear-gradient(180deg, ${c.background}99, ${c.background}dd), url(${wall})"></div>
+    <iframe id="pluginFrame" class="pm-full" sandbox="allow-scripts" title="Big Picture preview"></iframe>
+  </div>`;
 }
 
 /** Mirmire's Home tab with the plugin's widget among a few built-in ones. */

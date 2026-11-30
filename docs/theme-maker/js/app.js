@@ -337,14 +337,17 @@ function drawPluginPreview() {
   const preset = BUILT_IN.find((t) => t.id === P.plugin.previewTheme) || { id: "firstlight", name: "First Light", dark: true, colors: FIRST_LIGHT, style: { ...blankStyle(), cardRadius: 18 } };
   const wall = preset.id === "firstlight" ? "assets/first-light/wallpaper.jpg" : "assets/default/wallpaper.jpg";
   const inner = $("#screenInner");
-  inner.innerHTML = `<div class="mock" style="width:${view.screen.w}px;height:${view.screen.h}px">${plug.homeMock(P, preset, wall)}</div>`;
+  const big = plug.isBigPicture(P);
+  inner.innerHTML = `<div class="mock" style="width:${view.screen.w}px;height:${view.screen.h}px">${big ? plug.bigPictureMock(P, preset, wall) : plug.homeMock(P, preset, wall)}</div>`;
   const frame = inner.querySelector("#pluginFrame");
   pluginFrameDoc = plug.previewDoc(P, plug.themeColors(preset), (name) => urlOf(P.plugin.files[name]));
   frame.srcdoc = pluginFrameDoc;
-  frame.closest(".pm-card").addEventListener("click", (e) => { if (e.target === e.currentTarget) frame.contentWindow?.dispatchEvent(new Event("mirmire:select")); });
+  frame.closest(".pm-card")?.addEventListener("click", (e) => { if (e.target === e.currentTarget) frame.contentWindow?.dispatchEvent(new Event("mirmire:select")); });
   fit();
   requestAnimationFrame(fit);
-  $("#checks").innerHTML = `<span class="tip">Click the widget, or press Enter, to send it <code>mirmire:select</code></span>`;
+  $("#checks").innerHTML = big
+    ? `<span class="tip">Keyboard as controller: arrows, <b>Enter</b> A, <b>Esc</b> B, <b>X</b>, <b>Y</b>, <b>Q</b>/<b>E</b> L1/R1, <b>1</b>/<b>3</b> L2/R2, <b>Tab</b> Select, <b>M</b> Start</span>`
+    : `<span class="tip">Click the widget, or press Enter, to send it <code>mirmire:select</code></span>`;
   $("#strip").innerHTML = "";
 }
 
@@ -530,12 +533,13 @@ const PANELS = {
   basics() {
     const iconMode = P.mode === "icons" || P.mode === "plugin";
     const pluginMode = P.mode === "plugin";
-    return `<h2>${pluginMode ? "Your widget plugin" : iconMode ? "Your icon pack" : "Your theme"}</h2>
-      <p class="lede">${pluginMode ? "A widget for Mirmire's Home page, made from a small web page. Players add it from the widget picker." : iconMode ? "An icon pack swaps just the console icons, and works with any theme." : "This is how the theme appears in Settings › Look."}</p>
+    const bigMode = pluginMode && plug.isBigPicture(P);
+    return `<h2>${bigMode ? "Your Big Picture" : pluginMode ? "Your widget plugin" : iconMode ? "Your icon pack" : "Your theme"}</h2>
+      <p class="lede">${bigMode ? "A whole Big Picture, made from a web page that fills the screen and is driven by a controller. Players choose it in Settings › Layout › Big Picture style." : pluginMode ? "A widget for Mirmire's Home page, made from a small web page. Players add it from the widget picker." : iconMode ? "An icon pack swaps just the console icons, and works with any theme." : "This is how the theme appears in Settings › Look."}</p>
       ${field("Name", `<input class="input" data-bind="name" value="${esc(P.name)}" placeholder="${iconMode ? "Pixel Consoles" : "Neon Rider"}" maxlength="60">`)}
       ${field("ID", `<input class="input ${P.id && !ID_RE.test(P.id) ? "bad" : ""}" data-bind="id" value="${esc(P.id)}" placeholder="neon-rider" maxlength="64">`, "Made from the name. Importing a pack with the same ID replaces the old one.")}
       ${field("Author", `<input class="input" data-bind="author" value="${esc(P.author)}" placeholder="Your name or handle">`, "Optional. Credit anyone whose art you used here too.")}
-      ${pluginMode ? field("Description", `<input class="input" data-pbind="description" value="${esc(P.plugin.description)}" placeholder="What it shows, in a sentence" maxlength="160">`, "Shown in the widget picker and when installing.") : ""}
+      ${pluginMode ? field("Description", `<input class="input" data-pbind="description" value="${esc(P.plugin.description)}" placeholder="What it shows, in a sentence" maxlength="160">`, bigMode ? "Shown under Big Picture style and when installing." : "Shown in the widget picker and when installing.") : ""}
       ${iconMode || pluginMode ? "" : `<div class="toggle"><div><b>Dark theme</b><div class="hint">Any color you leave out uses Material's ${P.dark ? "dark" : "light"} default.</div></div><input type="checkbox" class="switch" data-bind="dark" ${P.dark ? "checked" : ""}></div>`}
       <h3>Start over</h3>
       <button class="btn small" data-action="start">${icon("apps", 16)} Pick a different starting point</button>`;
@@ -701,7 +705,7 @@ const PANELS = {
     const pluginMode = P.mode === "plugin";
     const warned = files.filter((f) => f.rec.warn);
     return `<h2>Export</h2>
-      <p class="lede">${pluginMode ? "Download the ZIP, copy it to your device, then in Mirmire open <b>Settings › Look › Widget plugins › Import plugin</b>, or <b>Add widget › Plugins › Import</b> on the Home page. Turn on the Home page in <b>Settings › Layout</b>." : iconMode ? "Download the ZIP, copy it to your device, then in Mirmire open <b>Settings › Look › Console icons › Import icon pack</b>." : "Download the ZIP, copy it to your device, then in Mirmire open <b>Settings › Look › Import ZIP</b>."}</p>
+      <p class="lede">${pluginMode && plug.isBigPicture(P) ? "Download the ZIP, copy it to your device, then in Mirmire open <b>Settings › Plugins › Add a plugin</b>. Choose it in <b>Settings › Layout › Big Picture style</b>, and turn on <b>Big Picture</b>. To offer it to every player, add it to <a href=\"https://github.com/Mirmire-Launcher/mirmire-plugins#add-your-plugin\" target=\"_blank\" rel=\"noopener\">the plugin catalog</a>." : pluginMode ? "Download the ZIP, copy it to your device, then in Mirmire open <b>Settings › Plugins › Add a plugin</b>, or <b>Add widget › Plugins › Import</b> on the Home page. Turn on the Home page in <b>Settings › Layout</b>." : iconMode ? "Download the ZIP, copy it to your device, then in Mirmire open <b>Settings › Look › Console icons › Import icon pack</b>." : "Download the ZIP, copy it to your device, then in Mirmire open <b>Settings › Look › Import ZIP</b>."}</p>
       ${out.length ? `<div class="note warn">${out.map(([sec, m]) => `<div><a href="#" data-section="${sec}">${esc(m)}</a></div>`).join("")}</div>` : `<div class="note">Ready: ${files.length + 1} files, ${fmt(total)}.</div>`}
       ${warned.length ? `<div class="note warn" style="margin-top:8px"><b>Over the recommended limits</b> (they'll still import):${warned.map((f) => `<div class="hint">${esc(f.path)}: ${esc(f.rec.warn)}</div>`).join("")}</div>` : ""}
       <div style="display:flex;gap:8px;margin:14px 0">
@@ -850,6 +854,7 @@ async function importEntries(entries, label) {
     P = blankProject("plugin");
     P.name = m.name || ""; P.id = m.id || slug(P.name); P.idTouched = true; P.author = m.author || "";
     P.plugin.description = m.description || "";
+    P.plugin.kind = m.kind === "bigpicture" ? "bigpicture" : "widget";
     P.plugin.sizes = (m.sizes || ["wide"]).map((x) => String(x).toLowerCase());
     P.plugin.defaultSize = (m.defaultSize || P.plugin.sizes[0]).toLowerCase();
     P.plugin.previewSize = P.plugin.defaultSize;
@@ -1006,6 +1011,8 @@ async function startFrom(kind, arg) {
   } else if (kind === "plugin") {
     P = blankProject("plugin");
     await startPlugin(arg || "pixel-pet");
+    // A Big Picture needs the room: start on the wide handheld screen rather than a phone held upright.
+    if (plug.isBigPicture(P) && view.screen.h > view.screen.w) { view.screen = SCREENS.wide; $("#screenSize").value = "wide"; }
   } else if (kind === "icons") {
     P = blankProject("icons");
   }
@@ -1044,6 +1051,7 @@ function drawStart() {
       <button class="way" data-start="blank"><span class="ic">${ui("palette", 22)}</span><b>New theme</b><span>Start from one color and build out.</span></button>
       <button class="way" data-start="icons"><span class="ic">${ui("gamepad", 22)}</span><b>New icon pack</b><span>Console icons that work with any theme.</span></button>
       <button class="way" data-start="plugin"><span class="ic">${ui("dashboard", 22)}</span><b>New widget plugin</b><span>A widget for the Home page, from a template.</span></button>
+      <button class="way" data-start="plugin:big-picture"><span class="ic">${ui("games", 22)}</span><b>New Big Picture</b><span>Your own Big Picture, as a plugin, from a template.</span></button>
     </div>
     <h2>Open one you already have</h2>
     <div class="ways two">
@@ -1067,11 +1075,12 @@ async function startPlugin(id) {
   const t = plug.TEMPLATES.find((x) => x.id === id) || plug.TEMPLATES[0];
   P.plugin.code = await plug.loadTemplate(t.id);
   P.plugin.template = t.id;
+  P.plugin.kind = t.kind || "widget";
   P.plugin.sizes = [...t.sizes];
-  P.plugin.defaultSize = t.sizes.includes("wide") ? "wide" : t.sizes[0];
+  P.plugin.defaultSize = t.sizes.includes("wide") ? "wide" : t.sizes[0] || "wide";
   P.plugin.previewSize = P.plugin.defaultSize;
   P.plugin.permissions = [...t.permissions];
-  if (!P.name || P.idTouched === false) { P.name = t.id === "blank" ? "My widget" : t.name; P.id = slug(P.name); }
+  if (!P.name || P.idTouched === false) { P.name = t.id === "blank" ? "My widget" : t.kind === "bigpicture" ? "My Big Picture" : t.name; P.id = slug(P.name); }
   redraw();
 }
 
@@ -1179,6 +1188,12 @@ function drawScenes() {
 function key(e) {
   if (e.target.closest("input, textarea, select, [contenteditable]")) return;
   if (P.mode === "plugin") {
+    if (plug.isBigPicture(P)) {
+      // The keyboard is the controller; the preview's own frame handles the keys while it has the focus.
+      const name = plug.PREVIEW_KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (name && !e.ctrlKey && !e.metaKey && !e.altKey) { $("#pluginFrame")?.contentWindow?.postMessage({ mirmireButton: name, repeat: e.repeat }, "*"); e.preventDefault(); }
+      return;
+    }
     if (e.key === "Enter" || e.key === " ") { $("#pluginFrame")?.contentWindow?.dispatchEvent(new Event("mirmire:select")); e.preventDefault(); }
     return;
   }
@@ -1244,6 +1259,11 @@ function wire() {
       const id = d("[data-ptemplate]").dataset.ptemplate;
       if (P.plugin.code.trim() && P.plugin.template !== id && !confirm("Replace your code with this template?")) return;
       P.idTouched = false; await startPlugin(id); return;
+    }
+    if (d("[data-pkind]")) {
+      P.plugin.kind = d("[data-pkind]").dataset.pkind;
+      if (!plug.isBigPicture(P) && !P.plugin.sizes.length) { P.plugin.sizes = ["wide"]; P.plugin.defaultSize = P.plugin.previewSize = "wide"; }
+      return redraw();
     }
     if (d("[data-psize]")) {
       const k = d("[data-psize]").dataset.psize, sz = P.plugin.sizes;
@@ -1460,6 +1480,6 @@ boot();
 // Messages from the plugin preview: game opens and script errors.
 window.addEventListener("message", (e) => {
   const d = e.data || {};
-  if (d.mirmireOpen) toast(`In Mirmire, this opens "${SAMPLE_GAMES[d.mirmireOpen - 1]?.title || "the game"}"`);
+  if (d.mirmireSay) toast(String(d.mirmireSay));
   if (d.mirmireError) toast(`Plugin: ${d.mirmireError}`);
 });
