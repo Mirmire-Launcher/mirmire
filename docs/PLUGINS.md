@@ -46,6 +46,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `sizes` | The sizes your widget can be: `small` (1×1), `wide` (2×1), `medium` (2×2) and `large` (4×2). |
 | `defaultSize` | The size it starts at. One of `sizes`. |
 | `permissions` | What else it may do: `internet`, `library`, `achievements` and `ai`. Leave it empty if it needs none. |
+| `sounds`, `music` | Optional, for a Big Picture: menu sounds and background music of its own. See [Sounds and music](#sounds-and-music). |
 | `kind` | Optional. `"widget"` (the default) or `"bigpicture"` for a [Big Picture](#make-a-big-picture). A Big Picture has no `sizes` or `defaultSize`, and needs `"api": 4`. |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
@@ -116,7 +117,7 @@ A game looks like this:
 
 `cover` is a web address; showing it needs the `internet` permission too. `mirmire.games.art(id)` doesn't, and also works for artwork kept on the player's own storage, so prefer it.
 
-From API 4, games in a list also have `added` (when the game joined the library), `genre`, `rating` (0 to 5; 0 when unknown) and `status` (`"want_to_play"`, `"playing"`, `"completed"`, or empty). `mirmire.games.get(id)` adds what's too long for a list: `description`, `developer`, `publisher`, `released`, `players`, `playCount`, and `achievements` and `achievementsEarned` (RetroAchievements).
+From API 4, games in a list also have `added` (when the game joined the library), `genre`, `rating` (out of 5, to one decimal; 0 when unknown) and `status` (`"want_to_play"`, `"playing"`, `"completed"`, or empty). `mirmire.games.get(id)` adds what's too long for a list: `description`, `developer`, `publisher`, `released`, `players`, `playCount`, and `achievements` and `achievementsEarned` (RetroAchievements).
 
 ### AI
 
@@ -193,7 +194,7 @@ Theme Studio previews the widget page only; add an options page (or other pages 
 
 ## Make a Big Picture
 
-A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall) in the catalog is a complete one in a single readable file, and Theme Studio's **New Big Picture** starts from it.
+A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall) and [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar) in the catalog are complete ones, each a single readable file. Theme Studio's **New Big Picture** starts from Game Wall, and Crossbar is among its templates.
 
 ```json
 {
@@ -260,11 +261,38 @@ mirmire.games.favorite(id, true)   // marks a game as a favorite, or not (false)
 
 What you list is what Mirmire's own Big Picture would: games hidden by library cleanup or by a child's profile aren't in `mirmire.games.all()`.
 
+### Sounds and music
+
+A Big Picture gets the player's theme sounds and music without doing anything: Mirmire plays a sound for each press and the theme's music behind your page. To give yours its own, add the files to the ZIP and name them in `plugin.json`:
+
+```json
+"sounds": { "move": "sounds/move.wav", "select": "sounds/select.wav", "back": "sounds/back.wav" },
+"music": ["music/drift.ogg"]
+```
+
+| Sound | Plays when |
+|---|---|
+| `move` | The D-pad or left stick is pressed |
+| `select` | A, X, Y or Select |
+| `back` | B |
+| `tab` | L1, R1, L2 or R2 |
+| `menu` | Start, when Mirmire's menu opens |
+| `favorite` | A game is marked a favorite |
+| `launch` | A game starts |
+| `edge` | A press that nothing used, which is rare in a Big Picture |
+
+- **Anything you leave out stays the theme's.** Supply only `move` and `select` and the rest of the sounds, and the music, are the player's theme's. With no `music`, the theme's music plays.
+- **Mirmire plays them,** so they follow the player's **Menu sounds** and **Background music** switches and volumes, and stop when a game starts. Your page doesn't play audio itself.
+- **Files** are WAV, OGG or MP3, inside the ZIP. Keep menu sounds short (under a second) and as WAV or OGG. Music tracks play in order and repeat; one track that loops cleanly is enough. Up to 8 tracks.
+- **They play only while your Big Picture is on screen.** On a game's page or in Settings, the theme's are back.
+- Theme Studio doesn't add these fields: put the files in the ZIP and the two fields in `plugin.json` by hand, as with an options page.
+
 ### Good to know
 
 - **Your page starts again** when the player comes back from a game's page or from Settings (not from a game itself). Save where they were with `mirmire.storage.set()` as they move, and go back there when you load.
 - **Draw only what's on screen.** A library can have thousands of games; a page with thousands of `<img>` elements crawls on a handheld. Game Wall keeps elements only for the rows in view.
 - **Ask for artwork at the size you draw it,** `mirmire.games.art(id, "box", 300)`, not full size.
+- **Size from the page, not the window.** Give `html` and `body` `height: 100%` and lay out inside the body. Don't use `position: fixed`, or `window.innerWidth` and `innerHeight`: in Mirmire they can describe an area larger than the screen, which puts things off its right and bottom edges. In scripts, use `document.documentElement.clientWidth` and `clientHeight`.
 - **Scrolling areas can show the browser's focus outline.** Add `outline: none` to them.
 - **A text field** brings up the on-screen keyboard; while it has focus, the D-pad and A go to the field instead of your `mirmire:button` handler. B closes the keyboard first.
 - **Attract mode** (videos while Big Picture is left idle) belongs to Mirmire's own styles and doesn't run over a plugin.

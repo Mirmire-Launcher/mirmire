@@ -230,9 +230,10 @@ Big Picture is a full-screen home made for controllers and TVs. Turn it on with 
 
 Anyone can make a Big Picture of their own as a plugin, and you can use it in place of Mirmire's.
 
-- **Install one** from **Settings › Plugins › Available plugins**, where Big Pictures are marked **Big Picture** (**Game Wall**, a wall of covers, is the first), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
+- **Install one** from **Settings › Plugins › Available plugins**, where Big Pictures are marked **Big Picture** (**Game Wall**, a wall of covers, and **Crossbar**, a bar of consoles crossed by a column of games over a moving wave, are the first), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
 - **Use it:** pick its name in **Settings › Layout › Big Picture style**, and turn on **Big Picture**.
 - **Its buttons are its own,** so look for its hints on screen. Two always belong to Mirmire: **Start** opens Mirmire's menu, with the volume, **All settings**, **Use Mirmire's Big Picture** (back to Mirmire's own style) and **Exit Big Picture**; and **L3** opens the quick menu. By touch, a **Menu** button appears in the top right corner when you touch the screen, and opens the same menu. Pressing B (or Back) three times quickly opens it too, whatever the plugin does.
+- **Sounds and music:** a plugin can bring its own menu sounds and background music. Where it doesn't, you hear your theme's. Either way, **Menu sounds** and **Background music** in Quick settings turn them on and off.
 - **It sees only what it asked for,** like any plugin: usually your library, to list and start your games. Games hidden by a child's profile stay hidden.
 - Turning the plugin off or removing it in **Settings › Plugins** puts Mirmire's own Big Picture back. Attract mode runs only in Mirmire's own styles.
 

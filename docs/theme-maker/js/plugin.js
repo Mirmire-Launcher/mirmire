@@ -27,6 +27,7 @@ export const TEMPLATES = [
   { id: "game-of-the-day", name: "Game of the day", detail: "Picks a game from your library each day", sizes: ["wide", "medium"], permissions: ["library"] },
   { id: "trophy-meter", name: "Trophy meter", detail: "This week's RetroAchievements points toward a goal", sizes: ["wide"], permissions: ["achievements"] },
   { id: "big-picture", name: "Game Wall", detail: "A whole Big Picture: a wall of covers you move around with the D-pad", kind: "bigpicture", sizes: [], permissions: ["library"] },
+  { id: "crossbar", name: "Crossbar", detail: "A whole Big Picture: consoles along a bar, games down a column, over a moving wave, with the weather", kind: "bigpicture", sizes: [], permissions: ["library", "internet"] },
 ];
 
 /** What a plugin is: a widget on the Home page, or the whole of Big Picture. */
