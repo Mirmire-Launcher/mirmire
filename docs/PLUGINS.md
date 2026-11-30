@@ -48,6 +48,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `permissions` | What else it may do: `internet`, `library`, `achievements` and `ai`. Leave it empty if it needs none. |
 | `sounds`, `music` | Optional, for a Big Picture: menu sounds and background music of its own. See [Sounds and music](#sounds-and-music). |
 | `kind` | Optional. `"widget"` (the default) or `"bigpicture"` for a [Big Picture](#make-a-big-picture). A Big Picture has no `sizes` or `defaultSize`, and needs `"api": 4`. |
+| `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
 | `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`. An older Mirmire then says the plugin needs a newer one. |
@@ -288,6 +289,15 @@ A Big Picture gets the player's theme sounds and music without doing anything: M
 - **Files** are WAV, OGG or MP3, inside the ZIP. Keep menu sounds short (under a second) and as WAV or OGG. Music tracks play in order and repeat; one track that loops cleanly is enough. Up to 8 tracks.
 - **They play only while your Big Picture is on screen.** On a game's page or in Settings, the theme's are back.
 - Theme Studio doesn't add these fields: put the files in the ZIP and the two fields in `plugin.json` by hand, as with an options page.
+
+### Phones: the camera cutout and touch
+
+On a phone, Big Picture is played by touch, and in landscape the camera cutout sits at one side of the screen.
+
+- **By default, Mirmire keeps your whole page clear** of the cutout and the system bars, leaving the same room on the right as the cutout takes on the left (or the other way round), so your page stays centred. The strips beside it show the theme's wallpaper.
+- **With `"edgeToEdge": true`,** your page fills the whole screen, and Mirmire tells it which edges to keep text and buttons clear of. The sizes are in CSS pixels, as the variables `--safe-top`, `--safe-right`, `--safe-bottom` and `--safe-left`, and as `mirmire.safeArea` (`{ top, right, bottom, left }`). They change when the phone turns, with a `mirmire:safearea` event. Paint your background everywhere, and place everything else inside them: `left: calc(2em + var(--safe-left, 0px))`. To keep things centred, as Crossbar does, use the larger of `left` and `right` on both sides; Mirmire's Menu button does the same. All four are `0` on a device with no cutout, and on an older Mirmire, which keeps your page clear of the cutout itself.
+- **Make it work with a finger.** Taps arrive as ordinary clicks and pointer events. Give `html` and `body` `touch-action: none` if you handle drags yourself, so they don't scroll the page. Crossbar is an example: drag along the bar or the column to move, tap to play and hold for a game's page.
+- **Keep the top right corner free.** Mirmire's **Menu** button appears there, inside the safe edges, after a touch (see [The controller](#the-controller)).
 
 ### Good to know
 
