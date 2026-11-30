@@ -141,6 +141,55 @@ Before the library is shared, Mirmire shows the app's name and package and lists
 
 It needs Godot 4.4 or newer and Android 10 or newer. Its README has the steps.
 
+### The `Mirmire` autoload
+
+What a Godot scene can use, from any script:
+
+**Signal**
+
+| Name | When |
+|---|---|
+| `loaded` | The library was read, or read again after a game or one of Mirmire's screens. Connect to it, and also read once in `_ready()`. |
+
+**Data**
+
+| Name | What it holds |
+|---|---|
+| `connected` | `true` when Mirmire opened the app and shared its library. `false` in the editor and when the app is opened on its own; sample games stand in then. |
+| `problem` | Why it isn't connected, as text you can show the player. Empty when all is well. |
+| `profile` | The player using Mirmire now. |
+| `games` | An `Array` of games, each a `Dictionary`: `id`, `title`, `system`, `local` (on the device; when `false` Mirmire downloads it first), `favorite`, `lastPlayed` (milliseconds since 1970), `playCount`, `year`, `genre`, `art`. `lastPlayed`, `year`, `genre` and `art` are missing when unknown, so read them with `game.get("year")`. |
+| `systems` | An `Array` of consoles: `id`, `name`, `shortName`, `maker`, `icon`, `games` (how many), `disc` (its games came on discs). |
+| `settings` | `buttonStyle` (`"xbox"`, `"playstation"` or `"nintendo"`), `swapAB` (the player confirms with B), `soundLevel` (0, silent, to 10). |
+| `achievements` | RetroAchievements when the player is signed in: `user`, `points`, `weekUnlocks`, `weekPoints`, `avatar`. An empty `Dictionary` otherwise. |
+| `logo` | The address of Mirmire's logo, for `picture()`. Empty when there is none. |
+
+**Functions**
+
+| Call | What it does |
+|---|---|
+| `picture(address) -> Texture2D` | The picture at an address Mirmire shared: a game's `art`, a console's `icon`, `logo`, or the `avatar` in `achievements`. `null` when there is none. Read and decoded on the calling thread, then kept, so the second call for the same address is free. |
+| `system_of(game) -> Dictionary` | The console a game is for, or an empty `Dictionary`. |
+| `play(game_id)` | Asks Mirmire to start the game. Mirmire comes to the front, does its save checks and any download, plays it, and opens your app again when it ends. |
+| `open(screen)` | Opens one of Mirmire's screens over Big Picture: `"settings"`, `"achievements"`, `"widgets"`, `"all"`, `"recent"`, `"favorites"` or `"apps"`. Mirmire opens your app again when the player leaves it. |
+| `select(game_id)` | Tells Mirmire which game the player is on, so a handheld's second screen shows it. `0` for none. |
+| `reload()` | Reads the library again and emits `loaded`. Called for you when the app comes back to the front. |
+| `leave()` | Closes the app, which ends Big Picture and shows Mirmire's home. |
+
+```gdscript
+func _ready() -> void:
+    Mirmire.loaded.connect(_show)      # again each time the app comes back from a game
+    _show()
+
+func _show() -> void:
+    for game in Mirmire.games:
+        var cover := Mirmire.picture(game.get("art"))      # null when the game has no art
+        print(game.title, " · ", Mirmire.system_of(game).get("name", ""))
+
+func _on_cover_pressed(game: Dictionary) -> void:
+    Mirmire.play(game.id)
+```
+
 ## Sharing your app
 
 A Big Picture app is installed like any Android app, from wherever you publish it. Mirmire lists it as soon as it's installed. Say in your description that it needs Mirmire, and which bridge version it was made for.

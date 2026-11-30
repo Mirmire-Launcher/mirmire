@@ -31,9 +31,46 @@ Mirmire.select(game.id)      # which game the player is on, for a handheld's sec
 Mirmire.leave()              # Big Picture is over
 ```
 
-`Mirmire.settings` has the player's button style (`xbox`, `playstation`, `nintendo`), whether A and B are swapped, and their menu sound level. Follow them.
+The [full list](#the-mirmire-autoload-in-full) of what the autoload offers is below.
 
 On a computer there is no Mirmire, so the autoload fills in a few sample games and `Mirmire.connected` is false: you can build and run your scenes in the editor as usual.
+
+## The `Mirmire` autoload, in full
+
+Everything below is on the `Mirmire` autoload (`addons/mirmire_bridge/mirmire.gd`), available from any script.
+
+**Signal**
+
+| Name | When |
+|---|---|
+| `loaded` | The library was read, or read again after a game or one of Mirmire's screens. Connect to it, and also read once in `_ready()`. |
+
+**Data**
+
+| Name | What it holds |
+|---|---|
+| `connected` | `true` when Mirmire opened the app and shared its library. `false` in the editor and when the app is opened on its own; sample games stand in then. |
+| `problem` | Why it isn't connected, as text you can show the player. Empty when all is well. |
+| `profile` | The player using Mirmire now. |
+| `games` | An `Array` of games, each a `Dictionary`: `id`, `title`, `system`, `local` (on the device; when `false` Mirmire downloads it first), `favorite`, `lastPlayed` (milliseconds since 1970), `playCount`, `year`, `genre`, `art`. `lastPlayed`, `year`, `genre` and `art` are missing when unknown, so read them with `game.get("year")`. |
+| `systems` | An `Array` of consoles: `id`, `name`, `shortName`, `maker`, `icon`, `games` (how many), `disc` (its games came on discs). |
+| `settings` | `buttonStyle` (`"xbox"`, `"playstation"` or `"nintendo"`), `swapAB` (the player confirms with B), `soundLevel` (0, silent, to 10). |
+| `achievements` | RetroAchievements when the player is signed in: `user`, `points`, `weekUnlocks`, `weekPoints`, `avatar`. An empty `Dictionary` otherwise. |
+| `logo` | The address of Mirmire's logo, for `picture()`. Empty when there is none. |
+
+**Functions**
+
+| Call | What it does |
+|---|---|
+| `picture(address) -> Texture2D` | The picture at an address Mirmire shared: a game's `art`, a console's `icon`, `logo`, or the `avatar` in `achievements`. `null` when there is none. Read and decoded on the calling thread, then kept, so the second call for the same address is free. |
+| `system_of(game) -> Dictionary` | The console a game is for, or an empty `Dictionary`. |
+| `play(game_id)` | Asks Mirmire to start the game. Mirmire comes to the front, does its save checks and any download, plays it, and opens your app again when it ends. |
+| `open(screen)` | Opens one of Mirmire's screens over Big Picture: `"settings"`, `"achievements"`, `"widgets"`, `"all"`, `"recent"`, `"favorites"` or `"apps"`. Mirmire opens your app again when the player leaves it. |
+| `select(game_id)` | Tells Mirmire which game the player is on, so a handheld's second screen shows it. `0` for none. |
+| `reload()` | Reads the library again and emits `loaded`. Called for you when the app comes back to the front. |
+| `leave()` | Closes the app, which ends Big Picture and shows Mirmire's home. |
+
+The data comes from Mirmire's library as described in [Make a Big Picture app](../../docs/BRIDGE.md#3-the-library). Mirmire may add fields over time, so don't fail on one you don't know.
 
 ## Try it
 
