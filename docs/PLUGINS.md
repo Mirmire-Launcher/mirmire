@@ -117,7 +117,7 @@ A game looks like this:
 
 `cover` is a web address; showing it needs the `internet` permission too. `mirmire.games.art(id)` doesn't, and also works for artwork kept on the player's own storage, so prefer it.
 
-From API 4, games in a list also have `added` (when the game joined the library), `genre`, `rating` (out of 5, to one decimal; 0 when unknown) and `status` (`"want_to_play"`, `"playing"`, `"completed"`, or empty). `mirmire.games.get(id)` adds what's too long for a list: `description`, `developer`, `publisher`, `released`, `players`, `playCount`, and `achievements` and `achievementsEarned` (RetroAchievements).
+From API 4, games in a list also have `added` (when the game joined the library), `genre`, `rating` (out of 5, to one decimal; 0 when unknown), `year` (the year it came out, 0 when unknown; from Mirmire 1.3.5, so check for it and fall back to `released` from `games.get()`) and `status` (`"want_to_play"`, `"playing"`, `"completed"`, or empty). `mirmire.games.get(id)` adds what's too long for a list: `description`, `developer`, `publisher`, `released`, `players`, `playCount`, and `achievements` and `achievementsEarned` (RetroAchievements).
 
 ### AI
 
@@ -184,6 +184,8 @@ The theme's colors are set as CSS variables on the page, so your widget matches 
 
 The variables are `--primary`, `--on-primary`, `--secondary`, `--tertiary`, `--background`, `--on-background`, `--surface`, `--on-surface`, `--surface-variant`, `--on-surface-variant`, `--outline` and `--error`.
 
+Three more are the same in every theme, because they mean something: `--favorite` (the pink-red of a favorite's heart), `--gold` (ratings and trophies) and `--success` (it worked, or it's on the device). They're there from Mirmire 1.3.5, so give a fallback: `fill: var(--favorite, #FF6B8A)`, `var(--gold, #FFC23D)`, `var(--success, #4FD18B)`. Prefer a small picture to words for this kind of fact (a heart, a star, a cloud with a tick or an arrow): the catalog's Big Pictures show how.
+
 The page background is transparent: Mirmire draws the card behind your widget, with the theme's shape, and the focus outline around it.
 
 ### An options page
@@ -194,7 +196,7 @@ Theme Studio previews the widget page only; add an options page (or other pages 
 
 ## Make a Big Picture
 
-A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall) and [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar) in the catalog are complete ones, each a single readable file. Theme Studio's **New Big Picture** starts from Game Wall, and Crossbar is among its templates.
+A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall), [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar), [Ledger](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/ledger) and [Timeline](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/timeline) in the catalog are complete ones, each a single readable file, and each a different idea of what a library can look like. Theme Studio's **New Big Picture** starts from Game Wall, and the others are among its templates.
 
 ```json
 {

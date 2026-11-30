@@ -2,7 +2,7 @@
 
 This is the file format reference. For a walkthrough, see [Make your own themes and icon packs](CREATING.md), or design a pack in **[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/)**.
 
-A theme is a ZIP whose **root** contains `theme.json`. Open **Settings › Look › Import ZIP** in the app to install one. Importing the same `id` replaces that pack.
+A theme is a ZIP whose **root** contains `theme.json`. Open **Settings › Themes › Add a theme ZIP** in the app to install one, or share it with every player through the [themes catalog](https://github.com/Mirmire-Launcher/mirmire-themes#add-your-theme). A theme in the catalog also has a `"description"` in `theme.json`. Importing the same `id` replaces that pack.
 
 `version` is the schema version and must be `1`. IDs are 1–64 characters: lowercase letters, digits, hyphens or underscores, starting with a letter or digit. Unknown JSON keys are ignored.
 

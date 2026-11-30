@@ -88,7 +88,7 @@ Big Picture is a full-screen, controller-first home for TVs that switches on by 
 
 ### 🎨 A Big Picture of your own
 
-Big Picture comes in styles, and anyone can add one. A **Big Picture plugin** is a web page that fills the screen and is driven by the controller: install one from **Settings › Plugins** (Game Wall, a wall of covers, and Crossbar, in the style of 2000s console menus, are the first), then pick it in **Settings › Layout › Big Picture style**. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins).
+Big Picture comes in styles, and anyone can add one. A **Big Picture plugin** is a web page that fills the screen and is driven by the controller: install one from **Settings › Plugins** (the first are Game Wall, a wall of covers; Crossbar, in the style of 2000s console menus; Ledger, plain rows of text; and Timeline, your games in the order they came out), then pick it in **Settings › Layout › Big Picture style**. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins).
 
 ### 🧊 Big Picture in 3D, with Mirmire Cartouche
 
@@ -132,7 +132,7 @@ On Retroid and AYN handhelds, the stick lights follow the theme, the battery lev
 - **Dual-screen preview:** see your theme on both screens of a dual-screen handheld.
 - **Bring your own files:** wallpaper, console icons, backdrops, sounds and music. Files that use another frontend's names, like ES-DE or muOS, are matched automatically.
 
-Download the ZIP and import it in **Settings › Look** (a plugin in **Settings › Plugins**). See [Make your own themes and icon packs](docs/CREATING.md) and [Make plugins](docs/PLUGINS.md). To offer your plugin to every player, add it to [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins) with a pull request.
+Download the ZIP and add it in **Settings › Themes** (a plugin in **Settings › Plugins**). See [Make your own themes and icon packs](docs/CREATING.md) and [Make plugins](docs/PLUGINS.md). To offer yours to every player, add a theme or an icon pack to [mirmire-themes](https://github.com/Mirmire-Launcher/mirmire-themes), or a plugin to [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins), with a pull request. Both catalogs are listed inside Mirmire, with one press to install.
 
 ![Theme Studio with a live preview of a Mirmire theme remix](docs/images/site/theme-studio.jpg)
 

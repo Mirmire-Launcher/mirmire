@@ -230,7 +230,7 @@ Big Picture is a full-screen home made for controllers and TVs. Turn it on with 
 
 Anyone can make a Big Picture of their own as a plugin, and you can use it in place of Mirmire's.
 
-- **Install one** from **Settings › Plugins › Available plugins**, where Big Pictures are marked **Big Picture** (**Game Wall**, a wall of covers, and **Crossbar**, a bar of consoles crossed by a column of games over a moving wave, are the first), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
+- **Install one** from **Settings › Plugins › Available plugins**, where Big Pictures are marked **Big Picture** (the first are **Game Wall**, a wall of covers; **Crossbar**, a bar of consoles crossed by a column of games over a moving wave; **Ledger**, plain rows of text; and **Timeline**, your games in the order they came out), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
 - **Use it:** pick its name in **Settings › Layout › Big Picture style**, and turn on **Big Picture**.
 - **Its buttons are its own,** so look for its hints on screen. Two always belong to Mirmire: **Start** opens Mirmire's menu, with the volume, **All settings**, **Use Mirmire's Big Picture** (back to Mirmire's own style) and **Exit Big Picture**; and **L3** opens the quick menu. By touch, a **Menu** button appears in the top right corner when you touch the screen, and opens the same menu. Pressing B (or Back) three times quickly opens it too, whatever the plugin does.
 - **Sounds and music:** a plugin can bring its own menu sounds and background music. Where it doesn't, you hear your theme's. Either way, **Menu sounds** and **Background music** in Quick settings turn them on and off.
@@ -579,10 +579,11 @@ Passwords and keys are never backed up.
 
 ## Themes and layout
 
-- **Look:** theme (including **Green**, **Blue**, **Neon**, **Pearl** and **Sky Console**, styled after handheld and console menus), accent color, corners, animations, console icons, background (theme wallpaper, gradient, solid color, your own photo or video), and navigation sounds and music. **Get Iconic** and **Get Console Icon Pack** download extra art. You can also import theme or icon-pack ZIPs.
+- **Themes:** choose a theme (including **Green**, **Blue**, **Neon**, **Pearl** and **Sky Console**, styled after handheld and console menus) and, under **Theme add-ons**, a console icon pack that works with any theme. **Available themes** and **Available add-ons** list what the [themes catalog](https://github.com/Mirmire-Launcher/mirmire-themes) has that you don't: press **Install** and it's downloaded, checked and selected. **Iconic** and **Console Icon Pack** are there too; their art is downloaded from their authors on your device, not from the catalog. **Add a theme ZIP** and **Add an icon pack ZIP** take one from the device, and what you added can be removed on the same page.
+- **Look:** what styles the theme you chose: accent color, corners, animations, background (theme wallpaper, gradient, solid color, your own photo or video), and navigation sounds and music.
 - **Layout:** **Text and icon size** (80–150%, like Android's display size: menus, dialogs and widgets all follow it), screen orientation, **Keep the screen on** (off, while charging, or always, while Mirmire is open), top bar or side menu (the side menu scrolls when it has more buttons than fit), consoles view, console tiles or icons only (with icon size), games view, card size, artwork type, what's shown on cards, and video previews.
 
-Making your own theme, icon pack, widget plugin or Big Picture: try **[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/)** in your browser, and see [Make your own themes and icon packs](CREATING.md) and [Make plugins](PLUGINS.md). The file format is in [THEMES.md](THEMES.md).
+Making your own theme, icon pack, widget plugin or Big Picture: try **[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/)** in your browser, and see [Make your own themes and icon packs](CREATING.md) and [Make plugins](PLUGINS.md). The file format is in [THEMES.md](THEMES.md). Share a theme or an icon pack with everyone in [mirmire-themes](https://github.com/Mirmire-Launcher/mirmire-themes), and a plugin in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins).
 
 ## Profiles
 

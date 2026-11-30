@@ -26,8 +26,9 @@ Both are ZIP files you import in the app. The easiest way to make one is **[Mirm
    - Pick **Dual screen** under the preview to see a dual-screen handheld's second screen too.
 4. Open **Export** and press **Download ZIP**.
 5. Copy the ZIP to your device and import it in Mirmire:
-   - a theme: **Settings › Look › Import ZIP**;
-   - an icon pack: **Settings › Look › Console icons › Import icon pack**.
+   - a theme: **Settings › Themes › Add a theme ZIP**;
+   - an icon pack: **Settings › Themes › Add an icon pack ZIP**.
+6. Want every player to have it? Add it to **[mirmire-themes](https://github.com/Mirmire-Launcher/mirmire-themes#add-your-theme)** with a pull request, and it appears under **Settings › Themes › Available themes** (or **Available add-ons**, for an icon pack).
 
 Nothing you add leaves your browser, and your work is saved there as you go. Drop a whole folder onto the page and files are sorted by name: `snes.png` becomes the Super Nintendo icon, `sounds/move.wav` becomes the move sound, and so on.
 
@@ -127,7 +128,7 @@ icons/megadrive.png
 - **Consistency matters more than detail.** Use the same angle, lighting and outline weight across the set, and check that the icons read on both dark and light themes. Theme Studio's icon-pack mode previews them on Mirmire's default theme.
 - Consoles you skip keep Mirmire's icons.
 
-Players choose an icon pack in **Settings › Look › Console icons**. A chosen icon pack wins over a theme's own icons.
+Players choose an icon pack in **Settings › Themes**, under **Theme add-ons**. A chosen icon pack wins over a theme's own icons.
 
 ## Building a pack by hand
 

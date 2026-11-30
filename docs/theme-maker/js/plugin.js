@@ -27,6 +27,8 @@ export const TEMPLATES = [
   { id: "game-of-the-day", name: "Game of the day", detail: "Picks a game from your library each day", sizes: ["wide", "medium"], permissions: ["library"] },
   { id: "trophy-meter", name: "Trophy meter", detail: "This week's RetroAchievements points toward a goal", sizes: ["wide"], permissions: ["achievements"] },
   { id: "big-picture", name: "Game Wall", detail: "A whole Big Picture: a wall of covers you move around with the D-pad", kind: "bigpicture", sizes: [], permissions: ["library"] },
+  { id: "ledger", name: "Ledger", detail: "A whole Big Picture made of text: plain rows with dotted leaders, and one cover for the game you're on", kind: "bigpicture", sizes: [], permissions: ["library"] },
+  { id: "timeline", name: "Timeline", detail: "A whole Big Picture: your games along a line in the order they came out, year by year", kind: "bigpicture", sizes: [], permissions: ["library"] },
   { id: "crossbar", name: "Crossbar", detail: "A whole Big Picture: consoles along a bar, games down a column, over a moving wave, with the weather", kind: "bigpicture", sizes: [], permissions: ["library", "internet"] },
 ];
 
@@ -124,7 +126,7 @@ function shim(P, theme, base) {
     id: i + 1, title: g.title, system: g.system, systemName: SYSTEM[g.system]?.[1] || g.system,
     cover: g.box ? new URL(g.box, base).href : "", favorite: i === 1, lastPlayed: i < 3 ? Date.now() - i * 864e5 : 0,
     playTimeMinutes: [200, 45, 12, 0, 300, 0][i] || 0, onDevice: i % 2 === 0,
-    added: Date.now() - i * 6048e5, genre: g.genre || "", rating: [4.5, 4, 3.5, 0, 5, 3][i % 6], status: i === 0 ? "playing" : "",
+    added: Date.now() - i * 6048e5, year: g.year || 1989 + (i * 7) % 16, genre: g.genre || "", rating: [4.5, 4, 3.5, 0, 5, 3][i % 6], status: i === 0 ? "playing" : "",
     description: `${g.title}: a sample description, so you can lay out a game's details.`, developer: g.dev || "", publisher: "", released: g.year ? String(g.year) : "",
     players: g.players || "", playCount: i < 3 ? 4 - i : 0, achievements: 24, achievementsEarned: i < 3 ? 9 - i * 3 : 0,
   }));
@@ -143,6 +145,8 @@ function shim(P, theme, base) {
   var t = ${JSON.stringify(theme)};
   var r = document.documentElement.style;
   Object.keys(t.colors).forEach(function (k) { r.setProperty('--' + k.replace(/[A-Z]/g, function (c) { return '-' + c.toLowerCase(); }), t.colors[k]); });
+  // The same in every theme: a favorite's heart, gold (ratings, trophies) and "worked / on the device".
+  r.setProperty('--favorite', '#FF6B8A'); r.setProperty('--gold', '#FFC23D'); r.setProperty('--success', '#4FD18B');
   r.background = 'transparent';
   window.mirmire = {
     version: ${BIG_PICTURE_API}, size: ${JSON.stringify(big ? "bigpicture" : P.plugin.previewSize)}, theme: t,

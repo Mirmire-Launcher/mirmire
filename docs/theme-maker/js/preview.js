@@ -301,7 +301,7 @@ function settingsScene(t, view) {
       <div class="m-group">Sounds &amp; music</div>
       ${row("volume", "Navigation sounds", "Feedback for touch, controller and keyboard. Uses device media volume.", sw(true), 2)}
       ${row("music", "Theme music", "This theme's loop. Pauses while a game or preview is playing", sw(false), 3)}
-      <div class="m-actions"><button class="m-tile m-action primary" data-sfx="select">${icon("add", 20)}<span>Import ZIP</span></button><button class="m-tile m-action" data-sfx="select">${icon("sync", 20)}<span>Get more themes</span></button></div>
+      <div class="m-actions"><button class="m-tile m-action primary" data-sfx="select">${icon("add", 20)}<span>Add a theme ZIP</span></button><button class="m-tile m-action" data-sfx="select">${icon("sync", 20)}<span>Available themes</span></button></div>
     </div>
   </div>`;
 }
