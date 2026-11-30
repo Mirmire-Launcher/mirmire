@@ -215,6 +215,9 @@ a { color: var(--accent); }
 .start h1 { font-family: Oxanium, sans-serif; font-size: 40px; margin: 0 0 8px; letter-spacing: -.5px; }
 .start .lede { color: var(--ink-2); font-size: 16px; max-width: 640px; margin: 0 0 28px; }
 .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 34px; }
+/* A note under a row of ways, for what isn't made here. */
+.start-body .aside { margin: -16px 0 34px; color: var(--ink-2); font-size: 13px; }
+.start-body .aside a { color: var(--accent); }
 .way { position: relative; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 18px; display: grid; gap: 6px; transition: transform .15s, border-color .15s; }
 .way:hover { transform: translateY(-2px); border-color: var(--accent); }
 .way .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); margin-bottom: 6px; }

@@ -1051,8 +1051,9 @@ function drawStart() {
       <button class="way" data-start="blank"><span class="ic">${ui("palette", 22)}</span><b>New theme</b><span>Start from one color and build out.</span></button>
       <button class="way" data-start="icons"><span class="ic">${ui("gamepad", 22)}</span><b>New icon pack</b><span>Console icons that work with any theme.</span></button>
       <button class="way" data-start="plugin"><span class="ic">${ui("dashboard", 22)}</span><b>New widget plugin</b><span>A widget for the Home page, from a template.</span></button>
-      <button class="way" data-start="plugin:big-picture"><span class="ic">${ui("games", 22)}</span><b>New Big Picture</b><span>Your own Big Picture, as a plugin, from a template.</span></button>
+      <button class="way" data-start="plugin:big-picture"><span class="ic">${ui("viewAgenda", 22)}</span><b>New Big Picture</b><span>Your own Big Picture, as a plugin, from a template.</span></button>
     </div>
+    <p class="aside">Building a Big Picture in Godot or another engine? That's an app, not something made here: see <a href="../BRIDGE.html" target="_blank" rel="noopener">Make a Big Picture app</a> and start from the <a href="https://github.com/Mirmire-Launcher/mirmire/tree/main/samples/bigpicture-godot" target="_blank" rel="noopener">Godot starter</a>.</p>
     <h2>Open one you already have</h2>
     <div class="ways two">
       <label class="way"><span class="ic">${ui("zip", 22)}</span><b>Open a ZIP</b><span>Edit a theme, icon pack or plugin you already have.</span><input type="file" accept=".zip" data-openzip></label>
