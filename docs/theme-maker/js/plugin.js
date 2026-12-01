@@ -18,6 +18,7 @@ export const PERMISSIONS = [
   ["library", "See your games and open them", "mirmire.games.recent(), all(), open(id) and play(id), covers with mirmire.games.art(), and consoles with mirmire.systems.all()"],
   ["achievements", "See RetroAchievements stats", "mirmire.achievements(): points, rank, this week, streak"],
   ["ai", "Ask Mirmire's AI about games", "mirmire.ai.ask() for a tip about a game; mirmire.ai.chat() on a full-screen page"],
+  ["system", "See how busy the device is", "mirmire.system.stats(): processor, graphics, memory, storage, temperature and battery; needs plugin API 5"],
 ];
 
 export const TEMPLATES = [
@@ -184,6 +185,20 @@ function shim(P, theme, base) {
       select: function () {}
     },
     achievements: function () { return allow('achievements') ? ach : null; },
+    // Sample readings that move a little each time; in Mirmire they're the device's own (API 5).
+    system: {
+      stats: function () {
+        if (!allow('system')) return null;
+        var t = Date.now() / 1000, cpu = Math.round(40 + 25 * Math.sin(t / 3) + 8 * Math.random());
+        return {
+          cpu: { usage: cpu, speed: Math.round(cpu * 0.8), cores: [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) {
+            var max = i < 4 ? 2000 : 3200; return { mhz: Math.round(max * (0.25 + 0.7 * Math.random())), maxMhz: max }; }) },
+          gpu: { usage: Math.round(cpu * 0.6) }, ram: { used: 5300, total: 7600 }, disk: { used: 201000, total: 238000 },
+          temp: { cpu: 48.3, gpu: 46.1, battery: 31.2, status: 'normal' }, battery: { level: 82, charging: true }
+        };
+      },
+      tools: function () { if (allow('system')) say('In Mirmire, this opens Settings › Tools'); }
+    },
     // Mirmire draws this above the widget; the preview shows it along the top.
     bubble: function (text, o) {
       o = o || {};

@@ -45,13 +45,13 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `entry` | The page to open. Usually `index.html`. |
 | `sizes` | The sizes your widget can be: `small` (1×1), `wide` (2×1), `medium` (2×2) and `large` (4×2). |
 | `defaultSize` | The size it starts at. One of `sizes`. |
-| `permissions` | What else it may do: `internet`, `library`, `achievements` and `ai`. Leave it empty if it needs none. |
+| `permissions` | What else it may do: `internet`, `library`, `achievements`, `ai` and `system`. Leave it empty if it needs none. |
 | `sounds`, `music` | Optional, for a Big Picture: menu sounds and background music of its own. See [Sounds and music](#sounds-and-music). |
 | `kind` | Optional. `"widget"` (the default) or `"bigpicture"` for a [Big Picture](#make-a-big-picture). A Big Picture has no `sizes` or `defaultSize`, and needs `"api": 4`. |
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Permissions
@@ -65,13 +65,14 @@ Players see a plugin's permissions before they install it, so ask only for what 
 | `library` | `mirmire.games.recent()`, `all()`, `get(id)`, `open(id)` and `play(id)`, each game's artwork with `mirmire.games.art()`, and the consoles with `mirmire.systems`. A Big Picture can also mark favorites. |
 | `achievements` | `mirmire.achievements()`: RetroAchievements points, rank, this week's unlocks and the streak. |
 | `ai` | `mirmire.ai`: short lines from an AI model the player sets up, about a game or their collection. See [AI](#ai). |
+| `system` | `mirmire.system.stats()`: how busy the device is (processor, graphics, memory, storage, temperature and battery), and `mirmire.system.tools()` to open **Settings › Tools**. See [The device](#the-device). |
 
 ## The `window.mirmire` API
 
 Mirmire adds `window.mirmire` before your own scripts run.
 
 ```js
-mirmire.version        // 4
+mirmire.version        // 5
 mirmire.size           // "small", "wide", "medium" or "large"; "settings" on the options page; "bigpicture" for a Big Picture
 mirmire.theme          // { dark: true, colors: { primary: "#F5B54A", surface: "#1C1B22", ... } }
 
@@ -119,6 +120,27 @@ A game looks like this:
 `cover` is a web address; showing it needs the `internet` permission too. `mirmire.games.art(id)` doesn't, and also works for artwork kept on the player's own storage, so prefer it.
 
 From API 4, games in a list also have `added` (when the game joined the library), `genre`, `rating` (out of 5, to one decimal; 0 when unknown), `year` (the year it came out, 0 when unknown; from Mirmire 1.3.5, so check for it and fall back to `released` from `games.get()`) and `status` (`"want_to_play"`, `"playing"`, `"completed"`, or empty). `mirmire.games.get(id)` adds what's too long for a list: `description`, `developer`, `publisher`, `released`, `players`, `playCount`, and `achievements` and `achievementsEarned` (RetroAchievements).
+
+### The device
+
+With the `system` permission (and `"api": 5`), a plugin can read how busy the device is, for a performance monitor.
+
+```js
+mirmire.system.stats()
+// { cpu:     { usage: 37, speed: 54, cores: [{ mhz: 1400, maxMhz: 2800 }, ...] },
+//   gpu:     { usage: 21 },
+//   ram:     { used: 5300, total: 7600 },      megabytes
+//   disk:    { used: 201000, total: 238000 },  megabytes, the device's own storage
+//   temp:    { cpu: 48.3, gpu: 46.1, battery: 31.2, status: "normal" },   degrees Celsius
+//   battery: { level: 82, charging: true } }
+mirmire.system.tools()   // opens Settings › Tools: the same readings, closing background apps and clearing caches
+```
+
+- **Some values are `null`.** Android only shows `cpu.usage`, `gpu.usage`, `temp.cpu` and `temp.gpu` to apps with shell access, which the player sets up once in Mirmire (**Settings › Tools** explains how); some devices don't report them at all. `cpu.speed`, the cores' clock speed as a percent of their fastest, is usually there and is a fair stand-in for `cpu.usage`. A device with no battery has `battery.level: null`.
+- **`temp.status`** is how hot Android says the device is: `"normal"`, `"warm"`, `"hot"` or `"critical"` (`null` before Android 10).
+- **Ask every second or two, not faster.** Mirmire takes a new reading at most every 0.7 seconds however often you ask, and the first `cpu.usage` arrives with the second reading. Stop while `document.hidden` is true.
+
+[Vitals](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/vitals) in the catalog is a complete example.
 
 ### AI
 
