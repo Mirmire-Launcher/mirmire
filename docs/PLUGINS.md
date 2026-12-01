@@ -52,7 +52,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Permissions
@@ -75,7 +75,7 @@ Players see a plugin's permissions before they install it, so ask only for what 
 Mirmire adds `window.mirmire` before your own scripts run.
 
 ```js
-mirmire.version        // 6
+mirmire.version        // 7
 mirmire.size           // "small", "wide", "medium" or "large"; "settings" on the options page; "bigpicture" for a Big Picture
 mirmire.theme          // { dark: true, colors: { primary: "#F5B54A", surface: "#1C1B22", ... } }
 
@@ -108,6 +108,7 @@ mirmire.openSite("https://example.com/") // opens a website full screen inside M
                        // in "sites" (and their subdomains). The site is an ordinary web page: it gets no window.mirmire and
                        // none of your plugin's data. Links to other sites, and downloads, open in the device's browser.
 mirmire.http(url, o)   // with "internet": any web request, made by Mirmire. See Servers and web services
+mirmire.socket(url, o) // with "internet": a web socket, opened by Mirmire (API 7). See Web sockets
 mirmire.servers.list("romm")                    // with "romm" or "homeassistant": servers Mirmire is connected to
 mirmire.servers.request(id, "/api/stats", o)    // a request to one of them, signed in by Mirmire
 mirmire.close()        // on the options page: closes it
@@ -159,6 +160,7 @@ const r = await mirmire.http("http://192.168.1.20:8080/api/stats", {
   body: { name: "Mirmire" },                      // a string, or an object sent as JSON
   timeout: 15,                                    // seconds, 1 to 60
   as: "text",                                     // or "dataUrl" for a picture: a data: address for an <img>
+  selfSigned: true,                               // API 7: also accept the certificate a server made for itself (see below)
 });
 // { ok: true, status: 200, headers: { "content-type": "application/json" }, body: "…", json() }
 if (r.ok) console.log(r.json().ROMS);
@@ -171,7 +173,27 @@ else console.log(r.status ? "The server said " + r.status : "Can't reach it: " +
 - **No cookies are kept** between requests. Sign in for a token and send it in a header.
 - **Answers are up to 4 MB.**
 - **A server Mirmire already knows needs no sign-in:** see [Servers Mirmire is connected to](#servers-mirmire-is-connected-to). For any other, **ask the player for the server's address, and sign in from the options page.** Where the server can sign in a device with a code (RomM does), use that instead of asking for a password. Keep the token with `mirmire.storage`, which stays on the device.
+- **A server with its own certificate** (most NAS boxes and routers at an `https` address) is refused, as in any browser, unless you pass `selfSigned: true` (API 7). Mirmire then remembers the certificate the first time your plugin reaches that address, and accepts only that one there from then on; a different one fails with an `error`. Call `mirmire.certificates.forget(address)` when the player connects again from your options page, so a certificate the server made anew is taken as its own. A certificate the device already trusts passes as always. An older Mirmire ignores the option.
 - **Send what you read only to the server it came from.**
+
+#### Web sockets
+
+A page in a web view can't open `ws://` to a server on the player's network, or `wss://` to one with its own certificate. From API 7, `mirmire.socket()` can: Mirmire opens it.
+
+```js
+const s = mirmire.socket("ws://192.168.1.30/api/current", { selfSigned: true });
+s.onopen = () => s.send(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "core.ping", params: [] }));
+s.onmessage = (e) => console.log(JSON.parse(e.data));
+s.onclose = (e) => console.log(e.error ? "Lost it: " + e.error : "Closed");
+// s.readyState is 0 (opening), 1 (open), 2 (closing) or 3 (closed), as a browser's WebSocket; s.close() closes it
+```
+
+- **Text only**, up to 1 MB a message, and four sockets a page. `send()` throws when the socket isn't open.
+- **`onclose` always comes**, with an `error` when the socket failed or never opened (`onerror` gets the same just before).
+- **Mirmire closes it** when your page goes. A widget off screen keeps its socket: close it yourself when `document.hidden` turns true, and open it again when it's back.
+- **Check for it**: `if (mirmire.socket)`. On an older Mirmire fall back to `new WebSocket()`, which reaches `wss://` addresses with a trusted certificate.
+
+[NAS](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/nas) in the catalog uses both: it talks to a TrueNAS over its web socket, at the certificate the TrueNAS made for itself.
 
 [RomM](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/romm) in the catalog is a complete example: it finds the server, signs in with a code, and shows the server's numbers and latest games.
 

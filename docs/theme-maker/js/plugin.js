@@ -213,6 +213,23 @@ function shim(P, theme, base) {
         return read.then(function (text) { return done({ ok: r.ok, status: r.status, headers: h, body: text }); });
       }, function (e) { return done({ ok: false, status: 0, error: String(e && e.message || e) + ' (in the preview, the server must allow this page with CORS)', headers: {}, body: '' }); });
     },
+    // A web socket (API 7). In Mirmire it's opened by Mirmire, so ws:// on the player's own network and selfSigned work; the
+    // preview has only the browser's WebSocket, which this page can open to wss:// addresses with a trusted certificate.
+    socket: function (url) {
+      var s = { url: String(url), readyState: 0, onopen: null, onmessage: null, onclose: null, onerror: null,
+        send: function (text) { if (s.readyState !== 1) throw new Error('The web socket is not open'); ws.send(String(text)); }, close: function () { s.readyState = 2; if (ws) ws.close(); } }, ws = null;
+      function end(d) { if (s.readyState === 3) return; s.readyState = 3; if (d.error && s.onerror) s.onerror(d); if (s.onclose) s.onclose(d); }
+      setTimeout(function () {
+        if (!allow('internet')) return end({ code: 0, error: 'Not allowed' });
+        try { ws = new WebSocket(s.url); } catch (e) { return end({ code: 0, error: String(e && e.message || e) + ' (the preview can only open wss:// addresses)' }); }
+        ws.onopen = function () { s.readyState = 1; if (s.onopen) s.onopen({}); };
+        ws.onmessage = function (e) { if (typeof e.data === 'string' && s.onmessage) s.onmessage({ data: e.data }); };
+        ws.onerror = function () { end({ code: 0, error: "Can't connect (in the preview, only wss:// with a trusted certificate works)" }); };
+        ws.onclose = function (e) { end({ code: e.code, reason: e.reason }); };
+      }, 0);
+      return s;
+    },
+    certificates: { forget: function () {} },
     // Servers Mirmire is connected to (RomM libraries, Home Assistant; API 6). The preview has none: in Mirmire, list()
     // gives the player's own, and request() is signed in by Mirmire.
     servers: {
