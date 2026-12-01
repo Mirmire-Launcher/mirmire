@@ -111,7 +111,7 @@ On Retroid and AYN handhelds, the stick lights follow the theme, the battery lev
 ### And more
 
 - **👥 Profiles:** each player has their own saves, favorites and play time, with a PIN and a pixel-art avatar if you like.
-- **🧩 Plugins:** install widgets from the [plugin catalog](https://github.com/Mirmire-Launcher/mirmire-plugins) or a ZIP and turn each one on or off in **Settings › Plugins**, or make your own in Theme Studio and share it with a pull request.
+- **🧩 Plugins:** install widgets from the [plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html) or a ZIP and turn each one on or off in **Settings › Plugins**, or make your own in Theme Studio and share it with a pull request.
 - **🏠 Home Assistant:** dim the lights when a game starts on the TV, or run any scene or script when you play, stop or step away.
 - **✈️ Pack for a trip:** choose games to take offline. Everything syncs back when you're home.
 - **🎮 Play together:** invite a paired device on the same Wi-Fi to a netplay game.
