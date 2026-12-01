@@ -5,9 +5,19 @@
 <p align="center"><b>A retro game launcher for Android handhelds, phones and TVs that plays your whole library straight from your NAS.</b></p>
 
 <p align="center">
+  <a href="https://github.com/Mirmire-Launcher/mirmire/releases/latest"><img src="https://img.shields.io/github/v/release/Mirmire-Launcher/mirmire?label=latest&color=FFB84D&labelColor=0B1326" alt="Latest release"></a>
+  <a href="https://github.com/Mirmire-Launcher/mirmire/releases"><img src="https://img.shields.io/github/downloads/Mirmire-Launcher/mirmire/total?color=FF795D&labelColor=0B1326" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?labelColor=0B1326&logo=android&logoColor=white" alt="Android 8.0 or later">
+</p>
+
+<p align="center">
   <a href="https://github.com/Mirmire-Launcher/mirmire/releases/latest"><b>⬇ Download</b></a>
   &nbsp;·&nbsp;
+  <a href="https://mirmire-launcher.github.io/mirmire/"><b>🌐 Website</b></a>
+  &nbsp;·&nbsp;
   <a href="docs/GUIDE.md"><b>📖 User guide</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html"><b>🧩 Plugins</b></a>
   &nbsp;·&nbsp;
   <a href="https://mirmire-launcher.github.io/mirmire/theme-maker/"><b>🎨 Theme Studio</b></a>
 </p>
@@ -22,19 +32,31 @@
 
 Most launchers expect your games on the device and leave the emulators, saves and BIOS files to you. Mirmire is built around a library that lives on your storage, and takes care of the rest.
 
-## Highlights
+**Jump to:** [Your library](#your-library) · [Playing](#playing) · [Home page and plugins](#home-page-and-plugins) · [Big Picture](#big-picture) · [Profiles and parental controls](#profiles-and-parental-controls) · [And more](#and-more) · [Theme Studio](#make-it-yours-with-theme-studio) · [Download](#download) · [Screenshots](#screenshots) · [Documentation](#documentation)
+
+## Your library
 
 ### 📡 Your NAS is the library
 
 Browse thousands of games over SMB, SFTP, WebDAV or FTP with full artwork, straight from your [RomM](docs/GUIDE.md#romm) server with its covers and saves, or from Google Drive, Dropbox and OneDrive through [rclone](docs/RCLONE.md). Away from home, the same library keeps working through [Tailscale](docs/GUIDE.md#adding-your-games). Nothing is copied ahead of time: a game downloads when you press Play, and big games you haven't played in a while are cleared to free space. Artwork that ES-DE, RetroArch or LaunchBox already downloaded shows up straight away, and favorites, play time and collections come over from [Pegasus and LaunchBox](docs/GUIDE.md#bring-over-from-pegasus-or-launchbox).
 
-### 🔄 Pick up where you left off, on any device
+### 🧹 A clean, complete library
 
-Saves, save states and favorites sync with your storage. Pick up your handheld and the home screen offers to continue the game you were playing on your phone, from the same moment. Press power mid-game and your saves upload before the device sleeps. Devices without shared storage pair over Wi-Fi with a 6-digit code, or sync saves through [Syncthing](docs/GUIDE.md#syncthing). Played the same game on two devices before they synced? Mirmire asks which save to keep, or keeps both, and never overwrites progress.
+One version of each game, picked by your preferred regions. Betas and demos are hidden, files are checked against No-Intro so bad dumps stand out, and the BIOS checker tests every file each emulator needs by checksum, says exactly which folder it belongs in, and copies the right files from your storage. A game whose console is missing one tells you before you press Play.
 
-| Sync & backup | Continue on another device |
+| Library cleanup | BIOS files |
 |---|---|
-| ![Sync and backup](screenshots/61-settings-sync.jpg) | ![Continue on another device](screenshots/47-continue.jpg) |
+| ![Library cleanup](screenshots/45-library-cleanup.jpg) | ![BIOS files](screenshots/48-bios.jpg) |
+
+### 🗂️ Browse your way
+
+A **Featured** view for your consoles, and games as a list with a preview pane, a cover grid or a showcase. Mark games **Want to play**, **Playing** or **Completed**, and **Spotlight** leads with a daily pick over shelves that say why their games are there. Games rebuilt as Android apps get their own **Ports** console. A quick menu is always on **L3**.
+
+### 🖥️ Your PC games, streamed
+
+Games you stream with Moonlight, Artemis or Steam Link sit in their own **Streaming** console, next to everything else. Press Play and the game opens straight in the stream. A streamed game that's also in your Steam library shows once, with a **Stream** button.
+
+## Playing
 
 ### ⚙️ RetroArch and standalone emulators, set up for you
 
@@ -46,17 +68,27 @@ Original Xbox plays in hakuX, Xbox 360 in Xendroid Plus, PS2 in ARMSX2, PS3 in A
 |---|---|
 | ![RetroArch settings](screenshots/13-retroarch-device.jpg) | ![Per console](screenshots/14-retroarch-per-console.jpg) |
 
-### 🧹 A clean, complete library
+### 🔄 Pick up where you left off, on any device
 
-One version of each game, picked by your preferred regions. Betas and demos are hidden, files are checked against No-Intro so bad dumps stand out, and the BIOS checker tests every file each emulator needs by checksum, says exactly which folder it belongs in, and copies the right files from your storage. A game whose console is missing one tells you before you press Play.
+Saves, save states and favorites sync with your storage. Pick up your handheld and the home screen offers to continue the game you were playing on your phone, from the same moment. Press power mid-game and your saves upload before the device sleeps. Devices without shared storage pair over Wi-Fi with a 6-digit code, or sync saves through [Syncthing](docs/GUIDE.md#syncthing). Played the same game on two devices before they synced? Mirmire asks which save to keep, or keeps both, and never overwrites progress.
 
-| Library cleanup | BIOS files |
+| Sync & backup | Continue on another device |
 |---|---|
-| ![Library cleanup](screenshots/45-library-cleanup.jpg) | ![BIOS files](screenshots/48-bios.jpg) |
+| ![Sync and backup](screenshots/61-settings-sync.jpg) | ![Continue on another device](screenshots/47-continue.jpg) |
+
+### 💡 Stick lights that react
+
+On Retroid and AYN handhelds, the stick lights follow the theme, the battery level, the console, the game's cover art or its performance mode. A one-time setup right on the device turns this on, with no computer or Shizuku needed.
+
+| Light options | A game's color |
+|---|---|
+| ![Stick lights](screenshots/36-device-lights.jpg) | ![Game light](screenshots/39-game-light.jpg) |
+
+## Home page and plugins
 
 ### 🧱 A Home page you build
 
-Clock, weather, calendar, your last game, achievements, play time, music from your storage, widgets from your other apps, and **plugins** shared as a ZIP, like Pixel Pal: a pal that lives on your home page, with hundreds of characters from OpenPets. Drag and resize widgets by touch, or arrange them with a controller.
+Clock, weather, calendar, your last game, achievements, play time, music from your storage, widgets from your other apps, and **plugins** shared as a ZIP, like Pixel Pal: a pal that lives on your home page, with hundreds of characters from OpenPets. Drag and resize widgets by touch, or arrange them with a controller. Widgets sit on pages that fit the screen, side by side or stacked, and can turn by themselves; **Tall** and **Full** widgets fill a page from top to bottom.
 
 Turn on AI in **Settings › AI** and Pixel Pal shares tips about the game you just played, chats when you're stuck and can float over the game. Use a free cloud AI (Gemini, Groq or OpenRouter) with your own key, your own server, or a model that runs offline on the device. Only game titles, consoles and what you type are sent.
 
@@ -66,21 +98,38 @@ Turn on AI in **Settings › AI** and Pixel Pal shares tips about the game you j
 | **Welcome back** | **Chat while you play** |
 | ![Pixel Pal welcomes you back after a game](screenshots/66-home-welcome.jpg) | ![Chat with Pixel Pal over a running game](screenshots/65-pal-chat.jpg) |
 
-### 🖥️ Your PC games, streamed
+### 🧩 Plugins
 
-Games you stream with Moonlight, Artemis or Steam Link sit in their own **Streaming** console, next to everything else. Press Play and the game opens straight in the stream. A streamed game that's also in your Steam library shows once, with a **Stream** button.
+A whole catalog of them, one press to install in **Settings › Plugins**: Big Picture styles, and widgets for your home servers (RomM, Pi-hole and AdGuard Home, Home Assistant, Jellyfin, Plex, Synology and TrueNAS, Tailscale and Headscale, OpenWrt), how you play (Steam, your play calendar, speedrun records), the newest emulators from EmuHub, and the device itself. Each one only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
 
-### 👨‍👩‍👧 Parental controls
+<p align="center">
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#game-wall"><img src="docs/images/plugins/game-wall/icon.png" width="48" height="48" alt="game wall"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#crossbar"><img src="docs/images/plugins/crossbar/icon.png" width="48" height="48" alt="crossbar"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ledger"><img src="docs/images/plugins/ledger/icon.png" width="48" height="48" alt="ledger"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#timeline"><img src="docs/images/plugins/timeline/icon.png" width="48" height="48" alt="timeline"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#romm"><img src="docs/images/plugins/romm/icon.png" width="48" height="48" alt="romm"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ad-blocker"><img src="docs/images/plugins/ad-blocker/icon.png" width="48" height="48" alt="ad blocker"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#home-assistant"><img src="docs/images/plugins/home-assistant/icon.png" width="48" height="48" alt="home assistant"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#jellyfin"><img src="docs/images/plugins/jellyfin/icon.png" width="48" height="48" alt="jellyfin"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#plex"><img src="docs/images/plugins/plex/icon.png" width="48" height="48" alt="plex"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#nas"><img src="docs/images/plugins/nas/icon.png" width="48" height="48" alt="nas"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#tailscale"><img src="docs/images/plugins/tailscale/icon.png" width="48" height="48" alt="tailscale"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#openwrt"><img src="docs/images/plugins/openwrt/icon.png" width="48" height="48" alt="openwrt"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#play-calendar"><img src="docs/images/plugins/play-calendar/icon.png" width="48" height="48" alt="play calendar"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#speedrun-clock"><img src="docs/images/plugins/speedrun-clock/icon.png" width="48" height="48" alt="speedrun clock"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#steam"><img src="docs/images/plugins/steam/icon.png" width="48" height="48" alt="steam"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#emuhub"><img src="docs/images/plugins/emuhub/icon.png" width="48" height="48" alt="emuhub"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#vitals"><img src="docs/images/plugins/vitals/icon.png" width="48" height="48" alt="vitals"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#sky-clock"><img src="docs/images/plugins/sky-clock/icon.png" width="48" height="48" alt="sky clock"></a>
+</p>
 
-Child profiles see only games up to the age you choose, using ESRB, PEGI and CERO ratings from ScreenScraper, RomM and LaunchBox. Set daily play time, allow or block single games, and keep it all behind a parent PIN. A running game is never cut off.
+<p align="center"><a href="https://mirmire-launcher.github.io/mirmire/catalog.html"><b>Browse the plugin catalog</b></a> · <a href="https://github.com/Mirmire-Launcher/mirmire-plugins">on GitHub</a> · <a href="docs/PLUGINS.md">Make your own</a></p>
 
-| Parental controls | Daily play time |
-|---|---|
-| ![Parental controls](screenshots/67-parental.jpg) | ![Daily play time for a child](screenshots/68-parental-time.jpg) |
+## Big Picture
 
 ### 📺 Big Picture and 🪟 dual screen
 
-Big Picture is a full-screen, controller-first home for TVs that switches on by itself when you dock. On the AYN Thor, AYANEO Pocket DS or a Retroid Dual Screen add-on, the second screen shows the selected game's art, description, achievements, manual and map, or your widgets.
+Big Picture is a full-screen, controller-first home for TVs that switches on by itself when you dock. It comes in two styles of its own, Mirmire and Mirmire Zen, and plugins add more. On the AYN Thor, AYANEO Pocket DS or a Retroid Dual Screen add-on, the second screen shows the selected game's art, description, achievements, manual and map, or your widgets.
 
 | Big Picture | Dual screen |
 |---|---|
@@ -100,19 +149,26 @@ Prefer your consoles in 3D? [Mirmire Cartouche](https://github.com/Mirmire-Launc
 | **Games on cartridges** | **Games on discs** |
 | ![Nintendo 64 games on their cartridges, their box art as the labels](screenshots/56i-cartouche-cartridges.jpg) | ![Battlefield 2: Modern Combat on its Xbox 360 disc, its box art as the label](screenshots/56d-cartouche-shelf.jpg) |
 
-### 💡 Stick lights that react
+## Profiles and parental controls
 
-On Retroid and AYN handhelds, the stick lights follow the theme, the battery level, the console, the game's cover art or its performance mode. A one-time setup right on the device turns this on, with no computer or Shizuku needed.
+### 👨‍👩‍👧 Parental controls
 
-| Light options | A game's color |
+Child profiles see only games up to the age you choose, using ESRB, PEGI and CERO ratings from ScreenScraper, RomM and LaunchBox. Set daily play time, allow or block single games, and keep it all behind a parent PIN. A running game is never cut off.
+
+| Parental controls | Daily play time |
 |---|---|
-| ![Stick lights](screenshots/36-device-lights.jpg) | ![Game light](screenshots/39-game-light.jpg) |
+| ![Parental controls](screenshots/67-parental.jpg) | ![Daily play time for a child](screenshots/68-parental-time.jpg) |
 
-### And more
+**👥 Profiles:** each player has their own saves, favorites and play time, with a PIN and a pixel-art avatar if you like.
 
-- **👥 Profiles:** each player has their own saves, favorites and play time, with a PIN and a pixel-art avatar if you like.
-- **🧩 Plugins:** install widgets from the [plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html) or a ZIP and turn each one on or off in **Settings › Plugins**, or make your own in Theme Studio and share it with a pull request.
+## And more
+
+- **📊 Settings › Tools:** a live performance monitor for the processor, graphics, memory, storage and temperatures, with closing background apps, clearing caches and a fan profile.
 - **🏠 Home Assistant:** dim the lights when a game starts on the TV, or run any scene or script when you play, stop or step away.
+- **🧵 Texture packs:** a game's page lists the replacement texture packs made for it and installs one into the emulator that loads it.
+- **🕹️ Controller mapper:** see the connected controller drawn on screen and change any of its buttons.
+- **💾 Backups and settings sync:** back up your settings, keep them in sync between your devices, and restore a backup in setup.
+- **🖼️ Themes and icon packs from a catalog:** install them in one press in **Settings › Themes**, or add a ZIP.
 - **✈️ Pack for a trip:** choose games to take offline. Everything syncs back when you're home.
 - **🎮 Play together:** invite a paired device on the same Wi-Fi to a netplay game.
 - **🌡️ Learns how hot each game runs:** each console gets a battery, standard or performance mode, and games that ran hot step down to a cooler one.
@@ -120,6 +176,7 @@ On Retroid and AYN handhelds, the stick lights follow the theme, the battery lev
 - **🎨 Built for controllers:** every screen works with a gamepad, keyboard or touch, with Xbox, PlayStation or Nintendo button labels.
 - **📖 Manuals and maps** from ScreenScraper, your gamelists, ES-DE or LaunchBox.
 - **⬆️ Upload local games:** games in your local folder that are missing on the NAS go up with one tap in **Settings › Library**.
+- **🧹 Close the emulator when you come back** (Settings › Emulators), so the next game starts fresh.
 - **🎮 Standalone defaults that fit:** left on Automatic, Mirmire picks DuckStation for PS1, Mupen64Plus FZ for N64, WatermelonDS for DS and ARMSX2 for PS2 when they're installed.
 - **🔊 Volume in Settings › Device**, for handhelds where the buttons are hard to reach.
 
@@ -250,6 +307,18 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | ![Portrait consoles](screenshots/27-portrait-consoles.jpg) | ![Portrait games](screenshots/28-portrait-games.jpg) | ![Portrait details](screenshots/29-portrait-details.jpg) | ![Portrait settings](screenshots/30-portrait-settings.jpg) |
 
 </details>
+
+## Documentation
+
+| | |
+|---|---|
+| 📖 [User guide](docs/GUIDE.md) | Everything in the app, from setup to Settings |
+| ☁️ [Cloud storage with rclone](docs/RCLONE.md) | Google Drive, Dropbox and OneDrive as a library |
+| 🎨 [Make your own themes and icon packs](docs/CREATING.md) | With Theme Studio or by hand |
+| 🧾 [Theme format](docs/THEMES.md) | Every field a theme can set |
+| 🧩 [Make plugins](docs/PLUGINS.md) | Widgets and Big Pictures, and the `window.mirmire` API |
+| 🧊 [Make a Big Picture app](docs/BRIDGE.md) | A separate app, in Godot or any engine, as Big Picture |
+| 🛍️ [Plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html) · [Theme catalog](https://github.com/Mirmire-Launcher/mirmire-themes) | What's ready to install |
 
 ---
 
