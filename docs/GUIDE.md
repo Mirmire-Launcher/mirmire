@@ -3,8 +3,8 @@
 Everything Mirmire does, grouped the same way as its Settings.
 
 **Getting started:** [Install](#install) · [First-time setup](#first-time-setup) · [Adding your games](#adding-your-games) · [rclone (Google Drive, Dropbox, OneDrive)](#rclone-google-drive-dropbox-onedrive) · [RomM](#romm) · [Game streaming](#game-streaming-moonlight-and-steam-link)  
-**Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [Controls](#controls) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
-**Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup)  
+**Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
+**Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
 **Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Backups](#backups)  
 **Make it yours:** [Themes and layout](#themes-and-layout) · [Profiles](#profiles) · [Parental controls](#parental-controls) · [Home Assistant](#home-assistant) · [Stick lights](#stick-lights) · [Home screen widget](#home-screen-widget)  
@@ -23,25 +23,26 @@ The guided setup walks through everything in about two minutes. **Next** moves o
 
 ![Welcome](../screenshots/31-setup-welcome.jpg)
 
-1. **Your controller:** Xbox, PlayStation or Nintendo labels, and whether A/B are swapped.
+1. **Your controller:** Xbox, PlayStation or Nintendo labels, and whether A/B are swapped. **Map buttons** shows your controller and lets you change any button (see [Controls](#controls)).
 2. **Make it yours:** a theme and an accent color.
 3. **Your layout:** how consoles and games are shown, and whether to start in Big Picture. Turning Big Picture on here only saves the choice: it opens when setup finishes.
-4. **Local game folder:** a folder on this device for the games you play. Emulators can't open games straight from a NAS or server, so Mirmire copies a game from your network library here when you play it. Games already on this device stay where they are.
-5. **Connect your library:** your network storage or a device folder. If ES-DE, RetroArch or LaunchBox already downloaded artwork on this device, **Found on this device** lists it: Mirmire uses that artwork and game info straight away, without copying or changing it. If ES-DE plays games from a folder here, **Add this ROM folder** adds it in one tap. Saves, states, settings and BIOS files from RetroArch can come too (see [Bring over from RetroArch](#bring-over-from-retroarch)).
-6. **Other frontends** (optional): bring over favorites, play time, collections and artwork from Pegasus or LaunchBox (see [Bring over from Pegasus or LaunchBox](#bring-over-from-pegasus-or-launchbox)).
-7. **Save files:** where saves sync on your storage, or [Syncthing](#syncthing) to sync them straight between your devices.
-8. **Artwork:** where box art comes from.
-9. **Emulators:** which app plays each console.
-10. **Stream from your PC** (only when Moonlight, Artemis or Steam Link is installed): turn on **Add Moonlight games** or **Add Steam Link** to set up the ones you use (see [Game streaming](#game-streaming-moonlight-and-steam-link)).
-11. **RetroArch setup:** cores and recommended settings. **Check BIOS files** opens the [BIOS page](#bios-files); Back returns to setup.
-12. **Performance modes** (optional): a one-time setup, also used for stick lights on Retroid and AYN handhelds.
-13. **Trophies:** your RetroAchievements account (optional).
-14. **AI helper** (optional): Pixel Pal's hints and chat (see [AI](#ai)).
-15. **Home Assistant** (optional): turn on **I use Home Assistant** to connect it (see [Home Assistant](#home-assistant)).
-16. **Plugins** (optional): turn plugins on or off, or add one from a ZIP (see [Plugins](#plugins)).
-17. **3D Big Picture** (optional): install Mirmire Cartouche, open or remove it, and turn on **Use as Big Picture** to make it your Big Picture (see [Big Picture in 3D](#big-picture-in-3d-mirmire-cartouche)). Skip it and Big Picture stays Mirmire's own.
-18. **Artwork & info:** where box art and descriptions come from.
-19. **Who's playing?** Your name, color, avatar and an optional PIN; **Set up parental controls** for a parent PIN and children's profiles; and anyone else who plays.
+4. **This device:** make Mirmire the home screen, and give it what it needs from Android: **Notifications**, **All files access**, **Install apps**, **Display over other apps** and **Unrestricted battery use**. Each says what it's for, all are optional, and Android opens its own page for each (press Back to return). A row says **Done** once it's allowed.
+5. **Local game folder:** a folder on this device for the games you play. Emulators can't open games straight from a NAS or server, so Mirmire copies a game from your network library here when you play it. Games already on this device stay where they are.
+6. **Connect your library:** your network storage or a device folder. If ES-DE, RetroArch or LaunchBox already downloaded artwork on this device, **Found on this device** lists it: Mirmire uses that artwork and game info straight away, without copying or changing it. If ES-DE plays games from a folder here, **Add this ROM folder** adds it in one tap. Saves, states, settings and BIOS files from RetroArch can come too (see [Bring over from RetroArch](#bring-over-from-retroarch)). Set up before? Once a network library is connected, **Restore a backup** (under **Set up before?**) brings back your settings, emulator choices, favorites and themes from this device or another; then **Finish later**, as the rest is done.
+7. **Other frontends** (optional): bring over favorites, play time, collections and artwork from Pegasus or LaunchBox (see [Bring over from Pegasus or LaunchBox](#bring-over-from-pegasus-or-launchbox)).
+8. **Save files:** where saves sync on your storage, or [Syncthing](#syncthing) to sync them straight between your devices.
+9. **Artwork:** where box art comes from.
+10. **Emulators:** which app plays each console.
+11. **Stream from your PC** (only when Moonlight, Artemis or Steam Link is installed): turn on **Add Moonlight games** or **Add Steam Link** to set up the ones you use (see [Game streaming](#game-streaming-moonlight-and-steam-link)).
+12. **RetroArch setup:** cores and recommended settings. **Check BIOS files** opens the [BIOS page](#bios-files); Back returns to setup.
+13. **Performance modes** (optional): a one-time setup, also used for stick lights on Retroid and AYN handhelds.
+14. **Trophies:** your RetroAchievements account (optional).
+15. **AI helper** (optional): Pixel Pal's hints and chat (see [AI](#ai)).
+16. **Home Assistant** (optional): turn on **I use Home Assistant** to connect it (see [Home Assistant](#home-assistant)).
+17. **Plugins** (optional): turn plugins on or off, or add one from a ZIP (see [Plugins](#plugins)).
+18. **3D Big Picture** (optional): install Mirmire Cartouche, open or remove it, and turn on **Use as Big Picture** to make it your Big Picture (see [Big Picture in 3D](#big-picture-in-3d-mirmire-cartouche)). Skip it and Big Picture stays Mirmire's own.
+19. **Artwork & info:** where box art and descriptions come from.
+20. **Who's playing?** Your name, color, avatar and an optional PIN; **Set up parental controls** for a parent PIN and children's profiles; and anyone else who plays.
 
 ![Who's playing? in setup: your name, color and avatar](../screenshots/74-setup-players.jpg)
 
@@ -156,6 +157,8 @@ Press Play and the game opens straight in Moonlight. If a streamed game is also 
 
 - **Tabs:** Consoles, All games, Recent, Favorites, Spotlight and Apps (your Android apps, handy when Mirmire is the home screen).
 - **Views:** list with a preview pane, cover grid, or showcase. Switch with the buttons at the top or **R2**.
+- **Consoles view** (Settings › Layout): **Featured** shows the selected console with a row of its games, over a strip of every console; or **Grid** or **Carousel**. **Console tiles** off shows just the icons, at the size you pick.
+- **Ports** (Settings › Layout › **Ports as a console**): games rebuilt as Android apps of their own (recompilations, decompilations and source ports) show as a **Ports** console, with the original game's cover when it came from a console Mirmire has. Mirmire recognises many by itself; **Choose the ports** adds an app it didn't recognise, or takes one out. Play opens the app. **Android games as a console** does the same for the Android games on the device.
 - **Artwork type:** box art, 3D box, screenshot, title screen, cartridge, fan art and more. Switch with the artwork button or **L2**.
 - **Sort:** by name, last played, recently added or most played. Use the sort button or **Select**.
 - **Search:** the magnifier, or **Y**.
@@ -163,6 +166,7 @@ Press Play and the game opens straight in Moonlight. If a streamed game is also 
 Open a game for its details. **Download & play** downloads it to the device, then starts it. Games already on the device just say **Play**. **Offload** removes a game from the device: its saves and states sync to your storage first, and copies that are safely there are removed too. Artwork and play time stay, and downloading it again brings everything back. From the details page you can also:
 
 - favorite (**X**) and pin (**Y**); pinned games are never removed to free space;
+- put it on [your list](#your-list-and-the-quick-menu): **Want to play**, **Playing** or **Completed**;
 - refresh the game's information;
 - pick a different emulator for just this game;
 - change its RetroArch settings;
@@ -184,15 +188,9 @@ Turn on **Settings › Layout › Home page with widgets** to add a **Home** tab
 - **Mirmire's widgets:** Clock, Weather (pick a city and °C or °F; forecasts from Open-Meteo), Calendar (your next events, once you allow it), Continue playing, Recently played, Recently added, RetroAchievements, Achievement of the week, Play time, Library and Music.
 - **Music** plays MP3, M4A, FLAC, OGG or WAV files from a folder on your storage (and the folders inside it) while Mirmire is open, shuffled or in order. Choose the folder in its options. It pauses when a game starts or the screen turns off, and the theme's own music waits while it plays. Press the widget to play or pause.
 - **Plugins:** widgets made by players, such as **Pixel Pal**, which comes with Mirmire. Your pal walks around, gets hungry, bored and sleepy, naps at night, cheers when you come back from a game or earn achievements, and wears outfits on a schedule (pajamas at night, Halloween…). Select it to feed it, play ball or give it a pat. In its **Widget options**, name it (left blank, it goes by its OpenPets character's own name) and choose from hundreds of pals from [OpenPets](https://openpets.dev); the list and the pal you pick are kept, so both work offline after the first time. Under **AI hints** you can let your pal share a short tip or fun fact about the game you just played, and now and then a word about your collection. It's off until you turn it on, and it uses the AI you set up in **Settings › AI** (see [AI](#ai)). AI lines carry an **AI** tag, and the AI goes by the name you gave your pal (or Mirmire if you didn't name it). With AI on, the 💬 button next to your pal's name opens a chat: ask for tips, help getting past a level, trivia or what to play next; it knows the game you played last. Your pal keeps one conversation on the Home page and a separate one for each game while you play it, each with its last 20 messages, so a chat stays short and about the right game. **Clear chat** starts over. On a handheld with a second screen, keep your pal there while you play: it gives a tip when the game starts and checks in every few minutes. With RetroAchievements connected (and signed in inside RetroArch), its tips can be about where you are in the game, such as the level you're on. If the AI can't be reached, your pal just uses its usual lines. Import more under **Plugins › Import a plugin ZIP**, or in **Settings › Plugins**. Before installing, Mirmire shows what the plugin is allowed to do. To make your own, see [Make plugins](PLUGINS.md).
-
-### Plugins
-
-**Settings › Plugins** lists every plugin, with a switch to turn each one on or off. A plugin that's off stays installed but isn't offered or run; its widget on Home says it's turned off until you turn it back on. **Add a plugin** installs one from a ZIP, after showing what it may reach. **Remove** deletes a plugin you added, and its widgets with it; plugins that come with Mirmire, such as Pixel Pal, can only be turned off. **Theme Studio** opens the browser tool for making your own. The same page is a step in setup.
-
-![Settings › Plugins](../screenshots/75-settings-plugins.jpg)
 - **Apps:** widgets from other apps on the device, as on a phone's home screen. The first time, Android asks you to allow Mirmire to add them.
 
-Sizes are **Small** (1×1), **Wide** (2×1), **Medium** (2×2) and **Large** (4×2). Widgets fill the page in order, four across (two on a narrow screen). When they don't all fit on the screen they go onto more pages, and a page always shows whole widgets, never one cut off at the edge. Swipe left and right between pages (or move onto the next one with the D-pad); the dots at the bottom show where you are, and tapping a dot opens its page. Turn off **Settings › Layout › Widget pages side by side** to stack the pages instead: swipe up and down, with the dots on the left. **Turn widget pages by themselves** shows the next page every few seconds (you choose how many), waiting while you touch, move around or edit. To move a widget to another page, drag it past the edge of the page and hold it there until the page turns, then drop it. If that page is full, its last widgets move on to the next page to make room, like app icons on a phone. On a small widget, text shrinks a little to fit rather than being cut off.
+Sizes are **Small** (1×1), **Wide** (2×1), **Medium** (2×2), **Large** (4×2), **Tall** (two columns, the whole height of a page) and **Full** (the whole page). A page has two rows on a short screen and three or more on a taller one; with two rows, Tall is the same as Medium and Full the same as Large. Widgets fill the page in order, four across (two on a narrow screen). When they don't all fit on the screen they go onto more pages, and a page always shows whole widgets, never one cut off at the edge. Swipe left and right between pages (or move onto the next one with the D-pad); the dots at the bottom show where you are, and tapping a dot opens its page. Turn off **Settings › Layout › Widget pages side by side** to stack the pages instead: swipe up and down, with the dots on the left. **Turn widget pages by themselves** shows the next page every few seconds (you choose how many), waiting while you touch, move around or edit. To move a widget to another page, drag it past the edge of the page and hold it there until the page turns, then drop it. If that page is full, its last widgets move on to the next page to make room, like app icons on a phone. On a small widget, text shrinks a little to fit rather than being cut off.
 
 With a second screen in use, the Home tab leaves the main screen; choose **Home page widgets** for the second screen to keep them (see [Dual screen](#dual-screen)).
 
@@ -200,9 +198,31 @@ With a second screen in use, the Home tab leaves the main screen; choose **Home 
 |---|---|
 | ![Home page](../screenshots/53-home-page.jpg) | ![Pixel Pal](../screenshots/55-pixel-pet.jpg) |
 
+### Plugins
+
+**Settings › Plugins** has two pages: **Your plugins** and **Available plugins**. Both list plugins under what each is: **Big Picture** first, then the widgets by category (such as Home server, Play stats or Emulators), and **Other widgets** last.
+
+- **Your plugins:** each one shows who made it (or **Comes with Mirmire**) and what it can do, with a switch to turn it on or off. A plugin that's off stays installed but isn't offered or run; its widget on Home says it's turned off until you turn it back on. **Add a plugin** installs one from a ZIP. **Remove** deletes a plugin you added, and its widgets with it; plugins that come with Mirmire, such as Pixel Pal, can only be turned off.
+- **Available plugins** is the [plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html): every plugin you don't have yet, and newer versions of the ones you do. **Install** shows what the plugin can do before it installs (**Plugins can't read your files, saves or settings, or anything not listed here**). A plugin that needs a newer Mirmire says so.
+- **Update all** installs every update. Updates that ask for nothing new install right away; one that asks for more than before waits for you to say yes.
+- **Your own servers:** plugins such as RomM, Ad blocker, Home Assistant, Jellyfin, Plex, NAS, Tailscale and OpenWrt show a server on your network. A plugin that uses the RomM library or the Home Assistant you set up in Mirmire needs no sign-in of its own: Mirmire signs in for it, and the plugin never sees your password or token.
+- **Make your own:** **Theme Studio** opens the browser tool for making one, and **Share your plugin** explains how to add it to the catalog. See [Make plugins](PLUGINS.md).
+
+The same page is a step in setup.
+
+![Settings › Plugins](../screenshots/75-settings-plugins.jpg)
+
 ## Big Picture
 
-Big Picture is a full-screen home made for controllers and TVs. Turn it on with the **⛶** button next to Search on the home screen, or in **Settings › Layout › Big Picture**. The switch in Settings only saves the choice: Big Picture opens once you're back on the home. **Big Picture style** picks Mirmire's own (below), [Big Picture in 3D](#big-picture-in-3d-mirmire-cartouche), or [one made as a plugin](#big-picture-from-a-plugin). It stays on, even after a restart, until you exit it.
+Big Picture is a full-screen home made for controllers and TVs. Turn it on with the **⛶** button next to Search on the home screen, or in **Settings › Layout › Big Picture**. The switch in Settings only saves the choice: Big Picture opens once you're back on the home. **Big Picture style** (Settings › Layout) picks how it looks:
+
+- **Mirmire:** shelves of games under a panel that tells you about the one selected: its rating, your play time, what it's about.
+- **Mirmire Zen:** one row at a time and nothing else: a picture and its name, the selected one in the middle (described below).
+- **Cartouche 3D**, once [Mirmire Cartouche](#big-picture-in-3d-mirmire-cartouche) is installed, and any [Big Picture plugin](#big-picture-from-a-plugin) or [Big Picture app](#big-picture-from-another-app) you've added.
+
+Big Picture opens with Mirmire's mark rising out of a ring of light, over a chime, with the style named underneath; it plays once each time you go into Big Picture, and a tap skips it. It stays on, even after a restart, until you exit it.
+
+In **Mirmire Zen**:
 
 - **The main menu** is a row of large cards: **Widgets** (your Home page, when it's on), **Continue** (your last game), **Consoles**, **All games**, **Recent**, **Favorites**, **Apps**, **Settings** and **Exit Big Picture**.
 - **Consoles, games and apps** open as a row of tiles: just the icon or cover, with its name underneath. The selected one sits in the middle.
@@ -307,23 +327,30 @@ Find all of this in **Settings › Layout › Dual screen**, where **Ask again a
 | L2 / R2 | Artwork type / view |
 | Select | Sort |
 | Start | Settings |
+| L3 (press the left stick) | [Quick menu](#your-list-and-the-quick-menu) |
 
 On a keyboard, arrows move, Enter selects, and Esc or Backspace goes back. On the Consoles screen, **B** returns to the first console, and up and down stay in the same column. In Settings, **right** opens the selected section's first option and **left** comes back to the list. Button labels follow **Settings › Controls**.
 
+**Map buttons** (Settings › Controls › **Check your controller**, and in setup's first step) draws the connected controller and follows your presses, with each button's job in Mirmire next to it. Select a job and press the button you want for it, or **Map all buttons** to go through them one by one. This applies in Mirmire's menus; inside a game the emulator uses its own mapping. **Reset** puts the buttons back.
+
 When a controller is connected, the buttons you can press are shown at the bottom right, low in the navigation bar's strip so they don't cover anything.
+
+## Your list and the quick menu
+
+**Your list.** On a game's page, **Add to list** puts it on **Want to play** (for later: it moves to **Playing** when you start it), **Playing** (you're in the middle of it) or **Completed** (finished, and left out of suggestions of what to play next). A small mark shows the game's list on its card, and Spotlight, Big Picture and the quick menu each have a **Want to play** shelf.
+
+**The quick menu.** Press the left stick (**L3**) on any screen to open it over what you're doing. **L1** and **R1** move between its lists: **Recent**, **Most played**, **Not played yet** (best rated first), **Favorites**, **Want to play** and **Search** (words in any order). **Surprise me** opens a random game you haven't completed, preferring games on the device. **L3** closes it.
 
 ## Spotlight and play time
 
-The **Spotlight** tab gathers:
+The **Spotlight** tab gathers challenges, collections and your play time:
 
 ![Spotlight](../screenshots/40-spotlight.jpg)
 
-- **Achievement of the week** from RetroAchievements, with a button to the game when it's in your library;
-- **Close to mastery:** games nearest to 100% of their achievements;
-- **Quick to play:** arcade, puzzle, fighting and other pick-up-and-play genres;
-- **Play together:** multiplayer games;
-- **Not tried yet:** a new pick every day;
-- **Your play time:** this week, all time, your top console and most played games.
+- **Today's pick:** one game a day, across the top over its own picture: a well-rated game you haven't played when there is one, never one you've completed.
+- **Achievement of the week** from RetroAchievements, with a button to the game when it's in your library.
+- **Shelves**, each saying why its games are there, and left out when empty: **Playing** and **Want to play** (your list), **Jump back in** (the last month), **Because you played** a game (same developer or kind of game), **Close to mastery** (nearest to 100% of their achievements), **Best rated, not played yet**, **Quick to play** (arcade, puzzle, fighting and other pick-up-and-play genres), **Play together** (two players or more), **Lucky dip** (a new handful every day), **New in your library** and **Haven't played in a while** (two months or more).
+- **Your play time:** this week, all time, sessions and your top console.
 
 ![Play together](../screenshots/41-spotlight-play-together.jpg)
 
@@ -364,6 +391,10 @@ Press **Test** to check it works. Only a game's title and console are sent for h
 
 - **Install** (hakuX, Xendroid Plus, ARMSX2, ARMSX3 and DroidDeck, which aren't on Google Play): Mirmire downloads the right APK from the emulator's official GitHub releases and hands it to Android, which asks you to confirm. The first time, Android asks you to allow Mirmire to install apps; turn on **Allow from this source**, go back and tap **Install** again. ARMSX2 and ARMSX3 get the build that suits your Android version and processor.
 - **Get** (everything else): opens the emulator's Google Play page, or its download site when it isn't on Play (for example WatermelonDS and DraStic).
+
+**More emulators from [EmuHub](https://getemuhub.app/).** Each console's emulator list ends with **More from EmuHub**: the emulators in EmuHub's catalog for that console that Mirmire doesn't list itself. One you have installed can be picked straight away (**Installed · select to play** that console with it); for the others, **Get** opens its page on EmuHub. **Use another installed app** picks any other emulator on the device.
+
+**Emulator updates.** At the top of **Settings › Emulators**, **Emulator updates by EmuHub** lists the emulators you have with a newer version out, with **Update** (or **Update all**). An update downloads from the emulator's official release and Android asks you to confirm; one without a download of its own opens its page on EmuHub. **Notify me about updates** checks once a day and sends a notification when there's a newer version; tapping it opens Settings › Emulators.
 
 **Close the emulator when you come back** (Settings › Emulators, off by default): when you return to Mirmire from a game, the emulator is closed, freeing its memory so the next game starts fresh. Quit the game in the emulator first: if you only switch away with Home or recent apps, anything the game hasn't saved is lost.
 
@@ -480,6 +511,20 @@ You'll find the steps in **Settings › Emulators › Performance modes**, **Set
 
 ---
 
+
+## Tools
+
+**Settings › Tools** shows how busy the device is, and frees up memory and space.
+
+- **Right now:** live readings for the **Processor**, **Graphics**, **Memory**, **Storage**, **Temperature** (processor, graphics and battery) and **Battery**. Android only shows the processor and graphics load, and the chip temperatures, to apps with shell access: until the [one-time setup](#performance-modes-and-stick-lights-one-time-setup) is done, those say **Needs shell access** and the processor's speed stands in.
+- **Free up:** **Close background apps** ends the apps open behind Mirmire to free memory (a game left running in one loses what it hasn't saved). **Clear temporary files** removes web data, downloaded manuals and installers. **Clear artwork cache** removes box art and screenshots, which download again. With shell access, **Clear every app's cache** does it for every app on the device; shader caches rebuild, so games may stutter at first, and saves and settings are kept.
+- **Fan** (on devices with a fan setting): **Fan profile** is the same setting as the device's own fan control: **Off**, **Quiet**, **Smart** or **Sport**. Changing it needs shell access.
+
+Widget plugins can show the same readings, such as **Vitals** from the [plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html), and select it to open Settings › Tools.
+
+## Device report
+
+**Settings › Device** starts with a **Device report**: the device's name and maker, Android version, chip (SoC), memory, graphics, screen and its performance tier. Under it, **Recommended settings** lists the RetroArch settings that suit this device, each with the reason, and **Apply** sets them all. They're worked out from the chip, memory and screen. With a Gemini key in [Settings › AI](#ai), **Refresh from the web** asks Gemini (with Google Search) for advice on this device and shows its sources; **Use built-in** goes back to Mirmire's own. **Open RetroArch settings** goes to [Emulators and RetroArch](#emulators-and-retroarch).
 
 ## Library cleanup
 
