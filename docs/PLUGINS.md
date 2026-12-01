@@ -48,6 +48,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `permissions` | What else it may do: `internet`, `library`, `achievements`, `ai` and `system`. Leave it empty if it needs none. |
 | `sounds`, `music` | Optional, for a Big Picture: menu sounds and background music of its own. See [Sounds and music](#sounds-and-music). |
 | `kind` | Optional. `"widget"` (the default) or `"bigpicture"` for a [Big Picture](#make-a-big-picture). A Big Picture has no `sizes` or `defaultSize`, and needs `"api": 4`. |
+| `category` | Optional, for a widget: what it's about in a word or two, such as `"Emulators"`, `"Play stats"`, `"Clock and weather"` or `"Device"`. **Settings › Plugins** lists plugins under these headings; use one that's already there if it fits. Without it, a widget is under **Other widgets**. A Big Picture is always under **Big Picture**. |
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
