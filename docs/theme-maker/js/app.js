@@ -1248,7 +1248,8 @@ function wire() {
     const d = (sel) => t.closest(sel);
     if (d("[data-section]")) { e.preventDefault(); section = d("[data-section]").dataset.section; drawEditor(); $("#editor").scrollTop = 0; return; }
     if (d("[data-scene]")) { view.scene = d("[data-scene]").dataset.scene; view.focus = true; drawScenes(); drawPreview(); return; }
-    if (d("[data-mode]")) { setMode(d("[data-mode]").dataset.mode); section = "basics"; redraw(); return; }
+    // The top bar's Theme, Icon pack and Plugin start one of those, so they also leave the welcome screen.
+    if (d("[data-mode]")) { closeStart(); setMode(d("[data-mode]").dataset.mode); section = "basics"; redraw(); return; }
     if (d("[data-start]")) {
       const v = d("[data-start]").dataset.start;
       if (v === "resume") { closeStart(); return redraw(); }
