@@ -179,7 +179,7 @@ Open a game for its details. **Download & play** downloads it to the device, the
 
 Turn on **Settings › Layout › Home page with widgets** to add a **Home** tab before Consoles. Mirmire opens on it, like a phone's home screen, with widgets you choose.
 
-- **Edit** (or press Select) lets you change the page. **Add widget** opens the list; select a widget to change its size, move it earlier or later, or remove it.
+- **To change the page,** long-press a widget. With a controller press Select, or hold A on a widget; with a keyboard or a remote, hold Enter (or OK) on one. **Done**, B, Back or Escape finishes. **Add widget** (X on a controller) opens the list; select a widget to change its size, move it earlier or later, or remove it.
 - **With touch,** it works like a phone's home screen: long-press a widget to pick it up and drag it to a new spot. In edit mode, drag a widget's right edge, bottom edge or corner handle to resize it, and press **×** to remove it.
 - **Mirmire's widgets:** Clock, Weather (pick a city and °C or °F; forecasts from Open-Meteo), Calendar (your next events, once you allow it), Continue playing, Recently played, Recently added, RetroAchievements, Achievement of the week, Play time, Library and Music.
 - **Music** plays MP3, M4A, FLAC, OGG or WAV files from a folder on your storage (and the folders inside it) while Mirmire is open, shuffled or in order. Choose the folder in its options. It pauses when a game starts or the screen turns off, and the theme's own music waits while it plays. Press the widget to play or pause.
@@ -192,7 +192,7 @@ Turn on **Settings › Layout › Home page with widgets** to add a **Home** tab
 ![Settings › Plugins](../screenshots/75-settings-plugins.jpg)
 - **Apps:** widgets from other apps on the device, as on a phone's home screen. The first time, Android asks you to allow Mirmire to add them.
 
-Sizes are **Small** (1×1), **Wide** (2×1), **Medium** (2×2) and **Large** (4×2). Widgets fill the page in order, four across (two on a narrow screen). On a small widget, text shrinks a little to fit rather than being cut off.
+Sizes are **Small** (1×1), **Wide** (2×1), **Medium** (2×2) and **Large** (4×2). Widgets fill the page in order, four across (two on a narrow screen). When they don't all fit on the screen they go onto more pages, and a page always shows whole widgets, never one cut off at the edge. Swipe left and right between pages (or move onto the next one with the D-pad); the dots at the bottom show where you are, and tapping a dot opens its page. Turn off **Settings › Layout › Widget pages side by side** to stack the pages instead: swipe up and down, with the dots on the left. **Turn widget pages by themselves** shows the next page every few seconds (you choose how many), waiting while you touch, move around or edit. To move a widget to another page, drag it past the edge of the page and hold it there until the page turns, then drop it. If that page is full, its last widgets move on to the next page to make room, like app icons on a phone. On a small widget, text shrinks a little to fit rather than being cut off.
 
 With a second screen in use, the Home tab leaves the main screen; choose **Home page widgets** for the second screen to keep them (see [Dual screen](#dual-screen)).
 
