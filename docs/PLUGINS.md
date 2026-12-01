@@ -43,7 +43,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `author`, `description` | Shown when someone installs it. |
 | `version` | A whole number. Raise it when you share an update, so Mirmire offers it to players who installed the plugin from the catalog. |
 | `entry` | The page to open. Usually `index.html`. |
-| `sizes` | The sizes your widget can be: `small` (1×1), `wide` (2×1), `medium` (2×2) and `large` (4×2). |
+| `sizes` | The sizes your widget can be: `small` (1×1), `wide` (2×1), `medium` (2×2), `large` (4×2), and `tall` (2 wide) and `full` (4 wide), which take every row of their page. See [Tall and Full](#tall-and-full). |
 | `defaultSize` | The size it starts at. One of `sizes`. |
 | `permissions` | What else it may do: `internet`, `library`, `achievements`, `ai` and `system`. Leave it empty if it needs none. |
 | `sounds`, `music` | Optional, for a Big Picture: menu sounds and background music of its own. See [Sounds and music](#sounds-and-music). |
@@ -54,6 +54,32 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
 | `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
+
+### Tall and Full
+
+The Home page is cut into pages of widgets, each as many rows tall as fit the screen: two on a short screen, three or more on a taller one. `small` to `large` are one or two rows. `tall` and `full` take every row their page has, so they fill it from top to bottom whatever the screen. On a two-row page they are exactly as tall as `medium` and `large`.
+
+`mirmire.rows` says how many rows your widget got. Lay it out for any number from two up: let a list or a graph take the room (`flex: 1`), and show more of it when there's more.
+
+The quickest way to add both to a widget that already has `medium` and `large` is to draw them as those two, with the extra rows to fill. Every widget in the [catalog](https://github.com/Mirmire-Launcher/mirmire-plugins) starts with the same few lines, first thing in its `<body>`:
+
+```html
+<script>
+(function () {
+  var real = mirmire.size, rows = mirmire.rows || 2;
+  if (real !== "tall" && real !== "full") return;
+  mirmire.realSize = real;
+  mirmire.size = real === "tall" ? "medium" : "large";
+  document.documentElement.classList.add(real);
+  // Lengths written against the height (vh) stay what they are at the usual two rows.
+  if (rows > 2) document.querySelectorAll("style").forEach(function (s) {
+    s.textContent = s.textContent.replace(/(\d*\.?\d+)vh\b/g, function (m, n) { return +(n * 2 / rows).toFixed(3) + "vh"; });
+  });
+})();
+</script>
+```
+
+After it, the rest of your page sees `medium` or `large`, `html.tall` and `html.full` are there for your CSS, and `mirmire.realSize` keeps the size the player chose. An older Mirmire doesn't know the two names and leaves them out of the sizes it offers, so listing them needs no `api`.
 
 ### Permissions
 
@@ -76,7 +102,8 @@ Mirmire adds `window.mirmire` before your own scripts run.
 
 ```js
 mirmire.version        // 7
-mirmire.size           // "small", "wide", "medium" or "large"; "settings" on the options page; "bigpicture" for a Big Picture
+mirmire.size           // "small", "wide", "medium", "large", "tall" or "full"; "settings" on the options page; "bigpicture" for a Big Picture
+mirmire.rows           // the rows of the board the widget takes: 1, 2, or every row of its page for "tall" and "full"
 mirmire.theme          // { dark: true, colors: { primary: "#F5B54A", surface: "#1C1B22", ... } }
 
 mirmire.storage.get("key")          // a string, or null

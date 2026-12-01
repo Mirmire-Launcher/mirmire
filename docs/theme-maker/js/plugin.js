@@ -11,6 +11,9 @@ export const SIZES = [
   ["wide", "Wide", "2 × 1", 2, 1],
   ["medium", "Medium", "2 × 2", 2, 2],
   ["large", "Large", "4 × 2", 4, 2],
+  // Every row of a page of widgets: three in this preview, two on a short screen, more on a tall one.
+  ["tall", "Tall", "2 × the page", 2, 3],
+  ["full", "Full", "4 × the page", 4, 3],
 ];
 
 export const PERMISSIONS = [
@@ -150,7 +153,7 @@ function shim(P, theme, base) {
   r.setProperty('--favorite', '#FF6B8A'); r.setProperty('--gold', '#FFC23D'); r.setProperty('--success', '#4FD18B');
   r.background = 'transparent';
   window.mirmire = {
-    version: ${BIG_PICTURE_API}, size: ${JSON.stringify(big ? "bigpicture" : P.plugin.previewSize)}, theme: t,
+    version: ${BIG_PICTURE_API}, size: ${JSON.stringify(big ? "bigpicture" : P.plugin.previewSize)}, rows: ${big ? 0 : (SIZES.find((s) => s[0] === P.plugin.previewSize) || [0, 0, 0, 0, 1])[4]}, theme: t,
     storage: { get: function (k) { return k in store ? store[k] : null; }, set: function (k, v) { if (v == null) delete store[k]; else store[k] = String(v); } },
     games: {
       recent: function (n) { return allow('library') ? games.filter(function (g) { return g.lastPlayed; }).slice(0, n || 5) : []; },
