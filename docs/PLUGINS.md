@@ -52,7 +52,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Permissions
@@ -62,10 +62,12 @@ Players see a plugin's permissions before they install it, so ask only for what 
 | Permission | Allows |
 |---|---|
 | *(none)* | Drawing itself, reacting to being selected, and keeping up to 64 KB of its own data. |
-| `internet` | Loading images and data from the web. Without it, every request outside the plugin's own files is blocked. With it, web requests go through Mirmire: they're cached, so what the plugin loaded once also works offline, and any site can be read with `fetch()`, whatever its CORS settings. |
+| `internet` | Loading images and data from the web. Without it, every request outside the plugin's own files is blocked. With it, web requests go through Mirmire: they're cached, so what the plugin loaded once also works offline, and any site can be read with `fetch()`, whatever its CORS settings. From API 6, `mirmire.http()` also sends POSTs, headers and logins to servers such as a RomM or Jellyfin on the player's own network. See [Servers and web services](#servers-and-web-services). |
 | `library` | `mirmire.games.recent()`, `all()`, `get(id)`, `open(id)` and `play(id)`, each game's artwork with `mirmire.games.art()`, and the consoles with `mirmire.systems`. A Big Picture can also mark favorites. |
 | `achievements` | `mirmire.achievements()`: RetroAchievements points, rank, this week's unlocks and the streak. |
 | `ai` | `mirmire.ai`: short lines from an AI model the player sets up, about a game or their collection. See [AI](#ai). |
+| `romm` | `mirmire.servers`: the RomM libraries the player added in **Settings › Library**, read-only. Mirmire signs each request in; the plugin never sees the password or token. See [Servers Mirmire is connected to](#servers-mirmire-is-connected-to). |
+| `homeassistant` | `mirmire.servers`: the Home Assistant the player connected in **Settings › Home Assistant**, to read states and run actions. The plugin never sees the token. |
 | `system` | `mirmire.system.stats()`: how busy the device is (processor, graphics, memory, storage, temperature and battery), and `mirmire.system.tools()` to open **Settings › Tools**. See [The device](#the-device). |
 
 ## The `window.mirmire` API
@@ -73,7 +75,7 @@ Players see a plugin's permissions before they install it, so ask only for what 
 Mirmire adds `window.mirmire` before your own scripts run.
 
 ```js
-mirmire.version        // 5
+mirmire.version        // 6
 mirmire.size           // "small", "wide", "medium" or "large"; "settings" on the options page; "bigpicture" for a Big Picture
 mirmire.theme          // { dark: true, colors: { primary: "#F5B54A", surface: "#1C1B22", ... } }
 
@@ -105,6 +107,9 @@ mirmire.openPage("chat.html") // opens another of the plugin's own pages full sc
 mirmire.openSite("https://example.com/") // opens a website full screen inside Mirmire. Only https addresses on the hosts
                        // in "sites" (and their subdomains). The site is an ordinary web page: it gets no window.mirmire and
                        // none of your plugin's data. Links to other sites, and downloads, open in the device's browser.
+mirmire.http(url, o)   // with "internet": any web request, made by Mirmire. See Servers and web services
+mirmire.servers.list("romm")                    // with "romm" or "homeassistant": servers Mirmire is connected to
+mirmire.servers.request(id, "/api/stats", o)    // a request to one of them, signed in by Mirmire
 mirmire.close()        // on the options page: closes it
 
 // With the "achievements" permission:
@@ -142,6 +147,51 @@ mirmire.system.tools()   // opens Settings › Tools: the same readings, closing
 - **Ask every second or two, not faster.** Mirmire takes a new reading at most every 0.7 seconds however often you ask, and the first `cpu.usage` arrives with the second reading. Stop while `document.hidden` is true.
 
 [Vitals](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/vitals) in the catalog is a complete example.
+
+### Servers and web services
+
+With the `internet` permission (and `"api": 6`), `mirmire.http()` makes any web request: a POST to sign in, an `Authorization` or `X-Api-Key` header, a PUT or DELETE. Mirmire makes it itself, so it works whatever the server's CORS settings and reaches a server on the player's own network (`http://192.168.1.20:8080`). That's what a dashboard widget for a home server needs: RomM, Jellyfin, Pi-hole, a download client.
+
+```js
+const r = await mirmire.http("http://192.168.1.20:8080/api/stats", {
+  method: "GET",                                  // or POST, PUT, PATCH, DELETE, HEAD
+  headers: { Authorization: "Bearer " + token },
+  body: { name: "Mirmire" },                      // a string, or an object sent as JSON
+  timeout: 15,                                    // seconds, 1 to 60
+  as: "text",                                     // or "dataUrl" for a picture: a data: address for an <img>
+});
+// { ok: true, status: 200, headers: { "content-type": "application/json" }, body: "…", json() }
+if (r.ok) console.log(r.json().ROMS);
+else console.log(r.status ? "The server said " + r.status : "Can't reach it: " + r.error);
+```
+
+- **It always resolves.** A server that can't be reached gives `ok: false`, `status: 0` and an `error`. A server that answers with an error gives `ok: false` with its `status` and `body`.
+- **Pictures from an http server** (most servers at home) won't show in an `<img>`: your page is https, and a web view won't show an http picture on it. Fetch them with `as: "dataUrl"` and use the answer as the `src`.
+- **Nothing is cached**, unlike `fetch()`. Keep what you need to show offline in `mirmire.storage`, and say when it's from.
+- **No cookies are kept** between requests. Sign in for a token and send it in a header.
+- **Answers are up to 4 MB.**
+- **A server Mirmire already knows needs no sign-in:** see [Servers Mirmire is connected to](#servers-mirmire-is-connected-to). For any other, **ask the player for the server's address, and sign in from the options page.** Where the server can sign in a device with a code (RomM does), use that instead of asking for a password. Keep the token with `mirmire.storage`, which stays on the device.
+- **Send what you read only to the server it came from.**
+
+[RomM](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/romm) in the catalog is a complete example: it finds the server, signs in with a code, and shows the server's numbers and latest games.
+
+### Servers Mirmire is connected to
+
+A player who already added a RomM library in **Settings › Library**, or connected Home Assistant in **Settings › Home Assistant**, shouldn't have to sign in again for a widget. With the `romm` or `homeassistant` permission (and `"api": 6`), a plugin can use those connections: it names the server and a path, and Mirmire sends the request with its own sign-in. The plugin never sees a password or token, and the request can't go to any other address.
+
+```js
+const servers = mirmire.servers.list("romm");   // or "homeassistant", or no argument for all the plugin may use
+// [{ id: "romm:3", kind: "romm", name: "RomM", url: "http://192.168.1.20:8080" }]
+if (servers.length) {
+  const r = await mirmire.servers.request(servers[0].id, "/api/stats");
+  if (r.ok) console.log(r.json().ROMS);
+}
+```
+
+- **The answer is the same as from `mirmire.http()`**: `ok`, `status`, `headers`, `body`, `json()`, and `as: "dataUrl"` for a picture.
+- **RomM is read-only**: GET and HEAD. **Home Assistant** takes GET and POST, under its `/api/`: `/api/states/light.desk` to read, `/api/services/light/toggle` with a `body` to run an action.
+- **`url` is for showing** where the server is, and for pictures the server shows without signing in. Pass `id` to `request()`.
+- **Offer your own sign-in as well**, with `mirmire.http()`, for players whose server isn't connected to Mirmire. [RomM](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/romm) does both: it uses the player's RomM library when there is one, and signs in with a code when there isn't.
 
 ### AI
 

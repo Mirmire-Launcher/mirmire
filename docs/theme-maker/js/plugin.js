@@ -199,6 +199,26 @@ function shim(P, theme, base) {
       },
       tools: function () { if (allow('system')) say('In Mirmire, this opens Settings › Tools'); }
     },
+    // In Mirmire the request is made by Mirmire itself, so CORS doesn't apply (API 6); the preview has only the browser's
+    // fetch(), so a server that doesn't allow this page's origin answers with status 0 here and works on the device.
+    http: function (url, o) {
+      o = o || {};
+      var headers = Object.assign({}, o.headers || {}), body = o.body;
+      if (body != null && typeof body !== 'string') { body = JSON.stringify(body); if (!headers['Content-Type']) headers['Content-Type'] = 'application/json'; }
+      function done(r) { r.json = function () { try { return JSON.parse(r.body); } catch (e) { return null; } }; return r; }
+      if (!allow('internet')) return Promise.resolve(done({ ok: false, status: 0, error: 'Not allowed', headers: {}, body: '' }));
+      return fetch(String(url), { method: o.method || 'GET', headers: headers, body: body == null ? undefined : body }).then(function (r) {
+        var h = {}; r.headers.forEach(function (v, k) { h[k] = v; });
+        var read = o.as === 'dataUrl' ? r.blob().then(function (blob) { return new Promise(function (ok) { var f = new FileReader(); f.onload = function () { ok(f.result); }; f.readAsDataURL(blob); }); }) : r.text();
+        return read.then(function (text) { return done({ ok: r.ok, status: r.status, headers: h, body: text }); });
+      }, function (e) { return done({ ok: false, status: 0, error: String(e && e.message || e) + ' (in the preview, the server must allow this page with CORS)', headers: {}, body: '' }); });
+    },
+    // Servers Mirmire is connected to (RomM libraries, Home Assistant; API 6). The preview has none: in Mirmire, list()
+    // gives the player's own, and request() is signed in by Mirmire.
+    servers: {
+      list: function () { if (perms.indexOf('romm') < 0 && perms.indexOf('homeassistant') < 0) { allow('romm'); return []; } console.info('mirmire.servers.list(): in Mirmire this lists the RomM libraries and Home Assistant the player connected; the preview has none'); return []; },
+      request: function () { return Promise.resolve({ ok: false, status: 0, error: 'No servers in the preview', headers: {}, body: '', json: function () { return null; } }); }
+    },
     // Mirmire draws this above the widget; the preview shows it along the top.
     bubble: function (text, o) {
       o = o || {};
