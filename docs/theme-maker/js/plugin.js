@@ -153,7 +153,7 @@ function shim(P, theme, base) {
   r.setProperty('--favorite', '#FF6B8A'); r.setProperty('--gold', '#FFC23D'); r.setProperty('--success', '#4FD18B');
   r.background = 'transparent';
   window.mirmire = {
-    version: ${BIG_PICTURE_API}, size: ${JSON.stringify(big ? "bigpicture" : P.plugin.previewSize)}, rows: ${big ? 0 : (SIZES.find((s) => s[0] === P.plugin.previewSize) || [0, 0, 0, 0, 1])[4]}, theme: t,
+    version: ${BIG_PICTURE_API}, size: ${JSON.stringify(big ? "bigpicture" : P.plugin.previewSize)}, rows: ${big ? 0 : (SIZES.find((s) => s[0] === P.plugin.previewSize) || [0, 0, 0, 0, 1])[4]}, host: "mirmire", theme: t,
     storage: { get: function (k) { return k in store ? store[k] : null; }, set: function (k, v) { if (v == null) delete store[k]; else store[k] = String(v); } },
     games: {
       recent: function (n) { return allow('library') ? games.filter(function (g) { return g.lastPlayed; }).slice(0, n || 5) : []; },

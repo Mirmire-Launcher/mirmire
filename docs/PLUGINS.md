@@ -7,6 +7,8 @@ A plugin is a small web page that Mirmire runs. There are two kinds:
 
 Plugins are ZIP files you import like a theme or an icon pack, so you can share them with anyone.
 
+Widget plugins also run in **[Mirmire Dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard)**, Mirmire's Home page as an app of its own, without the games: see [Plugins in Mirmire Dashboard](#plugins-in-mirmire-dashboard).
+
 The easiest way to make one is the **Plugin** mode of **[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/)**. Pick a template, edit the code, and see it live on a copy of the Home page (or, for a Big Picture, full screen with your keyboard as the controller), with sample games and achievements. Then press **Download ZIP**.
 
 ## What's in a plugin
@@ -104,6 +106,7 @@ Mirmire adds `window.mirmire` before your own scripts run.
 mirmire.version        // 7
 mirmire.size           // "small", "wide", "medium", "large", "tall" or "full"; "settings" on the options page; "bigpicture" for a Big Picture
 mirmire.rows           // the rows of the board the widget takes: 1, 2, or every row of its page for "tall" and "full"
+mirmire.host           // "mirmire", or "dashboard" in Mirmire Dashboard (see Plugins in Mirmire Dashboard)
 mirmire.theme          // { dark: true, colors: { primary: "#F5B54A", surface: "#1C1B22", ... } }
 
 mirmire.storage.get("key")          // a string, or null
@@ -440,6 +443,25 @@ On a phone, Big Picture is played by touch, and in landscape the camera cutout s
 - **No links.** Navigation away from the plugin's page is blocked. Use `mirmire.games.open(id)` to open a game, and `mirmire.openSite()` to show a website named in `sites`.
 - **Store little.** `mirmire.storage` holds up to 64 KB per plugin, and stays on the device.
 - **Only share what you're allowed to.** Credit art, fonts and sounds in `author` or a README in the ZIP.
+
+## Plugins in Mirmire Dashboard
+
+[Mirmire Dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard) is Mirmire's Home page on its own: a light dashboard and home screen for a homelab, a wall tablet or a TV box, with no game library. It installs widget plugins from the same catalog and runs them the same way: the same sizes (including **Tall** and **Full**), `mirmire.rows`, theme colors, options pages, `mirmire.openSite()`, `mirmire.http()`, `mirmire.socket()` and `selfSigned`.
+
+What it can't do is anything about games, so only some permissions work there:
+
+| Permission | In Mirmire Dashboard |
+|---|---|
+| `internet` | Works as in Mirmire. |
+| `system` | Works. Graphics load and some temperatures are `null` (Mirmire reads them through its own shell access), and `mirmire.system.tools()` opens Android's storage settings. |
+| `homeassistant` | Works, with the Home Assistant connected in the Dashboard's **Settings › Home Assistant**. |
+| `library`, `achievements`, `ai`, `emulators`, `romm` | Not available. A plugin that asks for any of them is listed under **Only in Mirmire** in the Dashboard's catalog and can't be installed there. |
+
+Big Picture plugins are Mirmire only.
+
+To check where it's running, read `mirmire.host`: `"dashboard"` in Mirmire Dashboard, `"mirmire"` in Mirmire (versions before 1.3.9 leave it out). In the Dashboard, `mirmire.games`, `mirmire.systems`, `mirmire.achievements()` and `mirmire.emulators` still exist and answer empty, and `mirmire.ai` answers with an error, so a plugin shared by both apps doesn't fail on them.
+
+To make a widget that works in both, ask only for `internet`, `system` or `homeassistant`. Every **Home server** plugin in the catalog except RomM does.
 
 ## Share your plugin in Mirmire's catalog
 

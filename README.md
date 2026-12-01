@@ -126,6 +126,10 @@ A whole catalog of them, one press to install in **Settings › Plugins**: Big P
 
 <p align="center"><a href="https://mirmire-launcher.github.io/mirmire/catalog.html"><b>Browse the plugin catalog</b></a> · <a href="https://github.com/Mirmire-Launcher/mirmire-plugins">on GitHub</a> · <a href="docs/PLUGINS.md">Make your own</a></p>
 
+### 🖥️ Mirmire Dashboard: the Home page on its own
+
+Just want the widgets? **[Mirmire Dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard)** is Mirmire's Home page as a separate, light app, without the games: a dashboard and home screen for your homelab, a wall tablet or a TV box. It installs the same home server, device and clock plugins from the catalog, has its own clock, weather and service-link widgets, and can be chosen as the home app. It installs beside Mirmire. [Which plugins run there](docs/PLUGINS.md#plugins-in-mirmire-dashboard).
+
 ## Big Picture
 
 ### 📺 Big Picture and 🪟 dual screen
@@ -319,6 +323,7 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | 🧾 [Theme format](docs/THEMES.md) | Every field a theme can set |
 | 🧩 [Make plugins](docs/PLUGINS.md) | Widgets and Big Pictures, and the `window.mirmire` API |
 | 🧊 [Make a Big Picture app](docs/BRIDGE.md) | A separate app, in Godot or any engine, as Big Picture |
+| 🖥️ [Mirmire Dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard) | The Home page and its plugins as a light dashboard app, without the games |
 | 🛍️ [Plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html) · [Theme catalog](https://github.com/Mirmire-Launcher/mirmire-themes) | What's ready to install |
 
 ---
