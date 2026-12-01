@@ -40,7 +40,7 @@ plugins, order = [], []
 for block in re.split(r"(?m)^## ", readme)[1:]:
     cat, body = block.split("\n", 1)
     cat = cat.strip()
-    rows = re.findall(r'(?m)^\| <img src="plugins/([a-z0-9-]+)/icon\.png"[^|]*\| \*\*\[(.+?)\]\(#([a-z0-9-]+)\)\*\* \| (.+) \| (.+?) \|$', body)
+    rows = re.findall(r'(?m)^\| <img src="plugins/([a-z0-9-]+)/icon\.png"[^|]*?\*\*\[(.+?)\]\(#([a-z0-9-]+)\)\*\* \| (.+) \| (.+?) \|$', body)
     if not rows:
         continue
     order.append(cat)
