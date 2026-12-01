@@ -66,7 +66,7 @@
     .brand img { width: 34px; height: 34px; border-radius: 9px; }
     nav .links { display: flex; gap: 6px; margin-left: auto; align-items: center; }
     nav .links a:not(.btn) { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; padding: 8px 11px; border-radius: 10px; transition: color .15s, background .15s; }
-    nav .links a:not(.btn):hover { color: var(--ink); background: var(--ghost); }
+    nav .links a:not(.btn):hover, nav .links a.here { color: var(--ink); background: var(--ghost); }
     nav .links a:not(.btn) .i { opacity: .8; font-size: 15px; }
     nav .links .btn { margin-left: 8px; }
     .mode { border: 1px solid var(--ghost-line); background: var(--ghost); color: var(--ink-2); width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; cursor: pointer; margin-left: 6px; font-size: 16px; }
@@ -453,6 +453,7 @@
       <div class="links">
         <a href="./" class="hide-sm"><svg class="i"><use href="#i-sparkles"/></svg>Home</a>
         <a href="theme-maker/" class="hide-sm"><svg class="i"><use href="#i-palette"/></svg>Theme Studio</a>
+        <a href="catalog.html" class="here" aria-current="page"><svg class="i"><use href="#i-plug"/></svg>Plugins</a>
         <a href="GUIDE.html"><svg class="i"><use href="#i-book"/></svg>Guide</a>
         <a class="gh" href="https://github.com/Mirmire-Launcher/mirmire-plugins" title="The plugin catalog on GitHub" aria-label="The plugin catalog on GitHub"><svg class="i solid"><use href="#i-github"/></svg><span>GitHub</span></a>
         <button class="mode" id="mode" aria-label="Switch light or dark mode" title="Light or dark mode"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
