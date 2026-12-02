@@ -168,6 +168,8 @@ function shim(P, theme, base) {
       },
       // In Mirmire this is an address Mirmire answers itself, whatever kind you ask for; here it's the sample cover.
       art: function (id) { var g = byId(games, id); return g ? g.cover : ''; },
+      // The sample games have no videos: none says "video": true, and this is an address with nothing behind it.
+      video: function () { return ''; },
       // In the preview, the first sample game is "being played".
       playing: function () { return allow('library') ? games[0] : null; }
     },

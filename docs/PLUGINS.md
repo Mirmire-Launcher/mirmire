@@ -54,7 +54,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Tall and Full
@@ -103,7 +103,7 @@ Players see a plugin's permissions before they install it, so ask only for what 
 Mirmire adds `window.mirmire` before your own scripts run.
 
 ```js
-mirmire.version        // 7
+mirmire.version        // 8
 mirmire.size           // "small", "wide", "medium", "large", "tall" or "full"; "settings" on the options page; "bigpicture" for a Big Picture
 mirmire.rows           // the rows of the board the widget takes: 1, 2, or every row of its page for "tall" and "full"
 mirmire.host           // "mirmire", or "dashboard" in Mirmire Dashboard (see Plugins in Mirmire Dashboard)
@@ -126,6 +126,9 @@ mirmire.games.art(id, "box", 300)
                          // argument is the largest side in pixels (48 to 1920; 480 when left out). Mirmire answers it
                          // from wherever the artwork is kept, so it needs no "internet" permission. Each kind but
                          // "marquee" falls back to another picture of the game; a game with none answers 404
+                         // From API 8 also "spine" and "back": scans of the box's spine and back. Like "marquee" they have no
+                         // stand-in, so most games answer 404; draw your own when the picture fails to load
+mirmire.games.video(id)  // an address for the game's video, to use as a <video> src (API 8). See below
 mirmire.systems.all()    // consoles that have games: [{ id: "snes", name: "Super Nintendo", games: 42, onDevice: 7 }]
 mirmire.systems.icon("snes", 300)   // an address for the console's icon, from the player's theme or icon pack
 
@@ -157,6 +160,17 @@ A game looks like this:
 `cover` is a web address; showing it needs the `internet` permission too. `mirmire.games.art(id)` doesn't, and also works for artwork kept on the player's own storage, so prefer it.
 
 From API 4, games in a list also have `added` (when the game joined the library), `genre`, `rating` (out of 5, to one decimal; 0 when unknown), `year` (the year it came out, 0 when unknown; from Mirmire 1.3.5, so check for it and fall back to `released` from `games.get()`) and `status` (`"want_to_play"`, `"playing"`, `"completed"`, or empty). `mirmire.games.get(id)` adds what's too long for a list: `description`, `developer`, `publisher`, `released`, `players`, `playCount`, and `achievements` and `achievementsEarned` (RetroAchievements).
+
+From API 8, a game also says whether it has a video (`"video": true`), and `mirmire.games.video(id)` is its address. Like artwork, Mirmire answers it from wherever the video is kept (the web, the device's storage or a NAS), so it needs no `internet` permission. A plugin that also runs on an older Mirmire checks that `mirmire.games.video` is there before using it.
+
+```html
+<video muted loop autoplay playsinline></video>
+<script>if (game.video && mirmire.games.video) document.querySelector("video").src = mirmire.games.video(game.id);</script>
+```
+
+- **Play it muted.** A page can't start sound by itself, and Mirmire's own music keeps playing behind your page.
+- **Most videos are MP4.** A few libraries keep an animated GIF or WebP where the video goes; a `<video>` can't play those, so on its `error` event show the same address in an `<img>`.
+- **One at a time.** Give `src` to the video the player is looking at, and take the element away when they move on.
 
 ### The device
 
@@ -322,7 +336,7 @@ Theme Studio previews the widget page only; add an options page (or other pages 
 
 ## Make a Big Picture
 
-A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. (Need a 3D engine or native speed instead of a web page? A separate app can be a Big Picture too: see [Make a Big Picture app](BRIDGE.md).) Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall), [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar), [Ledger](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/ledger) and [Timeline](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/timeline) in the catalog are complete ones, each a single readable file, and each a different idea of what a library can look like. Theme Studio's **New Big Picture** starts from Game Wall, and the others are among its templates.
+A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. (Need a 3D engine or native speed instead of a web page? A separate app can be a Big Picture too: see [Make a Big Picture app](BRIDGE.md).) Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall), [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar), [Ledger](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/ledger) and [Timeline](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/timeline) in the catalog are complete ones, each a single readable file, and each a different idea of what a library can look like. [Shelves](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/shelves) is a larger one: boxes in CSS 3D, console models drawn with three.js, and a game's video. Theme Studio's **New Big Picture** starts from Game Wall, and the others are among its templates.
 
 ```json
 {

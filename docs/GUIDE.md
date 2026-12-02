@@ -250,7 +250,7 @@ In **Mirmire Zen**:
 
 Anyone can make a Big Picture of their own as a plugin, and you can use it in place of Mirmire's.
 
-- **Install one** from **Settings › Plugins › Available plugins**, where Big Pictures are under the **Big Picture** heading (the first are **Game Wall**, a wall of covers; **Crossbar**, a bar of consoles crossed by a column of games over a moving wave; **Ledger**, plain rows of text; and **Timeline**, your games in the order they came out), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
+- **Install one** from **Settings › Plugins › Available plugins**, where Big Pictures are under the **Big Picture** heading (the first are **Game Wall**, a wall of covers; **Crossbar**, a bar of consoles crossed by a column of games over a moving wave; **Ledger**, plain rows of text; **Timeline**, your games in the order they came out; and **Shelves**, a room of wooden shelves with each console turning on its own stand and your games in their boxes, which you take down and open), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
 - **Use it:** pick its name in **Settings › Layout › Big Picture style**, and turn on **Big Picture**.
 - **Its buttons are its own,** so look for its hints on screen. Two always belong to Mirmire: **Start** opens Mirmire's menu, with the volume, **All settings**, **Use Mirmire's Big Picture** (back to Mirmire's own style) and **Exit Big Picture**; and **L3** opens the quick menu. By touch, a **Menu** button appears in the top right corner when you touch the screen, and opens the same menu. Pressing B (or Back) three times quickly opens it too, whatever the plugin does.
 - **Sounds and music:** a plugin can bring its own menu sounds and background music. Where it doesn't, you hear your theme's. Either way, **Menu sounds** and **Background music** in Quick settings turn them on and off.
@@ -551,7 +551,7 @@ The filter button above the games list switches between **Cleaned up**, **Everyt
 |---|---|
 | Auto | The best available for each game |
 | Libretro | Box art, screenshots and title screens. No account needed |
-| ScreenScraper | Adds 3D boxes, cartridges, fan art, videos and descriptions. A free account raises the daily limit |
+| ScreenScraper | Adds 3D boxes, cartridges, the spines and backs of boxes, fan art, videos and descriptions. A free account raises the daily limit |
 | RetroAchievements | Uses RetroAchievements images |
 
 Artwork already on your storage, in an ES-DE `downloaded_media` or `media` folder, is used first and kept on the device once loaded. Next, Mirmire uses artwork other frontends downloaded on this device: ES-DE's `downloaded_media` and gamelists, RetroArch's thumbnails and LaunchBox's images (when LaunchBox's folder is on normal storage, not inside the app). Nothing is copied or changed. Daijishō keeps its artwork inside the app, where Mirmire can't read it. Online lookups only run when you press **Find missing artwork online**.
