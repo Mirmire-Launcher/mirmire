@@ -100,13 +100,14 @@ Turn on AI in **Settings › AI** and Pixel Pal shares tips about the game you j
 
 ### 🧩 Plugins
 
-A whole catalog of them, one press to install in **Settings › Plugins**: Big Picture styles, and widgets for your home servers (RomM, Pi-hole and AdGuard Home, Home Assistant, Jellyfin, Plex, Synology and TrueNAS, Tailscale and Headscale, OpenWrt, Uptime Kuma), how you play (Steam, your play calendar, speedrun records), the newest emulators from EmuHub, and the device itself. Each one only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
+A whole catalog of them, one press to install in **Settings › Plugins**: Big Picture styles, and widgets for your home servers (RomM, Pi-hole and AdGuard Home, Home Assistant, Jellyfin, Plex, Synology and TrueNAS, Tailscale and Headscale, OpenWrt, Uptime Kuma, Proxmox), how you play (Steam, your play calendar, speedrun records), the newest emulators from EmuHub, and the device itself. Each one only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
 
 <p align="center">
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#game-wall"><img src="docs/images/plugins/game-wall/icon.png" width="48" height="48" alt="game wall"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#crossbar"><img src="docs/images/plugins/crossbar/icon.png" width="48" height="48" alt="crossbar"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ledger"><img src="docs/images/plugins/ledger/icon.png" width="48" height="48" alt="ledger"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#timeline"><img src="docs/images/plugins/timeline/icon.png" width="48" height="48" alt="timeline"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#shelves"><img src="docs/images/plugins/shelves/icon.png" width="48" height="48" alt="shelves"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#romm"><img src="docs/images/plugins/romm/icon.png" width="48" height="48" alt="romm"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ad-blocker"><img src="docs/images/plugins/ad-blocker/icon.png" width="48" height="48" alt="ad blocker"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#home-assistant"><img src="docs/images/plugins/home-assistant/icon.png" width="48" height="48" alt="home assistant"></a>
@@ -116,6 +117,7 @@ A whole catalog of them, one press to install in **Settings › Plugins**: Big P
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#tailscale"><img src="docs/images/plugins/tailscale/icon.png" width="48" height="48" alt="tailscale"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#openwrt"><img src="docs/images/plugins/openwrt/icon.png" width="48" height="48" alt="openwrt"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#uptime-kuma"><img src="docs/images/plugins/uptime-kuma/icon.png" width="48" height="48" alt="uptime-kuma"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#proxmox"><img src="docs/images/plugins/proxmox/icon.png" width="48" height="48" alt="proxmox"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#play-calendar"><img src="docs/images/plugins/play-calendar/icon.png" width="48" height="48" alt="play calendar"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#speedrun-clock"><img src="docs/images/plugins/speedrun-clock/icon.png" width="48" height="48" alt="speedrun clock"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#steam"><img src="docs/images/plugins/steam/icon.png" width="48" height="48" alt="steam"></a>
@@ -142,7 +144,7 @@ Big Picture is a full-screen, controller-first home for TVs that switches on by 
 
 ### 🎨 A Big Picture of your own
 
-Big Picture comes in styles, and anyone can add one. A **Big Picture plugin** is a web page that fills the screen and is driven by the controller: install one from **Settings › Plugins** (the first are Game Wall, a wall of covers; Crossbar, in the style of 2000s console menus; Ledger, plain rows of text; and Timeline, your games in the order they came out), then pick it in **Settings › Layout › Big Picture style**. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins). Building a 3D front end in Godot or another engine? A separate app can be a Big Picture as well, through the same bridge Mirmire Cartouche uses: see [Make a Big Picture app](docs/BRIDGE.md), which lists what a [Godot project](docs/BRIDGE.md#from-godot) gets, and start from the [Godot starter](samples/bigpicture-godot).
+Big Picture comes in styles, and anyone can add one. A **Big Picture plugin** is a web page that fills the screen and is driven by the controller: install one from **Settings › Plugins** (the first are Game Wall, a wall of covers; Crossbar, in the style of 2000s console menus; Ledger, plain rows of text; Timeline, your games in the order they came out; and Shelves, a 3D room of shelves with your games in their boxes), then pick it in **Settings › Layout › Big Picture style**. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins). Building a 3D front end in Godot or another engine? A separate app can be a Big Picture as well, through the same bridge Mirmire Cartouche uses: see [Make a Big Picture app](docs/BRIDGE.md), which lists what a [Godot project](docs/BRIDGE.md#from-godot) gets, and start from the [Godot starter](samples/bigpicture-godot).
 
 ### 🧊 Big Picture in 3D, with Mirmire Cartouche
 
