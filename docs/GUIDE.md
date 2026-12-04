@@ -158,7 +158,7 @@ Press Play and the game opens straight in Moonlight. If a streamed game is also 
 - **Tabs:** Consoles, All games, Recent, Favorites, Spotlight and Apps (your Android apps, handy when Mirmire is the home screen).
 - **Views:** list with a preview pane, cover grid, or showcase. Switch with the buttons at the top or **R2**.
 - **Consoles view** (Settings › Layout): **Featured** shows the selected console with a row of its games, over a strip of every console; or **Grid** or **Carousel**. **Console tiles** off shows just the icons, at the size you pick.
-- **Ports** (Settings › Layout › **Ports as a console**): games rebuilt as Android apps of their own (recompilations, decompilations and source ports) show as a **Ports** console, with the original game's cover when it came from a console Mirmire has. Mirmire recognises many by itself; **Choose the ports** adds an app it didn't recognise, or takes one out. Play opens the app. **Android games as a console** does the same for the Android games on the device.
+- **Ports** (Settings › Layout › **Ports as a console**): games rebuilt as Android apps of their own (recompilations, decompilations and source ports) show as a **Ports** console, with the original game's cover when it came from a console Mirmire has. Mirmire recognises many by itself; **Choose the ports** adds an app it didn't recognise, or takes one out. Play opens the app, and the original console's game links to it (see [Native ports](#native-ports)). **Android games as a console** does the same for the Android games on the device.
 - **Artwork type:** box art, 3D box, screenshot, title screen, cartridge, fan art and more. Switch with the artwork button or **L2**.
 - **Sort:** by name, last played, recently added or most played. Use the sort button or **Select**.
 - **Search:** the magnifier, or **Y**.
@@ -446,6 +446,17 @@ If you press Play before a core is installed, RetroArch can't start the game. Mi
 Mirmire reads your screen's resolution. When it shows a 3D console at 2× or more, on a chip above entry level, FSR is recommended and already on for that console: the Upscaling row lists which ones. A choice for all games replaces those recommendations.
 
 **Bezels.** **Bezel** puts console art around the picture, from The Bezel Project: **The console's**, or **The game's own** (falling back to the console's when a game has none). They download once, for most 8-bit to Dreamcast-era consoles. Bezels use RetroArch's overlay, so they show only while a controller is connected, in place of the touch controls.
+
+### Native ports
+
+More and more games are rebuilt as Android apps of their own (recompilations, decompilations and source ports), which run without an emulator and need your own copy of the game. When one of your console games has a port, its page shows it:
+
+- **Play native** starts the game with the port, through the same boot sequence, performance mode, refresh rate and second screen as an emulator. A port that isn't installed shows **Get native port** instead: Mirmire downloads it from the port's GitHub release and Android asks you to confirm, as with emulators. Mirmire checks first that the port suits your device's processor and Android version.
+- **Your copy.** The first time, Mirmire can put a copy of your game where the port looks for it: in **Download/Mirmire/Ports** for a port that asks you to pick the file (pick it there when the port asks), or straight into the port's own folder (this needs **All files access**). A zipped game is unzipped. When the port wants a particular release, the page says which, and whether your copy is that release: Mirmire knows the right release of many ports by its checksum, and others by name.
+- **After the first play**, Play on that game uses the port from then on, and **Play with emulator** sits beside it. **Settings › Emulators › Native ports › After you play a game with its port** can instead ask each time, or keep the emulator. The emulator button on the game's page switches back at any time: **Default emulator**, any emulator, or **Native:** a port.
+- **Updates** for ports you have show with the emulator updates in Settings › Emulators.
+
+Turn the whole feature off with **Offer native ports** in the same place. The list of ports comes from the [DroidRecomp](https://github.com/MooPuu/droid-recomp) catalog and is refreshed daily; the **Native ports** plugin browses it, with the ports for your games first.
 
 ### Texture packs
 
