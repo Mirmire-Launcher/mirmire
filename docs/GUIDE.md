@@ -3,7 +3,7 @@
 Everything Mirmire does, grouped the same way as its Settings.
 
 **Getting started:** [Install](#install) · [First-time setup](#first-time-setup) · [Adding your games](#adding-your-games) · [rclone (Google Drive, Dropbox, OneDrive)](#rclone-google-drive-dropbox-onedrive) · [RomM](#romm) · [Game streaming](#game-streaming-moonlight-and-steam-link)  
-**Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
+**Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
 **Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
 **Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Backups](#backups)  
@@ -316,13 +316,23 @@ A wireless screen (Miracast) is only asked about as a TV. After the first time, 
 
 No second screen on your handheld? Connect it to a TV or monitor and choose **TV as main**. The menu goes to the TV in Big Picture, your games open on the TV, and the handheld's own screen shows **Game details** or **Home page widgets**, as for any second screen. Widgets stay in view on the handheld while you play.
 
-To switch back, turn off **TV is the main screen** in **Settings › Layout › Dual screen**: the handheld is the main screen again and the TV shows the details or widgets. On some phones the system decides where apps go on a monitor; if Mirmire can't move to the TV, it says so and uses it as an ordinary TV. An emulator that is still open on the handheld may come back there instead of on the TV; close it first.
+**Swap screens** whenever a TV or monitor is connected, however you first set it up: choose **Swap screens** in the quick menu (press the left stick) or in Big Picture's quick settings (Select). The other screen then shows the details or widgets. **TV is the main screen** in **Settings › Layout › Dual screen** does the same. While the TV is off or asleep, Mirmire stays on the handheld and moves to the TV when it's on. On some phones the system decides where apps go on a monitor; if Mirmire can't move to the TV, it says so and uses it as an ordinary TV. An emulator that is still open on the handheld may come back there instead of on the TV; close it first.
 
 | A TV as the main screen | The question | Connected again |
 |---|---|---|
 | ![The game's page on a monitor, its details on the phone](../screenshots/77-tv-main-screen.jpg) | ![Mirmire asking what a connected screen is](../screenshots/78-screen-question.jpg) | ![Odyssey G85SB connected: TV or monitor, Select to change](../screenshots/79-screen-connected.jpg) |
 
 Find all of this in **Settings › Layout › Dual screen**, where **Ask again about connected screens** forgets your answers.
+
+### A phone or tablet as the second screen
+
+Have a spare phone, tablet or Android TV box? Put Mirmire on it too and it can be your handheld's second screen over Wi-Fi, beside the handheld or across the room. Both need to be on the same network.
+
+1. On the handheld, turn on **Let a phone or tablet be the second screen** in **Settings › Layout › Dual screen**. The setting shows the handheld's address.
+2. On the other device, open Mirmire and choose **Be a second screen** in the same place. It lists the handhelds it finds on the network; pick yours. If none shows up (some networks keep devices from seeing each other), type the handheld's address instead.
+3. The other device shows a four-digit code, and the handheld asks whether to allow it, with the same code. Choose **Allow**. It's remembered, so next time it connects without asking.
+
+From then on it shows **Game details** or **Home page widgets** (as that device's own **Second screen shows** setting says) for what's selected on the handheld, in the handheld's theme and look. If it doesn't have the handheld's theme, it gets a copy. Artwork kept on the handheld or a NAS comes through the handheld. **Play** there starts the game on the handheld, and **Details** opens it there. It keeps its screen on, reconnects by itself if Wi-Fi drops, and goes back to its own Mirmire when you close Mirmire on the handheld. Manuals and maps open only on the handheld. **Forget paired devices** in the same settings makes them ask again.
 
 **Themes** can dress the second screen too: its own wallpaper, what goes behind a game's details (the game's art, the console's backdrop, or just the wallpaper), how dark it is, and whether the clock shows when nothing is selected. Theme Studio has a dual-screen preview for this.
 

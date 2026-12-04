@@ -147,6 +147,8 @@ Big Picture is a full-screen, controller-first home for TVs that switches on by 
 
 No second screen? Plug your phone or handheld into a TV or monitor and make the **TV the main screen**: the menu and your games go to the TV, and the handheld shows the selected game's details or your widgets. Mirmire asks the first time you connect a screen, and after that says how it's using it for a few seconds, with **Change** (or Select) to pick again. On phones that open a desktop on the monitor (Motorola's Experience Hub, Samsung DeX), Mirmire and its games take the whole screen instead of a small window.
 
+Or use a spare phone, tablet or Android TV box as the second screen, over Wi-Fi: with Mirmire on it, choose **Be a second screen**, allow it once on the handheld with the code it shows, and it follows what you select there, in the handheld's theme. **Swap screens** in the quick menu or Big Picture's quick settings moves the menu between the handheld and a TV.
+
 | Big Picture | Dual screen |
 |---|---|
 | ![Big Picture](screenshots/56-big-picture.jpg) | ![Dual screen](screenshots/57-dual-screen.jpg) |
