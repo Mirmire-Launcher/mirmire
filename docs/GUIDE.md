@@ -459,7 +459,7 @@ More and more games are rebuilt as Android apps of their own (recompilations, de
 - **Updates** for ports you have show with the emulator updates in Settings › Emulators.
 - **Texture packs.** For ports that take them, **More › Texture packs for** *the port* lists packs players have shared (on Thunderstore), with each one's size. **Get** downloads one and puts it where the port takes it: in **Download/Mirmire/Packs** for a port that imports packs itself (then import it there), or straight into the port's own folder (this needs **All files access**). Big packs run to several GB, so Mirmire warns on mobile data, and a download carries on if you leave the page. **Find more** opens the full list.
 
-Turn the whole feature off with **Offer native ports** in the same place. The list of ports comes from the [DroidRecomp](https://github.com/MooPuu/droid-recomp) catalog and is refreshed daily; the **Native ports** plugin browses it, with the ports for your games first.
+Turn the whole feature off with **Offer native ports** in the same place. The list of ports comes from the [DroidRecomp](https://github.com/MooPuu/droid-recomp) and [Recompa](https://recompa.app/) catalogs and is refreshed daily. Before installing a port, Mirmire checks the download against the catalog's checksum and the developer's signature. The **Native ports** plugin browses the list, with the ports for your games first.
 
 ### Texture packs
 
