@@ -145,9 +145,13 @@ Just want the widgets? **[Mirmire Dashboard](https://github.com/Mirmire-Launcher
 
 Big Picture is a full-screen, controller-first home for TVs that switches on by itself when you dock. It comes in two styles of its own, Mirmire and Mirmire Zen, and plugins add more. On the AYN Thor, AYANEO Pocket DS or a Retroid Dual Screen add-on, the second screen shows the selected game's art, description, achievements, manual and map, or your widgets.
 
+No second screen? Plug your phone or handheld into a TV or monitor and make the **TV the main screen**: the menu and your games go to the TV, and the handheld shows the selected game's details or your widgets. Mirmire asks the first time you connect a screen, and after that says how it's using it for a few seconds, with **Change** (or Select) to pick again. On phones that open a desktop on the monitor (Motorola's Experience Hub, Samsung DeX), Mirmire and its games take the whole screen instead of a small window.
+
 | Big Picture | Dual screen |
 |---|---|
 | ![Big Picture](screenshots/56-big-picture.jpg) | ![Dual screen](screenshots/57-dual-screen.jpg) |
+| **A TV as the main screen** | **Connecting a screen** |
+| ![The game's page on a monitor, its details on the phone](screenshots/77-tv-main-screen.jpg) | ![Mirmire asking what a connected screen is: TV, TV as main, or Second screen](screenshots/78-screen-question.jpg) |
 
 ### 🎨 A Big Picture of your own
 
@@ -250,6 +254,8 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | ![Settings › Plugins with Mirmire Cartouche installed](screenshots/56h-cartouche-plugins.jpg) | ![Battlefield 2: Modern Combat on its Xbox 360 disc](screenshots/56d-cartouche-shelf.jpg) |
 | **A console on the second screen** | **Widgets on the second screen** |
 | ![Console on the second screen](screenshots/58-second-screen-console.jpg) | ![Widgets on the second screen](screenshots/59-second-screen-widgets.jpg) |
+| **A TV as the main screen, the phone as the second** | **A known monitor connected again** |
+| ![The game's page on a monitor, its details on the phone](screenshots/77-tv-main-screen.jpg) | ![Odyssey G85SB connected: TV or monitor, Select to change](screenshots/79-screen-connected.jpg) |
 
 </details>
 

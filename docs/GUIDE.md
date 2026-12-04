@@ -3,7 +3,7 @@
 Everything Mirmire does, grouped the same way as its Settings.
 
 **Getting started:** [Install](#install) · [First-time setup](#first-time-setup) · [Adding your games](#adding-your-games) · [rclone (Google Drive, Dropbox, OneDrive)](#rclone-google-drive-dropbox-onedrive) · [RomM](#romm) · [Game streaming](#game-streaming-moonlight-and-steam-link)  
-**Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
+**Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
 **Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
 **Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Backups](#backups)  
@@ -240,7 +240,7 @@ In **Mirmire Zen**:
 | Start | Settings |
 
 
-**Big Picture when docked** (Settings › Layout, on by default): connecting a TV or monitor (HDMI, a USB-C display or a dock) switches to Big Picture in landscape. Unplugging puts your layout back, unless you changed it while docked.
+**Big Picture when docked** (Settings › Layout, on by default): connecting a TV or monitor (HDMI, a USB-C display or a dock) switches to Big Picture in landscape. Unplugging puts your layout back, unless you changed it while docked. Some phones open a desktop of their own on the monitor (Motorola's Experience Hub, Samsung DeX), where apps start in small windows; open Mirmire there and it takes the whole monitor, and so do the games it starts. To use the monitor and your handheld together, see [A TV as the main screen](#a-tv-as-the-main-screen).
 
 | The main menu | Consoles |
 |---|---|
@@ -304,7 +304,23 @@ Your controller always works the menu, never the second screen, even right after
 
 **DS, 3DS and Wii U games** need the second screen for themselves, so Mirmire leaves it free while you play them and comes back when you return. Set your emulator's dual-screen layout in the emulator itself (WatermelonDS, melonDS, Azahar, Cemu and DraStic have it). Other games leave the details up while you play.
 
-**A clip-on screen or a TV?** Built-in screens are recognized on their own. The first time an external screen is connected, Mirmire asks whether it's a second screen or a TV or monitor, and remembers the answer. A TV switches to Big Picture, if **Big Picture when docked** is on.
+**A clip-on screen or a TV?** Built-in screens are recognized on their own. The first time an external screen is connected, Mirmire asks what it is, and remembers the answer:
+
+- **Second screen**: a clip-on screen like the Retroid Dual Screen add-on. Game details or your widgets go there, the menu stays on the handheld.
+- **TV**: a TV or monitor. Mirmire switches to Big Picture, if **Big Picture when docked** is on.
+- **TV as main**: the TV becomes the main screen and the handheld the second one (see below).
+
+A wireless screen (Miracast) is only asked about as a TV. After the first time, a note shows for 15 seconds each time that screen is connected, with its name and how it's used: press **Select** or **Change** to pick again. Turn on **Ask every time a screen is connected** to get the question each time instead.
+
+### A TV as the main screen
+
+No second screen on your handheld? Connect it to a TV or monitor and choose **TV as main**. The menu goes to the TV in Big Picture, your games open on the TV, and the handheld's own screen shows **Game details** or **Home page widgets**, as for any second screen. Widgets stay in view on the handheld while you play.
+
+To switch back, turn off **TV is the main screen** in **Settings › Layout › Dual screen**: the handheld is the main screen again and the TV shows the details or widgets. On some phones the system decides where apps go on a monitor; if Mirmire can't move to the TV, it says so and uses it as an ordinary TV. An emulator that is still open on the handheld may come back there instead of on the TV; close it first.
+
+| A TV as the main screen | The question | Connected again |
+|---|---|---|
+| ![The game's page on a monitor, its details on the phone](../screenshots/77-tv-main-screen.jpg) | ![Mirmire asking what a connected screen is](../screenshots/78-screen-question.jpg) | ![Odyssey G85SB connected: TV or monitor, Select to change](../screenshots/79-screen-connected.jpg) |
 
 Find all of this in **Settings › Layout › Dual screen**, where **Ask again about connected screens** forgets your answers.
 
