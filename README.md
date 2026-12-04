@@ -68,6 +68,12 @@ Original Xbox plays in hakuX, Xbox 360 in Xendroid Plus, PS2 in ARMSX2, PS3 in A
 |---|---|
 | ![RetroArch settings](screenshots/13-retroarch-device.jpg) | ![Per console](screenshots/14-retroarch-per-console.jpg) |
 
+### 🚀 Native ports of your games
+
+Some console games have been rebuilt as Android apps of their own (recompilations, decompilations and source ports) that run without an emulator, often at higher frame rates and in widescreen. When one of your games has one, its page says so. **Get native port** installs it from its developer's release when it suits your device, and Mirmire puts your copy of the game where the port looks for it, saying whether it's the release the port needs. After the first play, **Play** uses the port, with the same boot sequence, performance mode and play time as an emulator. A port that takes texture packs gets **More › Texture packs**, which downloads packs players have shared and puts them where the port reads them. [How native ports work](docs/GUIDE.md#native-ports).
+
+<p align="center"><img src="screenshots/76-native-ports.jpg" alt="Mario Kart 64's page offering its native port" width="900"></p>
+
 ### 🔄 Pick up where you left off, on any device
 
 Saves, save states and favorites sync with your storage. Pick up your handheld and the home screen offers to continue the game you were playing on your phone, from the same moment. Press power mid-game and your saves upload before the device sleeps. Devices without shared storage pair over Wi-Fi with a 6-digit code, or sync saves through [Syncthing](docs/GUIDE.md#syncthing). Played the same game on two devices before they synced? Mirmire asks which save to keep, or keeps both, and never overwrites progress.
@@ -100,7 +106,7 @@ Turn on AI in **Settings › AI** and Pixel Pal shares tips about the game you j
 
 ### 🧩 Plugins
 
-A whole catalog of them, one press to install in **Settings › Plugins**: Big Picture styles, and widgets for your home servers (RomM, Pi-hole and AdGuard Home, Home Assistant, Jellyfin, Plex, Synology and TrueNAS, Tailscale and Headscale, OpenWrt, Uptime Kuma, Proxmox), how you play (Steam, your play calendar, speedrun records), the newest emulators from EmuHub, and the device itself. Each one only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
+A whole catalog of them, one press to install in **Settings › Plugins**: Big Picture styles, and widgets for your home servers (RomM, Pi-hole and AdGuard Home, Home Assistant, Jellyfin, Plex, Synology and TrueNAS, Tailscale and Headscale, OpenWrt, Uptime Kuma, Proxmox), how you play (Steam, your play calendar, speedrun records), the newest emulators from EmuHub, native ports of your games, and the device itself. Each one only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
 
 <p align="center">
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#game-wall"><img src="docs/images/plugins/game-wall/icon.png" width="48" height="48" alt="game wall"></a>
@@ -122,6 +128,7 @@ A whole catalog of them, one press to install in **Settings › Plugins**: Big P
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#speedrun-clock"><img src="docs/images/plugins/speedrun-clock/icon.png" width="48" height="48" alt="speedrun clock"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#steam"><img src="docs/images/plugins/steam/icon.png" width="48" height="48" alt="steam"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#emuhub"><img src="docs/images/plugins/emuhub/icon.png" width="48" height="48" alt="emuhub"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ports"><img src="docs/images/plugins/ports/icon.png" width="48" height="48" alt="native ports"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#vitals"><img src="docs/images/plugins/vitals/icon.png" width="48" height="48" alt="vitals"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#sky-clock"><img src="docs/images/plugins/sky-clock/icon.png" width="48" height="48" alt="sky clock"></a>
 </p>

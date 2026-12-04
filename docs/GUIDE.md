@@ -451,6 +451,8 @@ Mirmire reads your screen's resolution. When it shows a 3D console at 2× or mor
 
 More and more games are rebuilt as Android apps of their own (recompilations, decompilations and source ports), which run without an emulator and need your own copy of the game. When one of your console games has a port, its page shows it:
 
+![A game's page offering its native port](../screenshots/76-native-ports.jpg)
+
 - **Play native** starts the game with the port, through the same boot sequence, performance mode, refresh rate and second screen as an emulator. A port that isn't installed shows **Get native port** instead: Mirmire downloads it from the port's GitHub release and Android asks you to confirm, as with emulators. Mirmire checks first that the port suits your device's processor and Android version.
 - **Your copy.** The first time, Mirmire can put a copy of your game where the port looks for it: in **Download/Mirmire/Ports** for a port that asks you to pick the file (pick it there when the port asks), or straight into the port's own folder (this needs **All files access**). A zipped game is unzipped. When the port wants a particular release, the page says which, and whether your copy is that release: Mirmire knows the right release of many ports by its checksum, and others by name.
 - **After the first play**, Play on that game uses the port from then on, and **Play with emulator** sits beside it. **Settings › Emulators › Native ports › After you play a game with its port** can instead ask each time, or keep the emulator. The emulator button on the game's page switches back at any time: **Default emulator**, any emulator, or **Native:** a port.
