@@ -22,7 +22,7 @@
   <a href="https://mirmire-launcher.github.io/mirmire/theme-maker/"><b>🎨 Theme Studio</b></a>
 </p>
 
-<p align="center"><img src="screenshots/02-games-list.jpg" alt="Mirmire's games list" width="900"></p>
+<p align="center"><img src="screenshots/01-consoles.jpg" alt="Mirmire's consoles: Atari 2600 selected, with its games and a strip of 25 consoles" width="900"></p>
 
 <p align="center">
   <img src="screenshots/53-home-page.jpg" alt="Home page" width="296">
@@ -30,27 +30,61 @@
   <img src="screenshots/06-game-details.jpg" alt="Game details" width="296">
 </p>
 
-Most launchers expect your games on the device and leave the emulators, saves and BIOS files to you. Mirmire is built around a library that lives on your storage, and takes care of the rest.
+Most launchers expect your games on the device and leave the emulators, saves and BIOS files to you. Mirmire is built around a library that lives on your own storage, and takes care of the rest: it downloads a game when you press Play, sets up the emulator, syncs your saves and frees the space again later.
 
-**Jump to:** [Your library](#your-library) · [Playing](#playing) · [Home page and plugins](#home-page-and-plugins) · [Big Picture](#big-picture) · [Profiles and parental controls](#profiles-and-parental-controls) · [And more](#and-more) · [Theme Studio](#make-it-yours-with-theme-studio) · [Download](#download) · [Screenshots](#screenshots) · [Documentation](#documentation)
+## At a glance
+
+| | | |
+|---|---|---|
+| 📡 **[Your NAS is the library](#-your-nas-is-the-library)**<br>SMB, SFTP, WebDAV, FTP, RomM and cloud drives. Games download when you press Play. | ⚙️ **[Emulators set up for you](#️-retroarch-and-standalone-emulators-set-up-for-you)**<br>RetroArch cores, hotkeys and picture settings, plus standalone emulators up to PS3 and Xbox 360. | 🔄 **[Saves that follow you](#-pick-up-where-you-left-off-on-any-device)**<br>Stop on the phone, continue on the handheld from the same moment. |
+| 🧹 **[A clean, complete library](#-a-clean-complete-library)**<br>One version of each game, bad dumps flagged, every BIOS file checked. | 🚀 **[Native ports](#-native-ports-of-your-games)**<br>Recompiled games installed and fed your own copy, with texture packs. | 🩹 **[Patches](#-patches-translations-and-romhacks)**<br>Translations and romhacks from an IPS, UPS or BPS file, as a game of their own. |
+| 🧱 **[A Home page you build](#-a-home-page-you-build)**<br>Widgets for your games, your day and your home servers. | 🧩 **[22 plugins](#-plugins)**<br>Pi-hole, Home Assistant, Jellyfin, Plex, Proxmox, Steam and more, one press to install. | 🤖 **[Pixel Pal and AI](#-a-home-page-you-build)**<br>A pal on your Home page that gives hints and chats over the game. |
+| 📺 **[Big Picture](#-big-picture-for-the-tv)**<br>A full-screen home for the TV in eight styles, two of them in 3D. | 🪟 **[Two screens](#-two-screens)**<br>Dual-screen handhelds, a TV as the main screen, or a spare phone as the second. | 👨‍👩‍👧 **[Profiles and parental controls](#profiles-and-parental-controls)**<br>Each player's own saves, with age ratings and daily play time for children. |
+| 🖥️ **[PC games, streamed](#️-your-pc-games-streamed)**<br>Moonlight, Artemis and Steam Link games next to everything else. | 💡 **[Stick lights](#-stick-lights-that-react)**<br>Retroid and AYN stick LEDs that follow the game, console or battery. | 🎨 **[Themes and Theme Studio](#make-it-yours-with-theme-studio)**<br>15 built-in themes, a catalog, and a studio in your browser. |
+
+**37 consoles and computers**, from the Atari 2600 to the PlayStation 3: [the full list](#consoles).
 
 ## Your library
 
 ### 📡 Your NAS is the library
 
-Browse thousands of games over SMB, SFTP, WebDAV or FTP with full artwork, straight from your [RomM](docs/GUIDE.md#romm) server with its covers and saves, or from Google Drive, Dropbox and OneDrive through [rclone](docs/RCLONE.md). Away from home, the same library keeps working through [Tailscale](docs/GUIDE.md#adding-your-games). Nothing is copied ahead of time: a game downloads when you press Play, and big games you haven't played in a while are cleared to free space. Artwork that ES-DE, RetroArch or LaunchBox already downloaded shows up straight away, and favorites, play time and collections come over from [Pegasus and LaunchBox](docs/GUIDE.md#bring-over-from-pegasus-or-launchbox).
+<p align="center"><img src="screenshots/02-games-list.jpg" alt="All games as a list, with the selected game's video and cover beside it" width="900"></p>
+
+- **Any storage you have:** SMB, SFTP, WebDAV or FTP, a [RomM](docs/GUIDE.md#romm) server with its covers and saves, or Google Drive, Dropbox and OneDrive through [rclone](docs/RCLONE.md).
+- **Nothing copied ahead of time:** a game downloads when you press Play, and big games you haven't played in a while are cleared to free space.
+- **Away from home too:** the same library keeps working through [Tailscale](docs/GUIDE.md#adding-your-games).
+- **Artwork without the wait:** what ES-DE, RetroArch or LaunchBox already downloaded shows up straight away. The rest comes from ScreenScraper or the Libretro thumbnails, with descriptions, ratings, videos, manuals and maps, and is kept on your storage for your other devices.
+- **Moving in is easy:** favorites, play time and collections come over from [Pegasus and LaunchBox](docs/GUIDE.md#bring-over-from-pegasus-or-launchbox).
+- **Going away?** **Pack for a trip** picks games to take offline, and everything syncs back when you're home.
+
+| Settings › Library | Pack for a trip |
+|---|---|
+| ![Settings › Library with a WebDAV library](screenshots/10-settings-library.jpg) | ![Pack for a trip](screenshots/49-pack-trip.jpg) |
+
+### 🗂️ Browse your way
+
+- **Four ways to look at it:** a **Featured** view of your consoles, and games as a list with a preview pane, a cover grid or a showcase.
+- **Your list:** mark games **Want to play**, **Playing** or **Completed**, keep favorites, and make collections.
+- **Spotlight** leads with a daily pick over shelves that say why their games are there: quick to play, close to mastery, not tried yet.
+- **Search** across every console, and a quick menu that's always on **L3**.
+- **Built for controllers:** every screen works with a gamepad, a keyboard or touch, in landscape or portrait, with Xbox, PlayStation or Nintendo button labels.
+
+| Cover grid | Showcase |
+|---|---|
+| ![Cover grid](screenshots/03-games-grid.jpg) | ![Showcase](screenshots/04-games-showcase.jpg) |
+| **A game's page** | **Spotlight** |
+| ![A game's page](screenshots/06-game-details.jpg) | ![Spotlight](screenshots/40-spotlight.jpg) |
 
 ### 🧹 A clean, complete library
 
-One version of each game, picked by your preferred regions. Betas and demos are hidden, files are checked against No-Intro so bad dumps stand out, and the BIOS checker tests every file each emulator needs by checksum, says exactly which folder it belongs in, and copies the right files from your storage. A game whose console is missing one tells you before you press Play.
+- **One version of each game,** picked by your preferred regions. Betas, demos and prototypes are hidden.
+- **Checked against No-Intro,** so bad dumps stand out.
+- **A BIOS checker** tests every file each emulator needs by checksum, says exactly which folder it belongs in, and copies the right files from your storage. A game whose console is missing one tells you before you press Play.
+- **Upload local games:** games in your local folder that are missing on the NAS go up with one tap.
 
 | Library cleanup | BIOS files |
 |---|---|
 | ![Library cleanup](screenshots/45-library-cleanup.jpg) | ![BIOS files](screenshots/48-bios.jpg) |
-
-### 🗂️ Browse your way
-
-A **Featured** view for your consoles, and games as a list with a preview pane, a cover grid or a showcase. Mark games **Want to play**, **Playing** or **Completed**, and **Spotlight** leads with a daily pick over shelves that say why their games are there. Games rebuilt as Android apps get their own **Ports** console. A quick menu is always on **L3**.
 
 ### 🖥️ Your PC games, streamed
 
@@ -60,27 +94,52 @@ Games you stream with Moonlight, Artemis or Steam Link sit in their own **Stream
 
 ### ⚙️ RetroArch and standalone emulators, set up for you
 
-Mirmire downloads cores, sets hotkeys, auto-resume and a sharp picture, and suggests settings for your device, including FSR, ScaleFX or AI upscaling when your screen is much sharper than the game. Change any setting for all games, one console or one game without opening RetroArch's menus, and frame the picture with bezels from The Bezel Project.
-
-Original Xbox plays in hakuX, Xbox 360 in Xendroid Plus, PS2 in ARMSX2, PS3 in ARMSX3 or aPS3e, and Steam games from your DroidDeck library in DroidDeck. Each console's emulator list also shows more emulators from [EmuHub](https://getemuhub.app/)'s catalog, with **Get** opening the emulator's page there, and **Settings › Emulators** tells you when an installed emulator has a newer version. Using a fork or an emulator Mirmire doesn't list? Pick **Use another installed app** in any console's emulator list, and Mirmire works out how to start games in it. Emulators that aren't on Google Play install straight from Mirmire, and on Snapdragon devices it finds the latest custom Adreno drivers for the emulators that can load them.
+- **RetroArch without its menus:** Mirmire downloads cores, sets hotkeys, auto-resume and a sharp picture, and suggests settings for your device, including FSR, ScaleFX or AI upscaling when your screen is much sharper than the game. Change any setting for all games, one console or one game, and frame the picture with bezels from The Bezel Project.
+- **Standalone emulators for the bigger consoles:** DuckStation for PS1, Mupen64Plus FZ for N64, WatermelonDS for DS, ARMSX2 for PS2, hakuX for the original Xbox, Xendroid Plus for Xbox 360, ARMSX3 or aPS3e for PS3, and DroidDeck for your Steam games. Left on Automatic, Mirmire picks the one that fits when it's installed.
+- **More from [EmuHub](https://getemuhub.app/):** each console's emulator list shows more emulators from its catalog, and **Settings › Emulators** tells you when an installed one has a newer version. Emulators that aren't on Google Play install straight from Mirmire.
+- **Your own choice:** using a fork or an emulator Mirmire doesn't list? Pick **Use another installed app**, and Mirmire works out how to start games in it.
+- **GPU drivers:** on Snapdragon devices it finds the latest custom Adreno drivers for the emulators that can load them.
+- **Performance that learns:** each console gets a battery, standard or performance mode, and games that ran hot step down to a cooler one.
 
 | Settings for every game | Just this console |
 |---|---|
 | ![RetroArch settings](screenshots/13-retroarch-device.jpg) | ![Per console](screenshots/14-retroarch-per-console.jpg) |
+| **Which app plays each console** | **Suggested for this device** |
+| ![Settings › Emulators](screenshots/11-settings-emulators.jpg) | ![Suggestions for this device](screenshots/13b-retroarch-suggestions.jpg) |
 
 ### 🚀 Native ports of your games
 
-Some console games have been rebuilt as Android apps of their own (recompilations, decompilations and source ports) that run without an emulator, often at higher frame rates and in widescreen. When one of your games has one, its page says so. **Get native port** installs it from its developer's release when it suits your device, and Mirmire puts your copy of the game where the port looks for it, saying whether it's the release the port needs. After the first play, **Play** uses the port, with the same boot sequence, performance mode and play time as an emulator. A port that takes texture packs gets **More › Texture packs**, which downloads packs players have shared and puts them where the port reads them. [How native ports work](docs/GUIDE.md#native-ports).
+Some console games have been rebuilt as Android apps of their own (recompilations, decompilations and source ports) that run without an emulator, often at higher frame rates and in widescreen.
+
+- **Get native port** on the game's page installs it from its developer's release when it suits your device.
+- **Your copy, in the right place:** Mirmire puts your copy of the game where the port looks for it, and says whether it's the release the port needs.
+- **Play uses the port** after the first play, with the same boot sequence, performance mode and play time as an emulator.
+- **Texture packs:** a port or an emulator that takes them gets **More › Texture packs**, which downloads packs players have shared and puts them where they're read.
+
+[How native ports work](docs/GUIDE.md#native-ports)
 
 <p align="center"><img src="screenshots/76-native-ports.jpg" alt="Mario Kart 64's page offering its native port" width="900"></p>
 
+### 🩹 Patches: translations and romhacks
+
+On a cartridge game's page, **More › Apply a patch** takes a translation, romhack or fix as an IPS, UPS or BPS file (or a ZIP of them) and makes a patched copy as a game of its own, with the original's artwork, leaving the original alone. On a network library the copy goes next to the original, so every device gets it. A patch made for another release is caught before anything is saved. [More on patches](docs/GUIDE.md#patches-translations-and-romhacks)
+
 ### 🔄 Pick up where you left off, on any device
 
-Saves, save states and favorites sync with your storage. Pick up your handheld and the home screen offers to continue the game you were playing on your phone, from the same moment. Press power mid-game and your saves upload before the device sleeps. Devices without shared storage pair over Wi-Fi with a 6-digit code, or sync saves through [Syncthing](docs/GUIDE.md#syncthing). Played the same game on two devices before they synced? Mirmire asks which save to keep, or keeps both, and never overwrites progress.
+- **Saves, save states and favorites sync** with your storage.
+- **Continue on another device:** pick up your handheld and the home screen offers to continue the game you were playing on your phone, from the same moment.
+- **Nothing lost at power-off:** press power mid-game and your saves upload before the device sleeps.
+- **No shared storage?** Devices pair over Wi-Fi with a 6-digit code, or sync saves through [Syncthing](docs/GUIDE.md#syncthing).
+- **Conflicts ask first:** played the same game on two devices before they synced? Mirmire asks which save to keep, or keeps both, and never overwrites progress.
+- **Backups:** your settings are backed up to your storage, kept in sync between your devices, and can be restored during setup.
 
 | Sync & backup | Continue on another device |
 |---|---|
 | ![Sync and backup](screenshots/61-settings-sync.jpg) | ![Continue on another device](screenshots/47-continue.jpg) |
+
+### 🏆 RetroAchievements
+
+Progress on every game card and game page, the weekly challenge, and the games you're close to mastering in Spotlight.
 
 ### 💡 Stick lights that react
 
@@ -94,19 +153,31 @@ On Retroid and AYN handhelds, the stick lights follow the theme, the battery lev
 
 ### 🧱 A Home page you build
 
-Clock, weather, calendar, your last game, achievements, play time, music from your storage, widgets from your other apps, and **plugins** shared as a ZIP, like Pixel Pal: a pal that lives on your home page, with hundreds of characters from OpenPets. Drag and resize widgets by touch, or arrange them with a controller. Widgets sit on pages that fit the screen, side by side or stacked, and can turn by themselves; **Tall** and **Full** widgets fill a page from top to bottom.
+<p align="center"><img src="screenshots/53-home-page.jpg" alt="The Home page: clock, Pixel Pal, the game to continue, RetroAchievements and the library" width="900"></p>
 
-Turn on AI in **Settings › AI** and Pixel Pal shares tips about the game you just played, chats when you're stuck and can float over the game. Use a free cloud AI (Gemini, Groq or OpenRouter) with your own key, your own server, or a model that runs offline on the device. Only game titles, consoles and what you type are sent.
+- **Built-in widgets:** clock, weather, calendar, the game to continue, recent and new games, achievements, the weekly challenge, play time, your library, music from your storage and bookmarks.
+- **Widgets from your other apps,** and **plugins** from the catalog or a ZIP.
+- **Arrange it your way:** drag and resize widgets by touch, or arrange them with a controller. Widgets sit on pages that fit the screen, side by side or stacked, and can turn by themselves. **Tall** and **Full** widgets fill a page from top to bottom.
+- **Pixel Pal** lives on your Home page, with hundreds of characters from OpenPets. It gets hungry, bored and sleepy, and cheers when you earn achievements.
+- **AI, if you want it:** turn it on in **Settings › AI** and Pixel Pal shares tips about the game you just played, chats when you're stuck and can float over the game. Use a free cloud AI (Gemini, Groq or OpenRouter) with your own key, your own server, or a model that runs offline on the device. Only game titles, consoles and what you type are sent.
 
-| Edit the Home page | Pixel Pal |
+| A page for how you play | A page for your home servers |
 |---|---|
-| ![Edit the Home page](screenshots/64-home-edit.jpg) | ![Pixel Pal](screenshots/55-pixel-pet.jpg) |
+| ![Recently played, the EmuHub catalog, the play calendar, a speedrun record, Sky Clock and Vitals](screenshots/80-home-play-stats.jpg) | ![Uptime Kuma with eight monitors up, a Synology NAS and Proxmox](screenshots/88-home-servers.jpg) |
 | **Welcome back** | **Chat while you play** |
 | ![Pixel Pal welcomes you back after a game](screenshots/66-home-welcome.jpg) | ![Chat with Pixel Pal over a running game](screenshots/65-pal-chat.jpg) |
 
 ### 🧩 Plugins
 
-A whole catalog of them, one press to install in **Settings › Plugins**: Big Picture styles, and widgets for your home servers (RomM, Pi-hole and AdGuard Home, Home Assistant, Jellyfin, Plex, Synology and TrueNAS, Tailscale and Headscale, OpenWrt, Uptime Kuma, Proxmox), how you play (Steam, your play calendar, speedrun records), the newest emulators from EmuHub, native ports of your games, and the device itself. Each one only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
+A whole catalog, one press to install in **Settings › Plugins**. Each plugin only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
+
+| | Plugins |
+|---|---|
+| **Big Picture styles** | Game Wall · Crossbar · Ledger · Timeline · Shelves |
+| **Home servers** | RomM · Pi-hole and AdGuard Home · Home Assistant · Jellyfin · Plex · Synology and TrueNAS · Tailscale and Headscale · OpenWrt · Uptime Kuma · Proxmox |
+| **How you play** | Play Calendar · Speedrun clock · Steam |
+| **Emulators** | EmuHub catalog · Native ports |
+| **Device and clock** | Vitals · Sky Clock |
 
 <p align="center">
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#game-wall"><img src="docs/images/plugins/game-wall/icon.png" width="48" height="48" alt="game wall"></a>
@@ -133,35 +204,47 @@ A whole catalog of them, one press to install in **Settings › Plugins**: Big P
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#sky-clock"><img src="docs/images/plugins/sky-clock/icon.png" width="48" height="48" alt="sky clock"></a>
 </p>
 
+| Home Assistant and Pi-hole | Jellyfin and Plex |
+|---|---|
+| ![Home Assistant's sensors and lights beside Pi-hole's queries over 24 hours](screenshots/89-home-smart-home.jpg) | ![Jellyfin and Plex, each with two streams playing](screenshots/90-home-media.jpg) |
+| **Proxmox, play time and new games** | **OpenWrt** |
+| ![Proxmox with its guests, above this week's play time and recently added games](screenshots/93-home-proxmox.jpg) | ![An OpenWrt router: traffic now, load, memory and every connected device](screenshots/92-home-router.jpg) |
+
 <p align="center"><a href="https://mirmire-launcher.github.io/mirmire/catalog.html"><b>Browse the plugin catalog</b></a> · <a href="https://github.com/Mirmire-Launcher/mirmire-plugins">on GitHub</a> · <a href="docs/PLUGINS.md">Make your own</a></p>
 
 ### 🖥️ Mirmire Dashboard: the Home page on its own
 
 Just want the widgets? **[Mirmire Dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard)** is Mirmire's Home page as a separate, light app, without the games: a dashboard and home screen for your homelab, a wall tablet or a TV box. It installs the same home server, device and clock plugins from the catalog, has its own clock, weather and service-link widgets, and can be chosen as the home app. It installs beside Mirmire. [Which plugins run there](docs/PLUGINS.md#plugins-in-mirmire-dashboard).
 
-## Big Picture
+## Big Picture and second screens
 
-### 📺 Big Picture and 🪟 dual screen
+### 📺 Big Picture, for the TV
 
-Big Picture is a full-screen, controller-first home for TVs that switches on by itself when you dock. It comes in two styles of its own, Mirmire and Mirmire Zen, and plugins add more. On the AYN Thor, AYANEO Pocket DS or a Retroid Dual Screen add-on, the second screen shows the selected game's art, description, achievements, manual and map, or your widgets.
+A full-screen, controller-first home that switches on by itself when you dock. Pick its style in **Settings › Layout › Big Picture style**:
 
-No second screen? Plug your phone or handheld into a TV or monitor and make the **TV the main screen**: the menu and your games go to the TV, and the handheld shows the selected game's details or your widgets. Mirmire asks the first time you connect a screen, and after that says how it's using it for a few seconds, with **Change** (or Select) to pick again. On phones that open a desktop on the monitor (Motorola's Experience Hub, Samsung DeX), Mirmire and its games take the whole screen instead of a small window.
-
-Or use a spare phone, tablet or Android TV box as the second screen, over Wi-Fi: with Mirmire on it, choose **Be a second screen**, allow it once on the handheld with the code it shows, and it follows what you select there, in the handheld's theme. **Swap screens** in the quick menu or Big Picture's quick settings moves the menu between the handheld and a TV.
-
-| Big Picture | Dual screen |
+| Style | What it is |
 |---|---|
-| ![Big Picture](screenshots/56-big-picture.jpg) | ![Dual screen](screenshots/57-dual-screen.jpg) |
-| **A TV as the main screen** | **Connecting a screen** |
-| ![The game's page on a monitor, its details on the phone](screenshots/77-tv-main-screen.jpg) | ![Mirmire asking what a connected screen is: TV, TV as main, or Second screen](screenshots/78-screen-question.jpg) |
+| **Mirmire** and **Mirmire Zen** | Mirmire's own two styles, built in |
+| **Game Wall** | One wall of covers |
+| **Crossbar** | In the style of 2000s console menus, with its own sounds and music |
+| **Ledger** | Plain rows of text, quick with thousands of games |
+| **Timeline** | Your games in the order they came out |
+| **Shelves** | A 3D room of shelves with your games in their boxes |
+| **[Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche)** | A 3D home: consoles as 3D models, games as their real discs and cartridges |
 
-### 🎨 A Big Picture of your own
+| Mirmire | Crossbar |
+|---|---|
+| ![Big Picture in Mirmire's own style](screenshots/56-big-picture.jpg) | ![Crossbar: consoles along a bar, games down a column](screenshots/81-big-picture-crossbar.jpg) |
+| **Game Wall** | **Shelves** |
+| ![Game Wall: a wall of covers](screenshots/82-big-picture-game-wall.jpg) | ![Shelves: games in their boxes on a wooden shelf](screenshots/83-big-picture-shelves.jpg) |
+| **Timeline** | **Ledger** |
+| ![Timeline: games along a line by release year](screenshots/84-big-picture-timeline.jpg) | ![Ledger: plain rows with a cover beside them](screenshots/85-big-picture-ledger.jpg) |
 
-Big Picture comes in styles, and anyone can add one. A **Big Picture plugin** is a web page that fills the screen and is driven by the controller: install one from **Settings › Plugins** (the first are Game Wall, a wall of covers; Crossbar, in the style of 2000s console menus; Ledger, plain rows of text; Timeline, your games in the order they came out; and Shelves, a 3D room of shelves with your games in their boxes), then pick it in **Settings › Layout › Big Picture style**. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins). Building a 3D front end in Godot or another engine? A separate app can be a Big Picture as well, through the same bridge Mirmire Cartouche uses: see [Make a Big Picture app](docs/BRIDGE.md), which lists what a [Godot project](docs/BRIDGE.md#from-godot) gets, and start from the [Godot starter](samples/bigpicture-godot).
+**Make your own.** A Big Picture plugin is a web page that fills the screen and is driven by the controller. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins). Building a 3D front end in Godot or another engine? A separate app can be a Big Picture as well, through the same bridge Mirmire Cartouche uses: see [Make a Big Picture app](docs/BRIDGE.md) and the [Godot starter](samples/bigpicture-godot).
 
 ### 🧊 Big Picture in 3D, with Mirmire Cartouche
 
-Prefer your consoles in 3D? [Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche), built on [Cartouche](https://github.com/Hakimba/cartouche) by Hakimba, makes Big Picture a 3D home: your consoles as 3D models and your games as their real discs, cartridges and UMDs, with Mirmire's box art as their labels. It's a free, open-source add-on: install it from **Settings › Plugins**, then pick **Settings › Layout › Big Picture style › Cartouche 3D**, or install it and turn on **Use as Big Picture** in setup's 3D Big Picture step. Mirmire still plays every game, so your emulators, saves, achievements and play time stay the same.
+[Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche), built on [Cartouche](https://github.com/Hakimba/cartouche) by Hakimba, makes Big Picture a 3D home: your consoles as 3D models and your games as their real discs, cartridges and UMDs, with Mirmire's box art as their labels. It's a free, open-source add-on: install it from **Settings › Plugins**, then pick **Settings › Layout › Big Picture style › Cartouche 3D**. Mirmire still plays every game, so your emulators, saves, achievements and play time stay the same.
 
 | The 3D home | Your consoles in 3D |
 |---|---|
@@ -169,36 +252,39 @@ Prefer your consoles in 3D? [Mirmire Cartouche](https://github.com/Mirmire-Launc
 | **Games on cartridges** | **Games on discs** |
 | ![Nintendo 64 games on their cartridges, their box art as the labels](screenshots/56i-cartouche-cartridges.jpg) | ![Battlefield 2: Modern Combat on its Xbox 360 disc, its box art as the label](screenshots/56d-cartouche-shelf.jpg) |
 
+### 🪟 Two screens
+
+- **Dual-screen handhelds:** on the AYN Thor, AYANEO Pocket DS or a Retroid Dual Screen add-on, the second screen shows the selected game's art, description, achievements, manual and map, or your widgets.
+- **A TV as the main screen:** plug your phone or handheld into a TV or monitor, and the menu and your games go to the TV while the handheld shows the selected game's details or your widgets. Mirmire asks the first time you connect a screen, and remembers.
+- **A spare phone, tablet or TV box as the second screen,** over Wi-Fi: with Mirmire on it, choose **Be a second screen**, allow it once on the handheld with the code it shows, and it follows what you select there, in the handheld's theme.
+- **Desktop modes:** on phones that open a desktop on the monitor (Motorola's Experience Hub, Samsung DeX), Mirmire and its games take the whole screen instead of a small window.
+- **Swap screens** in the quick menu moves the menu between the handheld and a TV.
+
+| Dual screen | A TV as the main screen |
+|---|---|
+| ![Dual screen](screenshots/57-dual-screen.jpg) | ![The game's page on a monitor, its details on the phone](screenshots/77-tv-main-screen.jpg) |
+| **Connecting a screen** | **Widgets on the second screen** |
+| ![Mirmire asking what a connected screen is: TV, TV as main, or Second screen](screenshots/78-screen-question.jpg) | ![Widgets on the second screen](screenshots/59-second-screen-widgets.jpg) |
+
 ## Profiles and parental controls
 
-### 👨‍👩‍👧 Parental controls
-
-Child profiles see only games up to the age you choose, using ESRB, PEGI and CERO ratings from ScreenScraper, RomM and LaunchBox. Set daily play time, allow or block single games, and keep it all behind a parent PIN. A running game is never cut off.
+- **👥 Profiles:** each player has their own saves, favorites and play time, with a PIN and an avatar if you like.
+- **👨‍👩‍👧 Parental controls:** child profiles see only games up to the age you choose, using ESRB, PEGI and CERO ratings from ScreenScraper, RomM and LaunchBox. Set daily play time, allow or block single games, and keep it all behind a parent PIN. A running game is never cut off.
 
 | Parental controls | Daily play time |
 |---|---|
 | ![Parental controls](screenshots/67-parental.jpg) | ![Daily play time for a child](screenshots/68-parental-time.jpg) |
 
-**👥 Profiles:** each player has their own saves, favorites and play time, with a PIN and a pixel-art avatar if you like.
-
 ## And more
 
 - **📊 Settings › Tools:** a live performance monitor for the processor, graphics, memory, storage and temperatures, with closing background apps, clearing caches and a fan profile.
 - **🏠 Home Assistant:** dim the lights when a game starts on the TV, or run any scene or script when you play, stop or step away.
-- **🧵 Texture packs:** a game's page lists the replacement texture packs made for it and installs one into the emulator that loads it.
 - **🕹️ Controller mapper:** see the connected controller drawn on screen and change any of its buttons.
-- **💾 Backups and settings sync:** back up your settings, keep them in sync between your devices, and restore a backup in setup.
-- **🖼️ Themes and icon packs from a catalog:** install them in one press in **Settings › Themes**, or add a ZIP.
-- **✈️ Pack for a trip:** choose games to take offline. Everything syncs back when you're home.
 - **🎮 Play together:** invite a paired device on the same Wi-Fi to a netplay game.
-- **🌡️ Learns how hot each game runs:** each console gets a battery, standard or performance mode, and games that ran hot step down to a cooler one.
-- **🏆 RetroAchievements:** progress on every game card, the weekly challenge and games close to mastery in Spotlight.
-- **🎨 Built for controllers:** every screen works with a gamepad, keyboard or touch, with Xbox, PlayStation or Nintendo button labels.
 - **📖 Manuals and maps** from ScreenScraper, your gamelists, ES-DE or LaunchBox.
-- **⬆️ Upload local games:** games in your local folder that are missing on the NAS go up with one tap in **Settings › Library**.
 - **🧹 Close the emulator when you come back** (Settings › Emulators), so the next game starts fresh.
-- **🎮 Standalone defaults that fit:** left on Automatic, Mirmire picks DuckStation for PS1, Mupen64Plus FZ for N64, WatermelonDS for DS and ARMSX2 for PS2 when they're installed.
 - **🔊 Volume in Settings › Device**, for handhelds where the buttons are hard to reach.
+- **⬆️ Updates inside the app:** Mirmire checks for new versions once a day and installs them from **Settings › System › App updates**.
 
 ## Make it yours with Theme Studio
 
@@ -213,13 +299,34 @@ Download the ZIP and add it in **Settings › Themes** (a plugin in **Settings �
 
 ![Theme Studio with a live preview of a Mirmire theme remix](docs/images/site/theme-studio.jpg)
 
+## Consoles
+
+| | |
+|---|---|
+| **Nintendo** | NES · Super Nintendo · Nintendo 64 · Game Boy · Game Boy Color · Game Boy Advance · Nintendo DS · Nintendo 3DS · GameCube · Wii · Wii U · Switch |
+| **Sony** | PlayStation · PlayStation 2 · PlayStation 3 · PSP · PS Vita |
+| **Sega** | Master System · Mega Drive / Genesis · Game Gear · 32X · Sega CD / Mega-CD · Saturn · Dreamcast |
+| **Microsoft** | MS-DOS · Xbox · Xbox 360 |
+| **Atari** | 2600 · 7800 · Lynx |
+| **NEC, SNK, Bandai** | PC Engine / TurboGrafx-16 and its CD · Neo Geo Pocket and Color · WonderSwan and Color |
+| **PC** | Steam (through DroidDeck) · game streaming (Moonlight, Artemis, Steam Link) |
+| **Android** | Your apps and games · native ports |
+
+Put each console's games in a folder of its own (`snes`, `psx`, `gba`…) and Mirmire finds them. [Folder names and file types](docs/GUIDE.md#adding-your-games)
+
 ## Download
 
-Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/releases/latest). Android may ask you to allow installs from your browser or file manager the first time. After that, Mirmire checks for new versions once a day and installs them from **Settings › System › App updates**.
+Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/releases/latest). Android may ask you to allow installs from your browser or file manager the first time. After that, Mirmire updates itself from **Settings › System › App updates**.
 
-**Requirements:** Android 8.0 or later, and RetroArch or a standalone emulator for the consoles you want to play. New here? Read the **[User guide](docs/GUIDE.md)**.
+**Requirements:** Android 8.0 or later, and RetroArch or a standalone emulator for the consoles you want to play.
 
-## Screenshots
+**New here?** A guided setup connects your library, picks a theme and sets up RetroArch. The **[User guide](docs/GUIDE.md)** covers everything after that.
+
+| Welcome | Connect your library |
+|---|---|
+| ![Setup: welcome](screenshots/31-setup-welcome.jpg) | ![Setup: connect your library](screenshots/33-setup-library.jpg) |
+
+## More screenshots
 
 <details>
 <summary><b>Browse and play</b></summary>
@@ -227,14 +334,14 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | Consoles | Inside a console |
 |---|---|
 | ![Consoles](screenshots/01-consoles.jpg) | ![Console games](screenshots/05-console-games.jpg) |
-| **List** | **Cover grid** |
-| ![List view](screenshots/02-games-list.jpg) | ![Grid view](screenshots/03-games-grid.jpg) |
-| **Showcase** | **Search** |
-| ![Showcase view](screenshots/04-games-showcase.jpg) | ![Search](screenshots/08-search.jpg) |
-| **Game details** | **Description and achievements** |
-| ![Game details](screenshots/06-game-details.jpg) | ![Achievements](screenshots/07-game-details-achievements.jpg) |
-| **Spotlight** | **Play together** |
-| ![Spotlight](screenshots/40-spotlight.jpg) | ![Play together](screenshots/41-spotlight-play-together.jpg) |
+| **List** | **Search** |
+| ![List view](screenshots/02-games-list.jpg) | ![Search](screenshots/08-search.jpg) |
+| **Recent** | **Favorites** |
+| ![Recent games](screenshots/86-recent.jpg) | ![Favorites](screenshots/87-favorites.jpg) |
+| **A game's details and description** | **Spotlight: recent games and your list** |
+| ![Genre, developer, publisher, last played, play time and the description](screenshots/07-game-details-about.jpg) | ![Spotlight's recent games with their play time, above Want to play](screenshots/41-spotlight-your-list.jpg) |
+| **Achievements on a game's page** | **Play together** |
+| ![Achievements](screenshots/07-game-details-achievements.jpg) | ![Play together](screenshots/41-spotlight-play-together.jpg) |
 | **Android apps** | **Files that didn't pass the check** |
 | ![Apps](screenshots/09-apps.jpg) | ![Didn't pass check](screenshots/42-library-filter.jpg) |
 
@@ -243,21 +350,17 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 <details>
 <summary><b>Home page, Big Picture and dual screen</b></summary>
 
-| Home page | Add a widget |
+| Add a widget | Pixel Pal |
 |---|---|
-| ![Home page](screenshots/53-home-page.jpg) | ![Widget plugins](screenshots/54-widget-plugins.jpg) |
-| **Pixel Pal welcomes you back** | **Chat over a game** |
-| ![Welcome back](screenshots/66-home-welcome.jpg) | ![Pal chat](screenshots/65-pal-chat.jpg) |
-| **Big Picture** | **Big Picture consoles** |
-| ![Big Picture](screenshots/56-big-picture.jpg) | ![Big Picture consoles](screenshots/56b-big-picture-consoles.jpg) |
-| **Mirmire Cartouche starting up** | **Big Picture style** |
-| ![Mirmire Cartouche's loading screen](screenshots/56f-cartouche-loading.jpg) | ![Big Picture style: Mirmire or Cartouche 3D](screenshots/56e-big-picture-style.jpg) |
-| **Mirmire Cartouche in Settings › Plugins** | **Games on their discs** |
-| ![Settings › Plugins with Mirmire Cartouche installed](screenshots/56h-cartouche-plugins.jpg) | ![Battlefield 2: Modern Combat on its Xbox 360 disc](screenshots/56d-cartouche-shelf.jpg) |
-| **A console on the second screen** | **Widgets on the second screen** |
-| ![Console on the second screen](screenshots/58-second-screen-console.jpg) | ![Widgets on the second screen](screenshots/59-second-screen-widgets.jpg) |
-| **A TV as the main screen, the phone as the second** | **A known monitor connected again** |
-| ![The game's page on a monitor, its details on the phone](screenshots/77-tv-main-screen.jpg) | ![Odyssey G85SB connected: TV or monitor, Select to change](screenshots/79-screen-connected.jpg) |
+| ![Widget plugins](screenshots/54-widget-plugins.jpg) | ![Pixel Pal](screenshots/55-pixel-pet.jpg) |
+| **Edit the Home page** | **A NAS filling a page** |
+| ![Edit the Home page](screenshots/64-home-edit.jpg) | ![A Synology NAS: processor, memory, storage, drives, volumes and the network](screenshots/94-home-nas.jpg) |
+| **A box opened in Shelves** | **Big Picture's consoles** |
+| ![A game's box opened in Shelves: its details on one side, its card on the other](screenshots/83b-shelves-box.jpg) | ![Big Picture consoles](screenshots/56b-big-picture-consoles.jpg) |
+| **Big Picture style** | **Mirmire Cartouche starting up** |
+| ![Big Picture style: Mirmire or Cartouche 3D](screenshots/56e-big-picture-style.jpg) | ![Mirmire Cartouche's loading screen](screenshots/56f-cartouche-loading.jpg) |
+| **A console on the second screen** | **A known monitor connected again** |
+| ![Console on the second screen](screenshots/58-second-screen-console.jpg) | ![Odyssey G85SB connected: TV or monitor, Select to change](screenshots/79-screen-connected.jpg) |
 
 </details>
 
@@ -277,10 +380,12 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | ![Look](screenshots/18-settings-look.jpg) | ![Style](screenshots/18b-look-icons.jpg) |
 | **Layout** | **Controls** |
 | ![Layout](screenshots/19-settings-layout.jpg) | ![Controls](screenshots/20-settings-controls.jpg) |
-| **Parental controls** | **Home Assistant** |
-| ![Parental controls](screenshots/67-parental.jpg) | ![Home Assistant](screenshots/69-home-assistant.jpg) |
+| **Plugins** | **Home Assistant** |
+| ![Plugins](screenshots/75-settings-plugins.jpg) | ![Home Assistant](screenshots/69-home-assistant.jpg) |
 | **Device** | **System** |
 | ![Device](screenshots/62-settings-device.jpg) | ![System](screenshots/22-settings-system.jpg) |
+| **Themes** | **Tools** |
+| ![Themes](screenshots/95-settings-themes.jpg) | ![Tools: the performance monitor](screenshots/96-settings-tools.jpg) |
 | **App updates** | **Reset settings** |
 | ![Updates](screenshots/23-system-updates.jpg) | ![Reset](screenshots/24-reset-dialog.jpg) |
 
@@ -289,9 +394,9 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 <details>
 <summary><b>RetroArch</b></summary>
 
-| Suggestions for this device | Per game |
+| RetroArch setup | Per game |
 |---|---|
-| ![Device suggestions](screenshots/13b-retroarch-suggestions.jpg) | ![Per game](screenshots/15-retroarch-per-game.jpg) |
+| ![RetroArch setup](screenshots/12-settings-retroarch.jpg) | ![Per game](screenshots/15-retroarch-per-game.jpg) |
 
 </details>
 
@@ -301,10 +406,12 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | Preferred regions | Backups |
 |---|---|
 | ![Preferred regions](screenshots/46-preferred-regions.jpg) | ![Backups](screenshots/52-backups.jpg) |
-| **Pack for a trip** | **Profiles** |
-| ![Pack for a trip](screenshots/49-pack-trip.jpg) | ![Profiles](screenshots/51-profiles.jpg) |
-| **Content filter** | **Console light colors** |
-| ![Content filter](screenshots/50-profile-filter.jpg) | ![Console colors](screenshots/37-console-colors.jpg) |
+| **Syncthing** | **Bring over from other frontends** |
+| ![Syncthing](screenshots/71-syncthing.jpg) | ![Bring over from Pegasus or LaunchBox](screenshots/73-frontend-import.jpg) |
+| **Profiles** | **Content filter** |
+| ![Profiles](screenshots/51-profiles.jpg) | ![Content filter](screenshots/50-profile-filter.jpg) |
+| **Console light colors** | **Streaming** |
+| ![Console colors](screenshots/37-console-colors.jpg) | ![Game streaming](screenshots/70-streaming.jpg) |
 
 </details>
 
@@ -324,9 +431,9 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 <details>
 <summary><b>Portrait</b></summary>
 
-| Consoles | Games | Details | Settings |
-|---|---|---|---|
-| ![Portrait consoles](screenshots/27-portrait-consoles.jpg) | ![Portrait games](screenshots/28-portrait-games.jpg) | ![Portrait details](screenshots/29-portrait-details.jpg) | ![Portrait settings](screenshots/30-portrait-settings.jpg) |
+| Home | Consoles | Games | Details | Settings |
+|---|---|---|---|---|
+| ![Portrait home](screenshots/26-portrait-home.jpg) | ![Portrait consoles](screenshots/27-portrait-consoles.jpg) | ![Portrait games](screenshots/28-portrait-games.jpg) | ![Portrait details](screenshots/29-portrait-details.jpg) | ![Portrait settings](screenshots/30-portrait-settings.jpg) |
 
 </details>
 
@@ -340,8 +447,16 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | 🧾 [Theme format](docs/THEMES.md) | Every field a theme can set |
 | 🧩 [Make plugins](docs/PLUGINS.md) | Widgets and Big Pictures, and the `window.mirmire` API |
 | 🧊 [Make a Big Picture app](docs/BRIDGE.md) | A separate app, in Godot or any engine, as Big Picture |
-| 🖥️ [Mirmire Dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard) | The Home page and its plugins as a light dashboard app, without the games |
-| 🛍️ [Plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html) · [Theme catalog](https://github.com/Mirmire-Launcher/mirmire-themes) | What's ready to install |
+
+## The Mirmire family
+
+| | |
+|---|---|
+| **[mirmire](https://github.com/Mirmire-Launcher/mirmire)** | The launcher: releases, the user guide and the website. You are here. |
+| **[mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins)** | The plugin catalog: 22 widgets and Big Picture styles, open to pull requests |
+| **[mirmire-themes](https://github.com/Mirmire-Launcher/mirmire-themes)** | The catalog of themes and console icon packs |
+| **[mirmire-dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard)** | The Home page and its plugins as a light dashboard app, without the games |
+| **[mirmire-cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche)** | The 3D Big Picture, an open-source fork of Cartouche |
 
 ---
 
