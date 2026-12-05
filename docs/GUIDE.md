@@ -4,7 +4,7 @@ Everything Mirmire does, grouped the same way as its Settings.
 
 **Getting started:** [Install](#install) · [First-time setup](#first-time-setup) · [Adding your games](#adding-your-games) · [rclone (Google Drive, Dropbox, OneDrive)](#rclone-google-drive-dropbox-onedrive) · [RomM](#romm) · [Game streaming](#game-streaming-moonlight-and-steam-link)  
 **Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
-**Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
+**Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
 **Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Backups](#backups)  
 **Make it yours:** [Themes and layout](#themes-and-layout) · [Profiles](#profiles) · [Parental controls](#parental-controls) · [Home Assistant](#home-assistant) · [Stick lights](#stick-lights) · [Home screen widget](#home-screen-widget)  
@@ -505,6 +505,16 @@ Some emulators can swap a game's textures for sharper, redrawn ones. On a game's
 | Mupen64Plus FZ | N64 | Use its own importer: side menu › Tools › Add Texture Pack. |
 
 Texture packs need **All files access** for Mirmire (Settings › Emulators). Installing a new pack replaces the one Mirmire installed before, and **Remove texture pack** deletes it, so the game goes back to its own textures. Mirmire never overwrites textures it didn't install. If you later switch the game to another emulator, install the pack again for that one.
+
+### Patches: translations and romhacks
+
+A fan translation, romhack or bug fix usually comes as a patch: a small IPS, UPS or BPS file you apply to the game. On a cartridge game's page (NES, SNES, N64, Game Boy, GBA, DS, Mega Drive, Master System, Game Gear, 32X, PC Engine, Neo Geo Pocket, WonderSwan, Atari), **More › Apply a patch** takes one, or a ZIP with one or more in it (Mirmire asks which when there are several), and makes a patched copy that shows as a game of its own, "Game - Patch name", with the original's artwork and details. The original isn't changed.
+
+- **Where the copy goes.** Next to the original: in the same folder of your network library (SMB, WebDAV, FTP or SFTP), so your other devices get it too, with a copy on this device to play straight away; or in the same folder on this device. A library Mirmire can't write to (a RomM server, or a share without write access) gets the copy on this device only, in the download folder, and Mirmire says why.
+- **The game doesn't have to be downloaded.** Mirmire reads it from your library, patches it and saves the copy.
+- **Checks.** UPS and BPS patches say which ROM they're for, so Mirmire tells you when yours is another release (with both checksums, to find the right one), already has the patch, or when the patch file is damaged, and saves nothing. IPS patches carry no checks: use the release the patch's notes name. A SNES ROM with a 512-byte copier header is patched without it when the patch is for the headerless ROM, as most are.
+- Zipped games are patched from the ROM inside, and the copy is saved unzipped. Games up to 256 MB can be patched. Disc games' patches (PPF, xdelta) aren't supported.
+- Saves and settings start fresh for the copy; the original keeps its own.
 
 ### Bring over from RetroArch
 
