@@ -112,6 +112,8 @@
     .works span .i { font-size: 18px; color: var(--ink); }
     .worksband { border-bottom: 1px solid var(--hair); }
     .works { padding: 14px 0 34px; display: flex; align-items: center; justify-content: center; gap: 12px 14px; flex-wrap: wrap; }
+    .works:not(.second):has(+ .second) { padding-bottom: 0; }
+    .works.second { padding-top: 14px; }
     .works b { font-family: Oxanium, sans-serif; font-size: 15px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-right: 6px; }
     .works span { display: inline-flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600; color: var(--ink-2); padding: 9px 18px; border-radius: 999px; background: var(--ghost); border: 1px solid var(--hair); }
 
@@ -643,7 +645,8 @@
   </header>
   <div class="worksband">
     <div class="wrap">
-      <div class="works"><b>Plays from</b><span><svg class="i"><use href="#i-phone"/></svg>This device</span><span><svg class="i"><use href="#i-chip"/></svg>SD card</span><span><svg class="i"><use href="#i-share"/></svg>SMB</span><span><svg class="i"><use href="#i-lock"/></svg>SFTP</span><span><svg class="i"><use href="#i-globe"/></svg>WebDAV</span><span><svg class="i"><use href="#i-transfer"/></svg>FTP</span><span><svg class="i solid"><use href="#b-romm"/></svg>RomM</span><span><svg class="i solid"><use href="#b-rclone"/></svg>rclone</span><span><svg class="i solid"><use href="#b-syncthing"/></svg>Syncthing</span><span><svg class="i solid"><use href="#b-tailscale"/></svg>Tailscale</span><span><svg class="i solid"><use href="#b-retroarch"/></svg>RetroArch</span><span><svg class="i"><use href="#i-trophy"/></svg>RetroAchievements</span></div>
+      <div class="works"><b>Plays from</b><span><svg class="i"><use href="#i-phone"/></svg>This device</span><span><svg class="i"><use href="#i-chip"/></svg>SD card</span><span><svg class="i"><use href="#i-share"/></svg>SMB</span><span><svg class="i"><use href="#i-lock"/></svg>SFTP</span><span><svg class="i"><use href="#i-globe"/></svg>WebDAV</span><span><svg class="i"><use href="#i-transfer"/></svg>FTP</span><span><svg class="i"><use href="#b-romm"/></svg>RomM</span><span><svg class="i"><use href="#b-rclone"/></svg>Google Drive</span><span><svg class="i"><use href="#b-rclone"/></svg>Dropbox</span><span><svg class="i"><use href="#b-steam"/></svg>Steam</span><span><svg class="i"><use href="#i-broadcast"/></svg>PC streaming</span><span><svg class="i"><use href="#b-android"/></svg>Android games</span><span><svg class="i"><use href="#i-port"/></svg>Native ports</span></div>
+      <div class="works second"><b>Works with</b><span><svg class="i"><use href="#b-retroarch"/></svg>RetroArch</span><span><svg class="i"><use href="#i-trophy"/></svg>RetroAchievements</span><span><svg class="i"><use href="#b-syncthing"/></svg>Syncthing</span><span><svg class="i"><use href="#b-tailscale"/></svg>Tailscale</span><span><svg class="i"><use href="#b-rclone"/></svg>rclone</span><span><svg class="i"><use href="#b-homeassistant"/></svg>Home Assistant</span><span><svg class="i"><use href="#i-image"/></svg>ScreenScraper</span></div>
     </div>
   </div>
 
