@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mirmire: retro game launcher for Android</title>
-  <meta name="description" content="A retro game launcher for Android handhelds, phones and TVs that plays your whole library straight from your NAS, with save sync, RetroArch set up for you and Theme Studio.">
+  <meta name="description" content="A retro game launcher for Android handhelds, phones and TVs that gathers your games from this device, an SD card, a NAS or a cloud drive into one library, with save sync, RetroArch set up for you and Theme Studio.">
   <meta property="og:title" content="Mirmire">
-  <meta property="og:description" content="A retro game launcher for Android handhelds, phones and TVs that plays your whole library straight from your NAS.">
+  <meta property="og:description" content="A retro game launcher for Android handhelds, phones and TVs that gathers your games from this device, an SD card, a NAS or a cloud drive into one library.">
   <meta property="og:image" content="https://mirmire-launcher.github.io/mirmire/images/social-preview.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -302,6 +302,229 @@
       .cta-band { padding: 36px 18px 110px; }
       .row h3 { font-size: 27px; }
     }
+  
+    /* ---- the launcher on the hero's screen is live, not a picture ---- */
+    nav .links a.here { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent-text); }
+    /* one width for everything, so every section starts and ends on the same line */
+    .wrap, .fxg { width: min(1440px, 100% - 48px); }
+    @media (max-width: 960px) { .wrap, .fxg, .fxg.flip { width: min(1160px, 100% - 32px); } }
+    .hero.live h1 { font-size: clamp(38px, 4.6vw, 64px); }
+    .hero.live h1 em { display: block; }
+    @media (min-width: 961px) {
+      .hero.live { padding-top: 56px; min-height: calc(100vh - 64px); display: grid; align-items: center; }
+      .hero.live .wrap.main { grid-template-columns: 1fr 1.7fr; gap: 40px; }
+    }
+    .hero.live .try { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      color: var(--ink); background: color-mix(in srgb, var(--bg) 60%, transparent); border: 1px solid var(--ghost-line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .hero.live .try kbd, .pad kbd { font: 700 12px/1 system-ui, sans-serif; padding: 4px 7px; border-radius: 6px; background: var(--ghost); border: 1px solid var(--ghost-line); color: var(--ink); }
+    .stage .nas { position: absolute; z-index: 3; left: 4%; top: -4%; display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px; border-radius: 14px; font-weight: 700; font-size: 14px;
+      color: var(--ink); background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); box-shadow: 0 14px 30px -12px var(--shadow); }
+    .stage .nas .i { color: var(--accent-text); font-size: 18px; }
+    .stage .nas .led { width: 8px; height: 8px; border-radius: 50%; background: #4FD18B; box-shadow: 0 0 0 0 #4FD18B88; }
+    .stage[data-state="downloading"] .nas .led { animation: led .5s infinite alternate; }
+    @keyframes led { to { box-shadow: 0 0 0 6px #4FD18B00; background: var(--gold); } }
+    .stage .wire { position: absolute; z-index: 1; left: 12%; top: 5%; width: 3px; height: 16%; border-radius: 2px; background: repeating-linear-gradient(180deg, var(--ghost-line) 0 6px, transparent 6px 12px); }
+    .stage .wire::after { content: ""; position: absolute; left: -4px; top: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); opacity: 0; }
+    .stage[data-state="downloading"] .wire::after { opacity: 1; animation: drop .7s linear infinite; }
+    @keyframes drop { from { transform: translateY(0); } to { transform: translateY(700%); } }
+
+    /* the launcher screen: sized in container units so it scales with the handheld */
+    .lx { --lx-bg: #0A0B0D; --lx-surface: #15181D; --lx-ink: #F2F4F7; --lx-dim: #9AA3B2; --lx-primary: #1A9FFF; --lx-on: #03111F; --lx-second: #4CD37F;
+      position: relative; aspect-ratio: 1200 / 540; border-radius: 8px; overflow: clip; container-type: inline-size; background: var(--lx-bg); color: var(--lx-ink);
+      font-family: Oxanium, system-ui, sans-serif; user-select: none; transition: background .35s, color .35s; }
+    .lx-in { position: absolute; inset: 0; overflow: clip; display: grid; grid-template-columns: 46% 1fr; grid-template-rows: auto 1fr; gap: 2.2cqw 2.6cqw; padding: 2.6cqw 3cqw; }
+    .lx-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.6cqw; font-size: 2.5cqw; font-weight: 700; }
+    .lx-top span { color: var(--lx-dim); font-weight: 500; margin-left: auto; font-size: 2.1cqw; }
+    .lx-top i { width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: var(--lx-primary); }
+    .lx-list { display: grid; align-content: start; gap: .8cqw; min-height: 0; min-width: 0; }
+    .lx-row { display: flex; align-items: center; gap: 1.4cqw; padding: .5cqw 1cqw; border-radius: 1.3cqw; background: transparent; border: .25cqw solid transparent; color: inherit; font: 700 2.1cqw/1.2 Oxanium, system-ui, sans-serif; text-align: left; min-width: 0; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+    .lx-row img { width: 3.6cqw; height: 3.6cqw; border-radius: .7cqw; object-fit: cover; flex: none; }
+    .lx-row b { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lx-row small { flex: none; font-size: 1.55cqw; color: var(--lx-dim); font-weight: 500; white-space: nowrap; }
+    .lx-row[aria-selected="true"] { background: var(--lx-surface); border-color: var(--lx-primary); transform: translateX(.6cqw); }
+    .lx-row .state { width: 1.3cqw; height: 1.3cqw; border-radius: 50%; border: .3cqw solid var(--lx-dim); flex: none; }
+    .lx-row.local .state { background: var(--lx-second); border-color: var(--lx-second); }
+    .lx-side { display: grid; grid-template-rows: 1fr auto; gap: 1.6cqw; min-height: 0; }
+    .lx-shot { position: relative; border-radius: 1.6cqw; overflow: hidden; background: #000; min-height: 0; }
+    .lx-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+    .lx-meta { display: flex; align-items: center; gap: 1.4cqw; }
+    .lx-meta .where { font-size: 1.7cqw; font-weight: 700; padding: .6cqw 1.3cqw; border-radius: 99px; background: var(--lx-surface); color: var(--lx-dim); white-space: nowrap; }
+    .lx-meta .where.local { color: var(--lx-second); }
+    .lx-play { margin-left: auto; display: inline-flex; align-items: center; gap: 1cqw; font: 800 2.3cqw/1 Oxanium, system-ui, sans-serif; padding: 1.5cqw 2.8cqw; border-radius: 1.5cqw; border: 0; cursor: pointer;
+      background: var(--lx-primary); color: var(--lx-on); box-shadow: 0 0 0 0 color-mix(in srgb, var(--lx-primary) 60%, transparent); animation: nudge 2.4s infinite; }
+    .lx-play::before { content: ""; border-left: 1.5cqw solid currentColor; border-top: 1cqw solid transparent; border-bottom: 1cqw solid transparent; }
+    @keyframes nudge { 0%, 60%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lx-primary) 55%, transparent); } 80% { box-shadow: 0 0 0 1.6cqw transparent; } }
+    .lx-over { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 2cqw; background: color-mix(in srgb, var(--lx-bg) 92%, transparent); opacity: 0; pointer-events: none; transition: opacity .25s; text-align: center; }
+    .lx-over b { font-size: 3cqw; line-height: 1.2; }
+    .lx-over small { font-size: 1.9cqw; color: var(--lx-dim); font-family: system-ui, sans-serif; }
+    .lx-bar { width: 46cqw; height: 1.2cqw; border-radius: 99px; background: var(--lx-surface); overflow: hidden; }
+    .lx-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--lx-primary), var(--lx-second)); }
+    .lx[data-state="downloading"] .lx-over, .lx[data-state="setup"] .lx-over { opacity: 1; }
+    .lx[data-state="downloading"] .lx-bar i { width: 100%; transition: width 1.5s cubic-bezier(.3, .1, .3, 1); }
+    .lx[data-state="setup"] .lx-bar i { width: 100%; }
+    .lx-game { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .35s; }
+    .lx-game img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+    .lx-game span { position: absolute; left: 2cqw; bottom: 2cqw; font: 600 1.7cqw/1 system-ui, sans-serif; color: #fff; background: #000a; padding: .8cqw 1.4cqw; border-radius: 99px; }
+    .lx[data-state="playing"] .lx-game { opacity: 1; pointer-events: auto; cursor: pointer; }
+
+    /* the story: the diagram stays put while the steps scroll past it */
+    #story { padding-bottom: 0; }
+        .story { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: start; }
+    .scene { position: sticky; top: 92px; height: calc(100vh - 124px); max-height: 860px; min-height: 420px; display: grid; grid-template-rows: auto auto; gap: 18px; align-content: center; }
+    .map { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 26px 8px 54px; border-radius: 24px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); transition: padding .4s; }
+    .map::before { content: ""; position: absolute; left: 22%; right: 22%; top: 62px; height: 3px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--ghost-line) 0 8px, transparent 8px 16px); }
+    .node { position: relative; z-index: 1; display: grid; justify-items: center; gap: 10px; font-family: Oxanium, sans-serif; font-weight: 700; font-size: 15px; color: var(--ink-2); transition: color .3s; }
+    .node .dot { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; font-size: 30px; color: var(--ink-3); background: var(--bg); border: 1px solid var(--line); transition: color .3s, border-color .3s, box-shadow .3s, transform .3s; }
+    .node.on { color: var(--ink); }
+    .node.on .dot { color: var(--accent-text); border-color: var(--accent-text); box-shadow: 0 0 0 6px var(--ring); transform: translateY(-3px); }
+    .token { position: absolute; z-index: 2; bottom: 14px; left: 16.66%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap;
+      transition: left .8s cubic-bezier(.5, 0, .2, 1), opacity .4s, transform .8s cubic-bezier(.5, 0, .2, 1); }
+    .token.game { background: linear-gradient(135deg, var(--pale), var(--gold)); color: #241A11; }
+    .token.save { background: color-mix(in srgb, var(--coral) 24%, var(--panel)); color: var(--ink); border: 1px solid color-mix(in srgb, var(--coral) 55%, transparent); opacity: 0; left: 50%; }
+    .token .i { font-size: 14px; }
+    .scene[data-step="2"] .token.game, .scene[data-step="3"] .token.game, .scene[data-step="4"] .token.game, .scene[data-step="5"] .token.game { left: 50%; }
+    .scene[data-step="4"] .token.save { opacity: 1; left: 50%; transform: translate(-50%, -34px); }
+    .scene[data-step="4"] .map { padding-bottom: 88px; }
+    .scene[data-step="5"] .token.save { opacity: 1; left: 83.33%; }
+    .scene[data-step="6"] .token.game { left: 16.66%; }
+    .scene[data-step="6"] .token.save { opacity: 1; left: 50%; }
+    .frames { position: relative; aspect-ratio: 1200 / 540; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #05070A; box-shadow: 0 30px 60px -30px var(--shadow); min-height: 0; }
+    .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .5s; }
+    .frames img.on { opacity: 1; }
+    .beats { display: grid; padding: 14vh 0; }
+    .beat { min-height: 44vh; display: grid; align-content: center; gap: 12px; opacity: .35; transition: opacity .3s; }
+    .beat.on { opacity: 1; }
+    .beat .n { font: 800 15px/1 Oxanium, sans-serif; letter-spacing: 2px; color: var(--accent-text); }
+    .beat h3 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; margin: 0; }
+    .beat p { margin: 0; color: var(--ink-2); font-size: 18.5px; max-width: 460px; }
+
+    /* themes: picking one recolors the handheld's screen and its stick lights */
+    .themes { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+    .swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 26px; }
+    .swatch { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 700 15.5px/1.2 Oxanium, system-ui, sans-serif; cursor: pointer; text-align: left; transition: border-color .2s, transform .2s; }
+    .swatch:hover { transform: translateY(-2px); }
+    .swatch[aria-pressed="true"] { border-color: var(--accent-text); box-shadow: 0 0 0 4px var(--ring); }
+    .swatch .chip { width: 34px; height: 34px; border-radius: 10px; flex: none; border: 1px solid #ffffff26; display: grid; place-items: center; }
+    .swatch .chip::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+    .themes .stage { padding: 20px 0; }
+
+    /* one library on every screen */
+    .screens { display: grid; grid-template-columns: 1.5fr .5fr .8fr 1.6fr; gap: 28px; align-items: end; margin-top: 8px; }
+    .scr { margin: 0; display: grid; gap: 14px; }
+    .scr figcaption { font-family: Oxanium, sans-serif; font-weight: 700; font-size: 17px; }
+    .scr figcaption small { display: block; font: 400 15px/1.45 system-ui, sans-serif; color: var(--ink-2); margin-top: 3px; }
+    .bezel { border-radius: 18px; padding: 9px; background: linear-gradient(180deg, #3B4253, #181B23); box-shadow: 0 30px 60px -28px var(--shadow), inset 0 1px 0 #ffffff26; }
+    .bezel img { border-radius: 10px; width: 100%; }
+    .bezel.phone { border-radius: 26px; padding: 8px; }
+    .bezel.phone img { border-radius: 19px; }
+    .bezel.dual { border-radius: 22px; padding: 8px; }
+    .bezel.dual img { border-radius: 14px; }
+    .bezel.tv { border-radius: 12px; padding: 7px 7px 7px; position: relative; margin-bottom: 22px; }
+    .bezel.tv img { border-radius: 5px; }
+    .bezel.tv::after { content: ""; position: absolute; left: 36%; right: 36%; bottom: -22px; height: 22px; background: linear-gradient(180deg, #262B36, #181B23); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
+
+    /* controller band */
+    .pad { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 26px 30px; border-radius: 22px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); }
+    .pad h3 { margin: 0; font-size: 24px; flex: 1 1 280px; }
+    .pad h3 small { display: block; font: 400 16px/1.5 system-ui, sans-serif; color: var(--ink-2); margin-top: 6px; }
+    .pad ul { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 15px; }
+    .pad li { display: inline-flex; align-items: center; gap: 8px; }
+    .pad .status { flex-basis: 100%; font-size: 14px; color: var(--ink-3); margin: 0; }
+    .pad .status.on { color: var(--accent-text); font-weight: 600; }
+
+    /* everything else */
+    .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .bento a { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-content: start; padding: 20px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .bento a:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--tone) 45%, var(--line)); box-shadow: 0 18px 40px -18px var(--shadow); }
+    .bento .ic { grid-row: span 2; align-self: start; }
+    .bento b { font: 700 17.5px/1.25 Oxanium, system-ui, sans-serif; align-self: end; }
+    .bento span { color: var(--ink-2); font-size: 14.5px; line-height: 1.45; }
+    .bento a.wide { grid-column: span 2; }
+    /* features: one chapter per group. Its screen stays put while the group's features scroll past. */
+    .fxg { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: start; margin: 0 auto; padding: 0; border-top: 1px solid var(--hair); }
+    .fxg.flip { grid-template-columns: 1fr 1.7fr; }
+    .fxg.flip .fxg-scene { order: 2; }
+    .fxg-scene { position: sticky; top: 92px; height: calc(100vh - 124px); max-height: 860px; min-height: 380px; display: grid; align-content: center; gap: 14px; }
+    .fxg-scene .kicker { margin: 0; }
+    .fxg-scene h3 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; }
+    .fxg-scene .frames img { object-fit: contain; object-position: center; }
+    .fxg.tall .frames { aspect-ratio: auto; height: min(62vh, 620px); }
+    .fxg-dots { display: flex; gap: 6px; }
+    .fxg-dots i { flex: 1; max-width: 44px; height: 4px; border-radius: 2px; background: var(--ghost-line); transition: background .3s; }
+    .fxg-dots i.on { background: var(--accent-text); }
+    .fxb { min-height: 30vh; display: grid; align-content: center; gap: 10px; opacity: .3; transition: opacity .3s; }
+    .fxb.on { opacity: 1; }
+    .fxb h4 { margin: 0; font: 700 clamp(22px, 2.3vw, 28px)/1.15 Oxanium, system-ui, sans-serif; }
+    .fxb p { margin: 0; color: var(--ink-2); font-size: 17.5px; max-width: 460px; }
+    .fxb ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 460px; }
+    .fxb li { color: var(--ink-2); font-size: 15.5px; line-height: 1.5; padding-left: 14px; border-left: 2px solid var(--line); }
+    .fxb li a { display: block; margin-top: 4px; color: var(--accent-text); font-weight: 600; }
+    .fxb li b { display: block; color: var(--ink); font: 700 16.5px/1.3 Oxanium, system-ui, sans-serif; }
+    .fxb:first-child { margin-top: 16vh; } .fxb:last-child { margin-bottom: 16vh; }
+    @media (max-width: 960px) {
+      .fxg, .fxg.flip { grid-template-columns: 1fr; gap: 0; padding: 0; }
+      .beats { padding: 0; }
+      .fxb:first-child { margin-top: 4vh; } .fxb:last-child { margin-bottom: 4vh; }
+      .fxg.flip .fxg-scene { order: 0; }
+      .fxg-scene { top: 64px; z-index: 3; height: auto; max-height: none; min-height: 0; padding: 12px 0 14px; gap: 10px; background: var(--bg); border-bottom: 1px solid var(--hair); }
+      .fxg-scene h3 { font-size: 22px; }
+      .fxg-scene .frames { display: block; border-radius: 12px; }
+      .fxg.tall .frames { height: 36vh; }
+      .fxb { min-height: 32vh; }
+    }
+    /* themes: the section holds still while scrolling walks through the themes */
+    .pinsec { padding: 0 !important; height: calc(100vh + 8 * 20vh); }
+    .pin-stick { position: sticky; top: 64px; height: calc(100vh - 64px); display: grid; align-content: center; overflow: hidden; }
+    .swatch { cursor: default; }
+    @media (max-width: 960px) {
+      .pin-stick .sub { display: none; }
+      .pin-stick .themes { gap: 14px; }
+      .pin-stick .swatches { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+      .pin-stick .swatch { padding: 6px; gap: 0; font-size: 0; justify-content: center; }
+      .pin-stick .swatch[aria-pressed="true"] { font-size: 0; }
+      .pin-stick .themes .stage { padding: 0; }
+      .pin-stick .device { padding: 22px 0; margin-top: 0; }
+      .pin-stick .theme-name { display: block; }
+    }
+    .theme-name { margin: 0 0 14px; font: 800 clamp(22px, 2.4vw, 30px)/1 Oxanium, system-ui, sans-serif; color: var(--accent-text); }
+    .fx-more { margin: 28px 0 0; color: var(--ink-2); }
+    .fx-more a { color: var(--accent-text); }
+    @media (max-width: 960px) {
+      .fx { grid-template-columns: 1fr; gap: 18px; }
+      .fx-shot { position: static; order: -1; }
+    }
+
+    @media (max-width: 960px) {
+      .story { grid-template-columns: 1fr; gap: 0; }
+      .scene { top: 64px; height: auto; max-height: none; min-height: 0; z-index: 3; padding: 12px 0 14px; gap: 12px; background: var(--bg); border-bottom: 1px solid var(--hair); }
+      .map { padding: 14px 4px 44px; border-radius: 18px; }
+      .map::before { top: 40px; }
+      .scene[data-step="4"] .map { padding-bottom: 78px; }
+      .node { font-size: 13px; gap: 6px; }
+      .node .dot { width: 52px; height: 52px; border-radius: 16px; font-size: 22px; }
+      .frames { display: none; }
+      .beat { min-height: 40vh; }
+      .themes { grid-template-columns: 1fr; gap: 28px; }
+      .screens { grid-template-columns: 1fr 1fr; }
+      .screens .scr:first-child { grid-column: 1 / -1; }
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .stage .nas { top: -9%; font-size: 13px; padding: 7px 11px; }
+      .stage .wire { top: 1%; }
+    }
+    @media (max-width: 560px) {
+      .bento { grid-template-columns: 1fr; }
+      .bento a.wide { grid-column: auto; }
+      .screens { grid-template-columns: 1fr; }
+      .screens .scr.narrow { max-width: 200px; }
+      .swatches { grid-template-columns: 1fr 1fr; }
+      .swatch { padding: 9px 10px; font-size: 14px; gap: 9px; }
+      .swatch .chip { width: 28px; height: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lx-play, .stage .nas .led, .stage .wire::after { animation: none !important; }
+      .token, .lx-row, .lx-bar i, .frames img, .beat, .fxb { transition: none !important; }
+      .beat, .fxb { opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -373,9 +596,9 @@
     <div class="wrap">
       <a class="brand" href="./"><img src="images/mirmire-icon.svg" alt="" width="64" height="64">Mirmire</a>
       <div class="links">
-        <a href="#features" class="hide-sm"><svg class="i"><use href="#i-sparkles"/></svg>Features</a>
-        <a href="#theme-studio" class="hide-sm"><svg class="i"><use href="#i-palette"/></svg>Theme Studio</a>
-        <a href="#screenshots" class="hide-sm"><svg class="i"><use href="#i-image"/></svg>Screenshots</a>
+        <a href="#story" class="hide-sm"><svg class="i"><use href="#i-sparkles"/></svg>How it works</a>
+        <a href="#themes" class="hide-sm"><svg class="i"><use href="#i-palette"/></svg>Themes</a>
+        <a href="#features" class="hide-sm"><svg class="i"><use href="#i-image"/></svg>Features</a>
         <a href="catalog.html"><svg class="i"><use href="#i-plug"/></svg>Plugins</a>
         <a href="GUIDE.html"><svg class="i"><use href="#i-book"/></svg>Guide</a>
         <a class="gh" href="https://github.com/Mirmire-Launcher/mirmire" title="Mirmire on GitHub" aria-label="Mirmire on GitHub"><svg class="i solid"><use href="#i-github"/></svg><span>GitHub</span></a>
@@ -385,7 +608,8 @@
     </div>
   </nav>
 
-  <header class="hero">
+
+  <header class="hero live">
     <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
       <path class="r1" d="M0 190L90 150L170 185L260 110L330 160L420 90L500 150L600 60L660 110L740 40L830 130L920 80L1010 150L1100 70L1180 140L1270 95L1350 150L1440 120V320H0Z"/>
       <path class="r2" d="M0 250L120 200L220 240L340 170L450 230L560 180L680 240L800 160L900 220L1020 175L1130 235L1250 185L1340 230L1440 195V320H0Z"/>
@@ -394,283 +618,141 @@
     <div class="wrap main">
       <div class="copy">
         <img class="icon" src="images/mirmire-icon.svg" alt="Mirmire" width="64" height="64">
-        <h1>Your whole retro library, <em>straight from your NAS</em></h1>
-        <p class="lead">Mirmire is a launcher for Android handhelds, phones and TVs. It plays games from your network storage, keeps your saves in sync and sets up RetroArch for you.</p>
+        <h1>All your games. <em>One place to play them.</em></h1>
+        <p class="lead">Mirmire is a launcher for Android handhelds, phones and TVs. It gathers your games from this device, an SD card, a NAS or the cloud, sets up the emulators and keeps your saves in sync.</p>
         <div class="ctas">
           <a class="btn primary" href="https://github.com/Mirmire-Launcher/mirmire/releases/latest"><svg class="i solid"><use href="#b-android"/></svg>Download for Android</a>
-          <a class="btn ghost" href="theme-maker/"><svg class="i"><use href="#i-palette"/></svg>Try Theme Studio</a>
+          <a class="btn ghost" href="#story">See how it works<svg class="i arrow"><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="meta">
-          <li><svg class="i"><use href="#i-check"/></svg>Free</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Android 8.0 or later</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Works with RetroArch and standalone emulators</li>
-        </ul>
+        <p class="try"><svg class="i"><use href="#i-gamepad"/></svg>Try it: it plays by itself. Pick a game to take over</p>
       </div>
-      <div class="stage"><div class="sunrise"></div><div class="device hh">
-        <div class="grip l"><span class="well"><span class="stick"></span></span><span class="dpad"><i></i><i></i><i></i></span><span class="hh-sys"><i></i></span><span class="grille"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="hh-screen"><div class="slides">
-          <img src="images/site/01-consoles.jpg" alt="Mirmire's console screen on a handheld, with Mega Drive / Genesis selected" width="1200" height="540">
-          <img src="images/site/02-games-list.jpg" alt="" width="1200" height="540">
-          <img src="images/site/06-game-details.jpg" alt="" width="1200" height="540">
-          <img src="images/site/40-spotlight.jpg" alt="" width="1200" height="540">
-        </div></div>
-        <div class="grip r"><span class="face"><b>Y</b><b>X</b><b>B</b><b>A</b></span><span class="well"><span class="stick"></span></span><span class="hh-sys"><i></i></span><span class="grille"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-      </div></div>
+      <div class="stage" id="hero-stage" data-state="idle">
+        <div class="sunrise"></div>
+        <span class="nas" id="hero-source"></span>
+        <span class="wire" aria-hidden="true"></span>
+        <div class="device hh">
+          <div class="grip l"><span class="well"><span class="stick"></span></span><span class="dpad"><i></i><i></i><i></i></span><span class="hh-sys"><i></i></span><span class="grille"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="hh-screen"><div class="lx" id="lx-hero" tabindex="0" aria-label="A small working copy of Mirmire. Up and Down pick a game, Enter plays it."></div></div>
+          <div class="grip r"><span class="face"><b>Y</b><b>X</b><b>B</b><b>A</b></span><span class="well"><span class="stick"></span></span><span class="hh-sys"><i></i></span><span class="grille"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
     </div>
   </header>
   <div class="worksband">
     <div class="wrap">
-      <div class="works"><b>Works with</b><span><svg class="i"><use href="#i-share"/></svg>SMB</span><span><svg class="i"><use href="#i-lock"/></svg>SFTP</span><span><svg class="i"><use href="#i-globe"/></svg>WebDAV</span><span><svg class="i"><use href="#i-transfer"/></svg>FTP</span><span><svg class="i solid"><use href="#b-romm"/></svg>RomM</span><span><svg class="i solid"><use href="#b-rclone"/></svg>rclone</span><span><svg class="i solid"><use href="#b-syncthing"/></svg>Syncthing</span><span><svg class="i solid"><use href="#b-tailscale"/></svg>Tailscale</span><span><svg class="i solid"><use href="#b-retroarch"/></svg>RetroArch</span><span><svg class="i"><use href="#i-trophy"/></svg>RetroAchievements</span></div>
+      <div class="works"><b>Plays from</b><span><svg class="i"><use href="#i-phone"/></svg>This device</span><span><svg class="i"><use href="#i-chip"/></svg>SD card</span><span><svg class="i"><use href="#i-share"/></svg>SMB</span><span><svg class="i"><use href="#i-lock"/></svg>SFTP</span><span><svg class="i"><use href="#i-globe"/></svg>WebDAV</span><span><svg class="i"><use href="#i-transfer"/></svg>FTP</span><span><svg class="i solid"><use href="#b-romm"/></svg>RomM</span><span><svg class="i solid"><use href="#b-rclone"/></svg>rclone</span><span><svg class="i solid"><use href="#b-syncthing"/></svg>Syncthing</span><span><svg class="i solid"><use href="#b-tailscale"/></svg>Tailscale</span><span><svg class="i solid"><use href="#b-retroarch"/></svg>RetroArch</span><span><svg class="i"><use href="#i-trophy"/></svg>RetroAchievements</span></div>
     </div>
   </div>
 
-  <section id="features">
+  <section id="story">
     <div class="wrap">
-      <p class="kicker">What makes it different</p>
-      <h2>Built around the library you already have</h2>
-      <p class="sub">Most launchers expect your games on the device and leave emulators, saves and BIOS files to you. Mirmire is built for a library on your storage, and takes care of the rest.</p>
-
-      <div class="pillars reveal">
-        <div class="pillar"><span class="ic"><svg class="i"><use href="#i-server"/></svg></span><h3>Your NAS is the library</h3><p>Browse thousands of games over SMB, SFTP, WebDAV, FTP or straight from RomM. Away from home it keeps working through Tailscale. A game downloads when you press Play. Big unplayed games are cleared to free space. Games that are only on this device upload to the NAS in one tap.</p></div>
-        <div class="pillar coral"><span class="ic"><svg class="i"><use href="#i-refresh"/></svg></span><h3>Continue anywhere</h3><p>Saves and save states sync with your storage. Pick up another device and carry on from the same moment. Devices without shared storage pair over Wi-Fi or sync through Syncthing.</p></div>
-        <div class="pillar rose"><span class="ic"><svg class="i solid"><use href="#b-retroarch"/></svg></span><h3>RetroArch, set up for you</h3><p>Mirmire sets up cores, hotkeys and auto-resume, and matches upscaling to your screen. Change settings for all games, one console or one game, with suggestions for your device. It uses the SwanStation core for PS1, and Beetle Saturn when you want accuracy.</p></div>
-      </div>
-
-      <div class="group reveal">
-        <h3 class="ghead">Storage and library</h3>
-        <div class="items">
-          <div class="item"><span class="ic"><svg class="i solid"><use href="#b-romm"/></svg></span><h3>Works with RomM</h3><p>Already run RomM? Pair Mirmire with it by scanning its QR code or approving a code. Its platforms, covers and details come straight over, and games download when you press Play. Saves and states sync to the game's page in RomM.</p></div>
-          <div class="item"><span class="ic"><svg class="i solid"><use href="#b-rclone"/></svg></span><h3>Drive &amp; Dropbox via rclone</h3><p>Add an rclone library and point Mirmire at <code>rclone serve webdav</code> on a PC or NAS: Google Drive, Dropbox, OneDrive and more.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-filter"/></svg></span><h3>A clean library</h3><p>One version of each game, chosen by your preferred regions. Betas and demos are hidden, and files are checked against No-Intro.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-folder-in"/></svg></span><h3>Bring what you already have</h3><p>Artwork you already downloaded with ES-DE, RetroArch or LaunchBox shows up straight away. Favorites, play time and collections come over from Pegasus and LaunchBox. RetroArch's saves, states, settings and BIOS files come over with one tap.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-suitcase"/></svg></span><h3>Pack for a trip</h3><p>Take games offline and play anywhere. Everything syncs back when you're home, and removing a game from the device keeps its saves.</p></div>
+      <p class="kicker">How it works</p>
+      <h2>From your folders to playing</h2>
+      <p class="sub">Point Mirmire at your games once. It does the setting up.</p>
+      <div class="story">
+        <div class="scene" id="scene" data-step="1">
+          <div class="map" aria-hidden="true">
+            <div class="node" data-node="nas"><span class="dot"><svg class="i"><use href="#i-folder-in"/></svg></span>Your games</div>
+            <div class="node" data-node="hh"><span class="dot"><svg class="i"><use href="#i-gamepad"/></svg></span>This device</div>
+            <div class="node" data-node="phone"><span class="dot"><svg class="i"><use href="#i-phone"/></svg></span>Another device</div>
+            <span class="token game"><svg class="i"><use href="#i-gamepad"/></svg>The game</span>
+            <span class="token save"><svg class="i"><use href="#i-backup"/></svg>Your save</span>
+          </div>
+          <div class="frames" aria-hidden="true">
+            <img src="images/site/73-frontend-import.jpg" alt="" data-for="1" class="on">
+            <img src="images/site/01-consoles.jpg" alt="" data-for="2" loading="lazy">
+            <img src="images/site/02-games-list.jpg" alt="" data-for="3" loading="lazy">
+            <img src="images/site/40-spotlight.jpg" alt="" data-for="4" loading="lazy">
+            <img src="images/site/47-continue.jpg" alt="" data-for="5" loading="lazy">
+            <img src="images/site/03-games-grid.jpg" alt="" data-for="6" loading="lazy">
+          </div>
         </div>
-      </div>
-
-      <div class="group coral reveal">
-        <h3 class="ghead">Saves and sync</h3>
-        <div class="items">
-          <div class="item"><span class="ic"><svg class="i solid"><use href="#b-syncthing"/></svg></span><h3>Syncthing for saves</h3><p>Sync saves straight between your devices through a Syncthing folder, no NAS needed. When two devices change the same save, Mirmire asks which one to keep.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-backup"/></svg></span><h3>Backups that travel</h3><p>Back up settings, themes and RetroArch's own settings to your storage, restore on any device, or keep devices in sync.</p></div>
-        </div>
-      </div>
-
-      <div class="group rose reveal">
-        <h3 class="ghead">Emulators</h3>
-        <div class="items">
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-gamepad"/></svg></span><h3>Standalone defaults that fit</h3><p>Left on Automatic, Mirmire picks DuckStation for PS1, Mupen64Plus FZ for N64, WatermelonDS for DS and ARMSX2 for PS2 when those apps are installed.</p></div>
-          <div class="item"><span class="ic"><svg class="i solid"><use href="#b-xbox"/></svg></span><h3>Xbox, PlayStation and Steam</h3><p>Xbox in hakuX, Xbox 360 in Xendroid Plus, PS2 in ARMSX2, PS3 in ARMSX3 or aPS3e, and Steam games from your DroidDeck library. Emulators that aren't on Google Play install from Mirmire in one tap.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-port"/></svg></span><h3>Native ports</h3><p>A game rebuilt as an Android app of its own shows on its page. Mirmire installs the port, hands it your copy of the game and plays it with no emulator, often at higher frame rates and in widescreen, with texture packs players have shared.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><h3>BIOS checker</h3><p>Every file each emulator needs, checked by checksum, with the exact folder it belongs in. Games tell you before you press Play if their console is missing one.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-gauge"/></svg></span><h3>Faster GPU drivers</h3><p>On Snapdragon devices, Mirmire finds your Adreno GPU, suggests the latest custom driver for it and shows how to load it in your emulator.</p></div>
-          <div class="item"><span class="ic"><svg class="i solid"><use href="#b-steam"/></svg></span><h3>Stream your PC games</h3><p>Games from Moonlight, Artemis or Steam Link get their own Streaming console. Press Play and the stream opens; a game that's also in your Steam library shows once, with a Stream button.</p></div>
-        </div>
-      </div>
-
-      <div class="group reveal">
-        <h3 class="ghead">Your device, your players</h3>
-        <div class="items">
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-bulb"/></svg></span><h3>Stick lights that react</h3><p>On Retroid and AYN handhelds the lights follow the theme, the battery, the console, the cover art or the performance mode.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><h3>Profiles for the family</h3><p>Each player has their own saves, favorites, play time and a pixel-art avatar. Child profiles get age ratings, daily play time and a parent PIN.</p></div>
+        <div class="beats">
+          <article class="beat on" data-step="1" data-nodes="nas"><span class="n">01</span><h3>Show it where your games are</h3><p>A folder on this device or its SD card is enough. You can also add a NAS, a RomM server, a cloud drive or a Steam library, and use several at once.</p></article>
+          <article class="beat" data-step="2" data-nodes="nas hh"><span class="n">02</span><h3>It becomes one library</h3><p>Mirmire sorts your games by console, finds box art and can keep one version of each game. Games from every place show side by side.</p></article>
+          <article class="beat" data-step="3" data-nodes="hh"><span class="n">03</span><h3>Press Play</h3><p>Mirmire picks an emulator for the console. With RetroArch it sets up the core, the hotkeys and auto-resume. A game kept somewhere else downloads first.</p></article>
+          <article class="beat" data-step="4" data-nodes="hh"><span class="n">04</span><h3>Your progress is kept</h3><p>Play time and favorites are kept for every game. Saves and save states can sync to your storage or to a paired device.</p></article>
+          <article class="beat" data-step="5" data-nodes="phone"><span class="n">05</span><h3>Carry on somewhere else</h3><p>Pick up your phone or another handheld and continue from the same moment. Devices pair over Wi-Fi, share storage or sync through Syncthing.</p></article>
+          <article class="beat" data-step="6" data-nodes="nas hh"><span class="n">06</span><h3>Room when you need it</h3><p>Games that came from a NAS or the cloud can be cleared from the device when space runs low. They stay in your library, one press away. Games in your own folders are never touched.</p></article>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="home-and-tv" style="padding-top:0">
-    <div class="wrap">
-      <p class="kicker">From the couch to the plane</p>
-      <h2>A home page, a TV mode, and saves that follow you</h2>
-      <p class="sub">Things you won't find in other retro launchers: a Home page you build from widgets, a full-screen mode for the TV, both screens of a dual-screen handheld, and saves that move with you.</p>
-
-      <div class="group coral reveal">
-        <h3 class="ghead">Home and TV</h3>
-        <div class="items">
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-layout"/></svg></span><h3>A Home page you build</h3><p>Clock, weather, calendar, your last game, achievements, play time and music from your storage, plus widgets from your other apps. Drag and resize them by touch, as on a phone, or arrange them with a controller.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-plug"/></svg></span><h3>Widget plugins</h3><p>Players make widgets, like a game of the day, and share them as a ZIP. Pixel Pal comes with hundreds of pals from OpenPets that eat, play, nap and cheer your achievements. You see what each one may do before you install it, and turn any of them off in Settings › Plugins.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-tv"/></svg></span><h3>Big Picture, docked or not</h3><p>A full-screen home for TVs and controllers, with big cards for consoles and games. Plug into a TV or dock and it switches on by itself; unplug and your layout comes back. Or make it 3D with Mirmire Cartouche.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-dual"/></svg></span><h3>Two screens, both used</h3><p>On the AYN Thor, AYANEO Pocket DS or a Retroid Dual Screen add-on, the second screen shows the selected game's art, details, manual and map, or your widgets. Swap them if you'd rather have the menu on the lower screen. No second screen? Make a TV the main one and your handheld the second.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><h3>Your launcher, if you like</h3><p>Set Mirmire as the home app on a handheld or TV box, with your other apps one press away.</p></div>
+  <section id="themes" class="pinsec" style="background: var(--bg-2)">
+    <div class="pin-stick"><div class="wrap themes">
+      <div>
+        <p class="kicker">Themes</p>
+        <h2>Make it look like yours</h2>
+        <p class="sub" style="margin-bottom:18px">Keep scrolling and watch the handheld change. These are a few of the themes built in.</p>
+        <p class="theme-name" id="theme-name" aria-live="polite"></p>
+        <div class="swatches" id="swatches"></div>
+        <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn primary" href="theme-maker/"><svg class="i"><use href="#i-palette"/></svg>Make your own in Theme Studio</a>
         </div>
       </div>
-
-      <div class="group rose reveal">
-        <h3 class="ghead">While you play</h3>
-        <div class="items">
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-sleep"/></svg></span><h3>Saves upload when the device sleeps</h3><p>Press power in the middle of a game and its saves go to your storage, so your other device offers to continue.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-broadcast"/></svg></span><h3>Play together</h3><p>Invite a paired device on the same Wi-Fi to a netplay game. Your device starts hosting by itself; theirs opens the same game.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-thermo"/></svg></span><h3>Learns how hot games run</h3><p>Each console gets a battery, standard or performance mode, and games that ran hot step down to a cooler one. You can turn it off.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-bot"/></svg></span><h3>A pal that helps you play</h3><p>Turn on AI and Pixel Pal shares tips about the game you just played, chats when you're stuck, and can float over the game. Use a free cloud AI with your own key, or a model on the device that works offline.</p></div>
-          <div class="item"><span class="ic"><svg class="i"><use href="#i-trophy"/></svg></span><h3>RetroAchievements everywhere</h3><p>Progress on every game card, the weekly challenge, games close to mastery, and your points and streak at a glance.</p></div>
-          <div class="item"><span class="ic"><svg class="i solid"><use href="#b-homeassistant"/></svg></span><h3>Home Assistant</h3><p>Dim the lights when a game starts on the TV, or run any scene or script when you play, stop or step away.</p></div>
+      <div class="stage">
+        <div class="device hh" id="hh-theme">
+          <div class="grip l"><span class="well"><span class="stick"></span></span><span class="dpad"><i></i><i></i><i></i></span><span class="hh-sys"><i></i></span><span class="grille"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="hh-screen"><div class="lx" id="lx-theme" aria-hidden="true"></div></div>
+          <div class="grip r"><span class="face"><b>Y</b><b>X</b><b>B</b><b>A</b></span><span class="well"><span class="stick"></span></span><span class="hh-sys"><i></i></span><span class="grille"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
         </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <p class="kicker">Every screen</p>
+      <h2>One library on every screen you own</h2>
+      <p class="sub">The layout changes to fit the screen. Your games, saves and favorites are the same on all of them.</p>
+      <div class="screens reveal">
+        <figure class="scr"><div class="bezel"><img src="images/site/53-home-page.jpg" alt="Mirmire's Home page with widgets on a handheld" loading="lazy" width="1200" height="540"></div><figcaption>Handheld<small>A Home page with widgets, built for sticks and a D-pad.</small></figcaption></figure>
+        <figure class="scr narrow"><div class="bezel phone"><img src="images/site/28-portrait-games.jpg" alt="Mirmire's game list on a phone held upright" loading="lazy"></div><figcaption>Phone<small>Upright, with touch.</small></figcaption></figure>
+        <figure class="scr"><div class="bezel dual"><img src="images/site/57-dual-screen.jpg" alt="Mirmire on a dual-screen handheld: the games list on top, the selected game's details below" loading="lazy" width="1020" height="936"></div><figcaption>Dual screen<small>The list on one screen, the game's details on the other.</small></figcaption></figure>
+        <figure class="scr"><div class="bezel tv"><img src="images/site/56-big-picture.jpg" alt="Big Picture on a TV" loading="lazy" width="1200" height="540"></div><figcaption>TV<small>Dock the handheld and Big Picture takes over the TV.</small></figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap rows">
-      <div class="row reveal">
-        <div class="text">
-          <p class="kicker">Sync &amp; continue</p>
-          <h3>Start on your phone, finish on your handheld</h3>
-          <p>Saves, save states and favorites sync with your storage. When another of your devices played a game more recently, the home screen offers to continue it, with that device's save and save state.</p>
-          <ul><li>No account or sign-up</li><li>Devices sharing storage need no setup</li><li>Others pair once over Wi-Fi with a 6-digit code, or use Syncthing</li><li>Played on two devices offline? Pick the save to keep, or keep both</li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/61-settings-sync.jpg" alt="Sync &amp; backup settings with save sync turned on" loading="lazy" width="1200" height="540"><img class="shot" src="images/site/47-continue.jpg" alt="Continue on another device settings" loading="lazy" width="1200" height="540"></div>
-      </div>
-      <div class="row flip reveal">
-        <div class="text">
-          <p class="kicker">RetroArch</p>
-          <h3>Tuned without opening RetroArch's menus</h3>
-          <p>Pick settings for every game, a whole console or a single game. Mirmire applies them before each launch, and suggests what suits your device.</p>
-          <ul><li>Cores downloaded for you</li><li>Shaders and FSR, ScaleFX or AI upscaling</li><li>Hotkeys and auto-resume</li><li>Your RetroArch settings are included in backups</li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/12-settings-retroarch.jpg" alt="RetroArch settings in Mirmire" loading="lazy" width="1200" height="540"></div>
-      </div>
-      <div class="row reveal">
-        <div class="text">
-          <p class="kicker">Library cleanup</p>
-          <h3>One copy of each game, verified</h3>
-          <p>Big collections often have several versions of every game. Mirmire shows the best one for your regions, hides betas and demos, and checks files against No-Intro.</p>
-          <ul><li>Your region order, with fallbacks</li><li>Games you've played always stay</li><li>A filter shows anything that failed the check</li><li>BIOS files checked by checksum, per emulator</li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/45-library-cleanup.jpg" alt="Library cleanup settings" loading="lazy" width="1200" height="540"><img class="shot" src="images/site/48-bios.jpg" alt="The BIOS checker listing each console's files with their status" loading="lazy" width="1200" height="540"></div>
-      </div>
-      <div class="row flip reveal">
-        <div class="text">
-          <p class="kicker">Parental controls</p>
-          <h3>Games that fit their age</h3>
-          <p>Turn a player into a child profile and Mirmire shows only games rated for their age, using ESRB, PEGI and CERO ratings from ScreenScraper, RomM and LaunchBox.</p>
-          <ul><li>Daily play time, or different limits on some days</li><li>Allow or block single games</li><li>A parent PIN guards it all</li><li>A running game is never cut off</li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/67-parental.jpg" alt="Parental controls settings for a child profile" loading="lazy" width="1200" height="540"><img class="shot" src="images/site/68-parental-time.jpg" alt="Daily play time limit for a child profile" loading="lazy" width="1200" height="540"></div>
-      </div>
-      <div class="row reveal">
-        <div class="text">
-          <p class="kicker">Spotlight</p>
-          <h3>Something to play, every day</h3>
-          <p>The RetroAchievements weekly challenge, games you're close to mastering, quick and multiplayer picks, and your play time with battery estimates.</p>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/40-spotlight.jpg" alt="Spotlight tab" loading="lazy" width="1200" height="540"></div>
-      </div>
-      <div class="row flip reveal">
-        <div class="text">
-          <p class="kicker">Home page</p>
-          <h3>A home screen of your own</h3>
-          <p>Turn on the Home page and build it from widgets: the clock, weather in °C or °F, your next events, the game you were playing, achievements, and widgets from your other apps.</p>
-          <ul><li>Drag and resize by touch, or arrange with a controller</li><li>Plugins shared as a ZIP, like Pixel Pal</li><li>Hundreds of pals from OpenPets</li><li>Optional AI: your pal gives game tips and chats, even over a game</li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/53-home-page.jpg" alt="The Home page with clock, Pixel Pal, continue playing, achievements and library widgets" loading="lazy" width="1200" height="540"><img class="shot" src="images/site/55-pixel-pet.jpg" alt="Pixel Pal settings with AI hints turned on" loading="lazy" width="1200" height="540"></div>
-      </div>
-      <div class="row reveal">
-        <div class="text">
-          <p class="kicker">Pixel Pal &amp; AI</p>
-          <h3>A companion that knows what you played</h3>
-          <p>Turn on AI hints and your pal welcomes you back with a word about the game you just played, shares tips, and chats while you play, right over the game.</p>
-          <ul><li>Free cloud keys, your own server, or a model on the device</li><li>AI lines are tagged so you can tell them apart</li><li>Only game titles, consoles and what you type are sent</li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/66-home-welcome.jpg" alt="Pixel Pal welcoming you back after playing Bionic Commando" loading="lazy" width="1200" height="540"><img class="shot" src="images/site/65-pal-chat.jpg" alt="Chatting with Pixel Pal over Doom in RetroArch" loading="lazy" width="1200" height="540"></div>
-      </div>
-      <div class="row flip reveal">
-        <div class="text">
-          <p class="kicker">Dual screen</p>
-          <h3>Two screens, both put to work</h3>
-          <p>On the AYN Thor, AYANEO Pocket DS or a Retroid with the Dual Screen add-on, the second screen shows the game you've selected: its cover, description and achievements. Or put your widgets there.</p>
-          <p>No second screen? Plug your phone or handheld into a TV or monitor and make the TV the main screen: the menu and your games go to the TV, and the handheld shows the game's details or your widgets.</p>
-          <p>Or make a spare phone, tablet or Android TV box the second screen, over Wi-Fi: allow it once on the handheld and it follows what you select, in the handheld's theme.</p>
-          <ul><li>The controller always works the menu</li><li>Swap the screens to put the menu below, or between the handheld and a TV</li><li>DS and 3DS games get the second screen to themselves</li><li>Mirmire asks once what a screen is, then says how it's using it each time you connect, with Change to pick again</li><li>On a phone's desktop mode (Experience Hub, DeX), Mirmire and its games fill the monitor</li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/57-dual-screen.jpg" alt="Mirmire on a dual-screen handheld: the games list above and the selected game's details below" loading="lazy" width="1020" height="936"><img class="shot" src="images/site/77-tv-main-screen.jpg" alt="A TV as the main screen: the game's page on a monitor above, its details on the phone below" loading="lazy" width="1020" height="886"></div>
-      </div>
-      <div class="row reveal">
-        <div class="text">
-          <p class="kicker">Big Picture</p>
-          <h3>Made for the TV</h3>
-          <p>A full-screen home with big cards for your consoles and games, and the time, battery and achievements on a small bar. Plug into a TV or dock and it switches on by itself.</p>
-          <ul><li>Comes in styles, picked in Settings › Layout › Big Picture style</li><li>Add a style of your own: a Big Picture plugin is a web page that fills the screen and is driven by the controller</li><li><a href="PLUGINS.html#make-a-big-picture">Make one</a> in <a href="theme-maker/">Theme Studio</a>, or install one from Settings › Plugins</li><li>Building a 3D front end in Godot or another engine? <a href="BRIDGE.html">A separate app can be your Big Picture too</a></li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="images/site/56-big-picture.jpg" alt="Big Picture with the Continue card selected" loading="lazy" width="1200" height="540"></div>
-      </div>
-      <div class="row flip reveal">
-        <div class="text">
-          <p class="kicker">Big Picture in 3D</p>
-          <h3>Your consoles in 3D, your games on their discs</h3>
-          <p>Install <a href="https://github.com/Mirmire-Launcher/mirmire-cartouche">Mirmire Cartouche</a>, built on <a href="https://github.com/Hakimba/cartouche">Cartouche</a> by Hakimba, and Big Picture becomes a 3D home: 3D consoles, and your games as their real discs, cartridges and UMDs with your box art on the labels. Mirmire still plays every game.</p>
-          <ul><li>Free and open source, installed from Settings › Plugins</li><li>Pick it in Settings › Layout › Big Picture style, or in setup's 3D Big Picture step</li><li>Touch or controller: swipe, tap, turn the models</li><li>It reaches your library through <a href="BRIDGE.html">a bridge any app can use</a>, with a Godot starter to begin from</li></ul>
-        </div>
-        <div class="pair"><img class="shot" src="https://github.com/Mirmire-Launcher/mirmire-cartouche/raw/main/docs/mirmire/night-home.gif" alt="Mirmire Cartouche's 3D home at night, moving between its cards" width="600" height="270" loading="lazy"><img class="shot" src="https://github.com/Mirmire-Launcher/mirmire-cartouche/raw/main/docs/mirmire/night-consoles.gif" alt="Mirmire Cartouche's 3D consoles at night, turning from one console to the next" width="600" height="270" loading="lazy"></div>
+  <section id="controller" style="padding-top:0">
+    <div class="wrap">
+      <div class="pad reveal">
+        <h3>Made for a controller<small>Everything in Mirmire can be reached without touching the screen. The handheld at the top of this page works the same way.</small></h3>
+        <ul>
+          <li><kbd>↑</kbd><kbd>↓</kbd> or D-pad: pick a game</li>
+          <li><kbd>Enter</kbd> or A: play</li>
+          <li><kbd>Esc</kbd> or B: back</li>
+        </ul>
+        <p class="status" id="pad-status">Plug in a controller and press a button to use it here.</p>
       </div>
     </div>
   </section>
 
-  <section class="studio" id="theme-studio">
+  <section id="features" style="padding-top:0">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="kicker">Theme Studio</p>
-          <h2>Design your own look, in your browser</h2>
-          <p class="sub">Build a theme, a console icon pack, a Home page widget or a Big Picture of your own and see it on Mirmire's real screens as you go. Nothing to install, and nothing you add leaves your browser. Share it in the <a href="https://github.com/Mirmire-Launcher/mirmire-themes">themes</a> or <a href="catalog.html">plugins</a> catalog and every player can install it from Settings.</p>
-        </div>
-        <a class="btn primary" href="theme-maker/">Open Theme Studio<svg class="i arrow"><use href="#i-arrow"/></svg></a>
-      </div>
-      <a href="theme-maker/" class="browser reveal">
-        <div class="chrome"><i></i><i></i><i></i><span>mirmire-launcher.github.io/mirmire/theme-maker</span></div>
-        <img src="images/site/theme-studio.jpg" alt="Theme Studio editing a Mirmire theme remix with a live preview" loading="lazy" width="1600" height="1000">
-      </a>
-      <div class="grid reveal">
-        <div class="card"><span class="ic"><svg class="i"><use href="#i-eye"/></svg></span><h3>Live preview</h3><p>Home, games list, game page, Spotlight and Settings update as you edit, on a handheld or both screens of a dual-screen one. Move around with the arrow keys and hear your sounds.</p></div>
-        <div class="card"><span class="ic"><svg class="i"><use href="#i-palette"/></svg></span><h3>A palette from one color</h3><p>Pick a color and get a full, readable palette, or start from one of Mirmire's built-in themes.</p></div>
-        <div class="card"><span class="ic"><svg class="i"><use href="#i-upload"/></svg></span><h3>Drop in your files</h3><p>Wallpapers, console icons, backdrops, sounds and music. Files that use another frontend's names, like ES-DE or muOS, are matched automatically.</p></div>
-        <div class="card"><span class="ic"><svg class="i"><use href="#i-code"/></svg></span><h3>Widget plugins</h3><p>Start from a template, write a little HTML and JavaScript, and try it on the Home page with sample games and achievements.</p></div>
-      </div>
+      <p class="kicker">Features</p>
+      <h2>Everything it does</h2>
+      <p class="sub" id="fx-count">Keep scrolling.</p>
     </div>
-  </section>
-
-  <section id="screenshots">
+    <div id="fx-groups"></div>
     <div class="wrap">
-      <p class="kicker">Screenshots</p>
-      <h2>Made for controllers, works with touch</h2>
-      <p class="sub">Every screen works with a gamepad, keyboard or touch, in landscape or portrait, with Xbox, PlayStation or Nintendo button labels.</p>
-      <div class="gallery reveal">
-        <figure class="big"><img src="images/site/02-games-list.jpg" alt="Games list" loading="lazy" width="1200" height="540"><figcaption>Games list with preview</figcaption></figure>
-        <figure><img src="images/site/03-games-grid.jpg" alt="Cover grid" loading="lazy" width="1200" height="540"><figcaption>Cover grid</figcaption></figure>
-        <figure><img src="images/site/04-games-showcase.jpg" alt="Showcase" loading="lazy" width="1200" height="540"><figcaption>Showcase</figcaption></figure>
-        <figure><img src="images/site/06-game-details.jpg" alt="Game details" loading="lazy" width="1200" height="540"><figcaption>Game page</figcaption></figure>
-        <figure><img src="images/site/36-device-lights.jpg" alt="Stick lights" loading="lazy" width="1200" height="540"><figcaption>Stick lights</figcaption></figure>
-        <figure><img src="images/site/49-pack-trip.jpg" alt="Pack for a trip" loading="lazy" width="1200" height="540"><figcaption>Pack for a trip</figcaption></figure>
-        <figure><img src="images/site/51-profiles.jpg" alt="Profiles" loading="lazy" width="1200" height="540"><figcaption>Profiles</figcaption></figure>
-        <figure><img src="images/site/52-backups.jpg" alt="Backups" loading="lazy" width="1200" height="540"><figcaption>Backups</figcaption></figure>
-        <figure><img src="images/site/76-native-ports.jpg" alt="Mario Kart 64's page offering its native port, SpaghettiKart" loading="lazy" width="1200" height="540"><figcaption>Native ports</figcaption></figure>
-        <figure><img src="images/site/79-screen-connected.jpg" alt="A note saying the Odyssey G85SB monitor is connected as a TV, with Change" loading="lazy" width="1200" height="540"><figcaption>A TV or monitor connected</figcaption></figure>
-        <figure><img src="images/site/70-streaming.jpg" alt="Game streaming settings with Add streamed game and Get Moonlight" loading="lazy" width="1200" height="540"><figcaption>PC games, streamed</figcaption></figure>
-        <figure><img src="images/site/71-syncthing.jpg" alt="Syncthing save sync settings" loading="lazy" width="1200" height="540"><figcaption>Syncthing</figcaption></figure>
-        <figure><img src="images/site/69-home-assistant.jpg" alt="Connecting Home Assistant with its address and an access token" loading="lazy" width="1200" height="540"><figcaption>Home Assistant</figcaption></figure>
-        <figure><img src="images/site/73-frontend-import.jpg" alt="Bring over from other frontends in Library settings" loading="lazy" width="1200" height="540"><figcaption>Bring over from Pegasus or LaunchBox</figcaption></figure>
-        <figure><img src="images/site/64-home-edit.jpg" alt="Editing the Home page: drag, resize or remove widgets" loading="lazy" width="1200" height="540"><figcaption>Edit the Home page</figcaption></figure>
-      </div>
+      <p class="fx-more">Every one of these is explained step by step in the <a href="GUIDE.html">guide</a>.</p>
     </div>
   </section>
 
   <section id="start" style="padding-top:0">
     <div class="wrap">
-      <p class="kicker">Get started</p>
-      <h2>Playing in a few minutes</h2>
-      <p class="sub">The setup wizard walks you through everything on first launch.</p>
-      <div class="steps reveal">
-        <div class="step"><div class="num"><svg class="i"><use href="#i-download"/></svg></div><h3>Install Mirmire</h3><p>Download the APK from GitHub Releases and open it. Mirmire keeps itself up to date after that.</p></div>
-        <div class="step"><div class="num"><svg class="i"><use href="#i-server"/></svg></div><h3>Add your library</h3><p>Point it at your NAS, your RomM server, a folder on the device, or rclone for Drive and Dropbox. Coming from Pegasus or LaunchBox? Setup brings your favorites and play time along.</p></div>
-        <div class="step"><div class="num"><svg class="i"><use href="#i-gamepad"/></svg></div><h3>Press Play</h3><p>Mirmire picks an emulator, sets up RetroArch and downloads the game. Your saves sync from then on.</p></div>
-      </div>
       <div class="cta-band reveal">
         <h3>Ready to play?</h3>
-        <p>Free, with no account or ads.</p>
+        <p>Free, with no account or ads. Setup walks you through the rest on first launch.</p>
         <div class="ctas">
           <a class="btn primary" href="https://github.com/Mirmire-Launcher/mirmire/releases/latest"><svg class="i solid"><use href="#b-android"/></svg>Download for Android</a>
           <a class="btn ghost" href="GUIDE.html"><svg class="i"><use href="#i-book"/></svg>Read the guide</a>
           <a class="btn ghost" href="https://github.com/Mirmire-Launcher/mirmire"><svg class="i solid"><use href="#i-github"/></svg>View on GitHub</a>
         </div>
       </div>
+      <p class="legal" style="margin-top:22px;font-size:13px;color:var(--ink-3);text-align:center">The games on the handheld above are free homebrew, shared by their authors under open licenses. <a href="https://github.com/Mirmire-Launcher/mirmire/blob/main/docs/theme-maker/assets/games/CREDITS.md" style="color:inherit">Credits</a>.</p>
     </div>
   </section>
 
@@ -709,6 +791,359 @@
       const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
       reveals.forEach((el) => io.observe(el));
     } else reveals.forEach((el) => el.classList.add("in"));
+      // ---- page ----
+    const PLACES = {
+      device: { name: "This device", at: "On this device", icon: "i-phone" },
+      sd: { name: "SD card", at: "On your SD card", icon: "i-chip" },
+      nas: { name: "Your NAS", at: "On your NAS", icon: "i-server" },
+      cloud: { name: "Cloud drive", at: "On your cloud drive", icon: "i-globe" },
+      romm: { name: "RomM", at: "On your RomM server", icon: "b-romm" },
+    };
+    const GAMES = [
+      { id: "tobu", name: "Tobu Tobu Girl Deluxe", console: "Game Boy Color", size: "1 MB", from: "device" },
+      { id: "butano", name: "Butano Fighter", console: "Game Boy Advance", size: "4 MB", from: "nas" },
+      { id: "ucity", name: "µCity", console: "Game Boy Color", size: "1 MB", from: "sd" },
+      { id: "thwaite", name: "Thwaite", console: "NES", size: "40 KB", from: "cloud" },
+      { id: "libbet", name: "Libbet and the Magic Floor", console: "Game Boy", size: "32 KB", from: "romm" },
+    ];
+    const ART = "theme-maker/assets/games/";
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // A small working copy of the launcher. Returns its controls so keys and a gamepad can drive it.
+    function launcher(root, stage, chip) {
+      const onDevice = (g) => g.from === "device" || g.from === "sd";
+      const local = new Set(GAMES.filter(onDevice).map((g) => g.id));
+      let at = 0, state = "idle", timers = [];
+      root.innerHTML = `
+        <div class="lx-in">
+          <div class="lx-top"><i></i>Games<span>${GAMES.length} games · from ${new Set(GAMES.map((g) => g.from)).size} places</span></div>
+          <div class="lx-list" role="listbox" aria-label="Games">${GAMES.map((g, i) => `
+            <button class="lx-row" role="option" data-i="${i}" tabindex="-1"><img src="${ART}${g.id}-cover.jpg" alt=""><b>${g.name}</b><small>${g.console}</small><i class="state"></i></button>`).join("")}
+          </div>
+          <div class="lx-side">
+            <div class="lx-shot"><img alt=""></div>
+            <div class="lx-meta"><span class="where"></span><button class="lx-play" tabindex="-1">Play</button></div>
+          </div>
+        </div>
+        <div class="lx-over" aria-live="polite"><b></b><div class="lx-bar"><i></i></div><small></small></div>
+        <div class="lx-game"><img alt=""><span>Click or press Esc to go back</span></div>`;
+      const rows = [...root.querySelectorAll(".lx-row")];
+      const shot = root.querySelector(".lx-shot img"), where = root.querySelector(".where");
+      const over = root.querySelector(".lx-over"), game = root.querySelector(".lx-game");
+      function set(s) { state = s; root.dataset.state = s; if (stage) stage.dataset.state = s; }
+      function show() {
+        const g = GAMES[at];
+        rows.forEach((r, i) => { r.setAttribute("aria-selected", i === at); r.classList.toggle("local", local.has(GAMES[i].id)); });
+        shot.src = `${ART}${g.id}-shot.png`;
+        const here = local.has(g.id), place = PLACES[g.from];
+        where.textContent = onDevice(g) ? place.at : here ? "Downloaded to this device" : `${place.at} · ${g.size}`;
+        where.classList.toggle("local", here);
+        if (chip) chip.innerHTML = `<svg class="i${place.icon.startsWith("b-") ? " solid" : ""}"><use href="#${place.icon}"/></svg>${place.name}<i class="led"></i>`;
+      }
+      function move(d) { if (state !== "idle") return; at = (at + d + GAMES.length) % GAMES.length; show(); }
+      function back() { timers.forEach(clearTimeout); timers = []; set("idle"); show(); }
+      function boot() { game.querySelector("img").src = `${ART}${GAMES[at].id}-shot.png`; set("playing"); }
+      function play() {
+        if (state === "playing") return back();
+        if (state !== "idle") return;
+        const g = GAMES[at];
+        if (local.has(g.id)) return boot();
+        over.querySelector("b").textContent = `Downloading ${g.name}`;
+        over.querySelector("small").textContent = `${g.size} from ${PLACES[g.from].name.replace("Your", "your").replace("Cloud", "your cloud")}`;
+        set("downloading");
+        const t = still ? 0.35 : 1;
+        timers.push(setTimeout(() => {
+          over.querySelector("b").textContent = "Setting up the emulator";
+          over.querySelector("small").textContent = `${g.console} · core, hotkeys and auto-resume`;
+          set("setup");
+        }, 1600 * t));
+        timers.push(setTimeout(() => { local.add(g.id); boot(); }, 2600 * t));
+      }
+      rows.forEach((r, i) => r.addEventListener("click", () => { if (state === "idle") { at = i; show(); } }));
+      root.querySelector(".lx-play").addEventListener("click", play);
+      game.addEventListener("click", back);
+      root.addEventListener("keydown", (e) => {
+        const k = e.key;
+        if (k === "ArrowDown") move(1); else if (k === "ArrowUp") move(-1);
+        else if (k === "Enter" || k === " ") play(); else if (k === "Escape") back(); else return;
+        e.preventDefault();
+      });
+      set("idle"); show();
+      // Until someone touches it, the demo plays itself: next game, Play, a look at the game, back.
+      let hands = false, demo = null;
+      const mine = () => { hands = true; clearTimeout(demo); };
+      root.addEventListener("pointerdown", mine); root.addEventListener("keydown", mine);
+      function auto(seen) {
+        const wait = (ms, f) => { demo = setTimeout(() => { if (!hands) f(); }, ms); };
+        const round = () => {
+          if (!seen() || document.hidden) return wait(1500, round);
+          move(1);
+          wait(1300, () => { play(); wait(local.has(GAMES[at].id) ? 2600 : 5200, () => { back(); wait(1800, round); }); });
+        };
+        wait(2200, round);
+      }
+      return { move, play, back, auto, mine, select(i) { at = i; show(); } };
+    }
+    const hero = launcher(document.getElementById("lx-hero"), document.getElementById("hero-stage"), document.getElementById("hero-source"));
+    const themed = launcher(document.getElementById("lx-theme"), null);
+    themed.select(1);
+    if (!still) hero.auto(() => document.getElementById("hero-stage").getBoundingClientRect().bottom > 120);
+
+    // Built-in themes, by their names and colors in the app.
+    const THEMES = [
+      { name: "Mirmire", bg: "#0A0B0D", surface: "#15181D", ink: "#F2F4F7", dim: "#9AA3B2", primary: "#1A9FFF", on: "#03111F", second: "#4CD37F" },
+      { name: "Midnight", bg: "#0E1015", surface: "#1A1E28", ink: "#EEF1F8", dim: "#98A2B8", primary: "#7C9CFF", on: "#0B1230", second: "#5FD4C4" },
+      { name: "Game Boy", bg: "#0F1410", surface: "#1B2A1C", ink: "#D8E8B0", dim: "#8FA36A", primary: "#9BBC0F", on: "#0F1410", second: "#8BAC0F" },
+      { name: "Cyberpunk", bg: "#05060F", surface: "#11132A", ink: "#EAF7FF", dim: "#8C93C2", primary: "#00F0FF", on: "#00161A", second: "#FF2A6D" },
+      { name: "Crimson", bg: "#141010", surface: "#231A1A", ink: "#F8ECEC", dim: "#B39C9C", primary: "#FF5C5C", on: "#2A0606", second: "#E8B4B4" },
+      { name: "CRT Retro", bg: "#060A06", surface: "#0F1A10", ink: "#CFFFD9", dim: "#6FA37A", primary: "#33FF66", on: "#021006", second: "#66E0FF" },
+      { name: "Comic", bg: "#FFF8E1", surface: "#FFECB3", ink: "#1B1B1B", dim: "#6B5B3A", primary: "#D32F2F", on: "#FFFFFF", second: "#1565C0" },
+      { name: "Pearl Console", bg: "#F5F7F9", surface: "#E4E9EE", ink: "#17212B", dim: "#6B7A88", primary: "#1E9FD8", on: "#FFFFFF", second: "#6B7A88" },
+    ];
+    const pinsec = document.getElementById("themes");
+    let worn = -1;
+    const swatches = document.getElementById("swatches"), lxTheme = document.getElementById("lx-theme"), hhTheme = document.getElementById("hh-theme");
+    function wear(t) {
+      for (const k of ["bg", "surface", "ink", "dim", "primary", "on", "second"]) lxTheme.style.setProperty(`--lx-${k}`, t[k]);
+      hhTheme.style.setProperty("--hh-light-l", t.primary); hhTheme.style.setProperty("--hh-light-r", t.second);
+      swatches.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", b.dataset.name === t.name));
+      document.getElementById("theme-name").textContent = t.name;
+    }
+    THEMES.forEach((t) => {
+      const b = document.createElement("button");
+      b.className = "swatch"; b.type = "button"; b.dataset.name = t.name;
+      b.innerHTML = `<span class="chip" style="background:${t.bg};--c:${t.primary}"></span>${t.name}`;
+      b.addEventListener("click", () => { const r = pinsec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (THEMES.indexOf(t) + 0.5) / THEMES.length }); });
+      swatches.append(b);
+    });
+    wear(THEMES[0]);
+
+    // The story: the step nearest the middle of the window sets the diagram.
+    const scene = document.getElementById("scene"), beats = [...document.querySelectorAll(".beat")];
+    function step(b) {
+      scene.dataset.step = b.dataset.step;
+      beats.forEach((x) => x.classList.toggle("on", x === b));
+      const on = b.dataset.nodes.split(" ");
+      scene.querySelectorAll(".node").forEach((n) => n.classList.toggle("on", on.includes(n.dataset.node)));
+      scene.querySelectorAll(".frames img").forEach((i) => i.classList.toggle("on", i.dataset.for === b.dataset.step));
+    }
+    // Whatever is pinned follows the scroll: each scene shows the step nearest the middle of the window.
+    const scenes = [{ beats, show: step }];
+    // The top bar jumps straight to a section (a slow glide across twenty screens reads as broken) and marks where you are.
+    const spy = [...document.querySelectorAll('nav .links a[href^="#"]')].map((link) => ({ link, target: document.querySelector(link.getAttribute("href")) })).filter((a) => a.target);
+    document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener("click", (e) => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      scrollTo({ top: target.getBoundingClientRect().top + scrollY - 64, behavior: "instant" });
+      history.replaceState(null, "", link.getAttribute("href"));
+    }));
+    let queued = false;
+    function follow() {
+      queued = false;
+      const mid = innerHeight / 2;
+      for (const sc of scenes) {
+        const box = sc.beats[0].parentElement.getBoundingClientRect();
+        if (box.bottom < -200 || box.top > innerHeight + 200) continue;
+        let best = sc.beats[0], gap = Infinity;
+        for (const b of sc.beats) { const r = b.getBoundingClientRect(); const d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < gap) { gap = d; best = b; } }
+        if (!best.classList.contains("on")) sc.show(best);
+      }
+      let here = null;
+      for (const a of spy) { if (a.target.getBoundingClientRect().top <= innerHeight * 0.4) here = a; }
+      for (const a of spy) a.link.classList.toggle("here", a === here);
+      const r = pinsec.getBoundingClientRect(), room = r.height - innerHeight;
+      if (room > 0) {
+        const n = Math.min(THEMES.length - 1, Math.max(0, Math.floor(-r.top / room * THEMES.length)));
+        if (n !== worn) { worn = n; wear(THEMES[n]); }
+      }
+    }
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(follow); } }, { passive: true });
+    addEventListener("resize", follow);
+    step(beats[0]);
+
+    // A controller drives the handheld at the top of the page.
+    const padStatus = document.getElementById("pad-status");
+    let held = {}, polling = false;
+    function poll() {
+      const p = [...navigator.getGamepads()].find(Boolean);
+      if (!p) { polling = false; return; }
+      const now = { up: p.buttons[12]?.pressed || p.axes[1] < -0.6, down: p.buttons[13]?.pressed || p.axes[1] > 0.6, a: p.buttons[0]?.pressed, b: p.buttons[1]?.pressed };
+      const heroSeen = document.getElementById("hero-stage").getBoundingClientRect().bottom > 80;
+      if (heroSeen) {
+        if (now.up || now.down || now.a || now.b) hero.mine();
+        if (now.up && !held.up) hero.move(-1);
+        if (now.down && !held.down) hero.move(1);
+        if (now.a && !held.a) hero.play();
+        if (now.b && !held.b) hero.back();
+      }
+      held = now;
+      requestAnimationFrame(poll);
+    }
+    addEventListener("gamepadconnected", () => {
+      padStatus.textContent = "Controller connected. Scroll to the top and use the D-pad, A and B on the handheld.";
+      padStatus.classList.add("on");
+      if (!polling) { polling = true; requestAnimationFrame(poll); }
+    });
+    addEventListener("gamepaddisconnected", () => {
+      padStatus.textContent = "Plug in a controller and press a button to use it here.";
+      padStatus.classList.remove("on");
+    });
+      // Feature explorer. Each feature names the screenshot that shows it; one without its own uses the group's.
+    const FEATURES = [
+      { name: "Library", icon: "i-folder-in", shot: "02-games-list", items: [
+        ["Games from anywhere", "Folders on this device or its SD card, a NAS over SMB, SFTP, WebDAV or FTP, a RomM server, and Google Drive, Dropbox or OneDrive through rclone. Use several at once.", "110-library-add"],
+        ["A clean library", "One version of each game, chosen by your preferred regions. Betas and demos are hidden, and files are checked against No-Intro.", "45-library-cleanup"],
+        ["Bring what you already have", "Artwork from ES-DE, RetroArch or LaunchBox shows up straight away. Favorites, play time and collections come over from Pegasus and LaunchBox. RetroArch's saves, states, settings and BIOS files come over with one tap.", "73-frontend-import"],
+        ["Your PC games, streamed", "Games from Moonlight, Artemis or Steam Link get their own Streaming console. Press Play and the stream opens.", "70-streaming"],
+        ["Pack for a trip", "Choose games to take offline. Everything syncs back when you're home.", "49-pack-trip"],
+        ["List, grid or showcase", "Browse the way you like, with box art, and sort by last played.", "03-games-grid"],
+        ["Works with RomM", "Pair Mirmire with your RomM server by scanning its QR code or approving a code. Its platforms, covers and details come straight over, and saves and states sync to the game's page in RomM."],
+        ["Room when you need it", "Big games you haven't played in a while are cleared from the device to free space. They stay in your library, one press away.", "103-free-space"],
+        ["Upload local games", "Games that are only on this device upload to your storage in one tap.", "102-upload-local"],
+        ["Reach it away from home", "Give a library a Tailscale address and Mirmire uses it when you're not on your own Wi-Fi.", "84-away-from-home"],
+        ["Steam library", "Add a Steam library found on the device and its games sit beside the rest.", "106-steam-console"],
+      ] },
+      { name: "Game page", icon: "i-image", shot: "80-game-page", items: [
+        ["Everything about one game", "Box art, description, achievements, play time and where the game lives, with Play always under your thumb.", "80-game-page"],
+        ["The details, too", "Genre, developer, publisher, when you last played and for how long.", "109-game-details"],
+        ["The game in its case", "Turn the game's box around in 3D to see its spine and back cover. Mirmire fetches the back and spine from ScreenScraper when a game only has a front.", "81-game-case"],
+        ["Manuals and maps", "A game's manual and map open from its page, as found by the scraper or on your storage."],
+        ["Patches", "Apply a translation, ROM hack or fix (IPS, UPS or BPS) from the game's page. It becomes a game of its own and the original stays as it is.", "82-game-more"],
+        ["Texture packs", "Install replacement textures for emulators and native ports that can load them.", "108-texture-pack"],
+        ["Favorites and Want to play", "Mark favorites, or add a game to a list of ones to get to later.", "80-game-page"],
+        ["Keep on device", "A game you keep on the device is never cleared automatically to free space.", "82-game-more"],
+        ["Quick menu", "Recent, most played, not played yet, favorites, want to play and search, one button away from any screen. Search forgives small slips.", "83-quick-menu"],
+      ] },
+      { name: "Emulators", icon: "i-gamepad", shot: "12-settings-retroarch", items: [
+        ["RetroArch, set up for you", "Mirmire sets up cores, hotkeys and auto-resume, and matches upscaling to your screen. Change settings for all games, one console or one game, with suggestions for your device.", "12-settings-retroarch"],
+        ["BIOS checker", "Every file each emulator needs, checked by checksum, with the exact folder it belongs in. Games tell you before you press Play if one is missing.", "48-bios"],
+        ["Standalone emulators picked for you", "Left on Automatic, Mirmire picks an installed app for each console, such as DuckStation for PS1 or ARMSX2 for PS2. Emulators that aren't on Google Play install from Mirmire in one tap.", "104-emulator-picks"],
+        ["Xbox, PlayStation and Steam too", "Xbox in hakuX, Xbox 360 in Xendroid Plus, PS2 in ARMSX2, PS3 in ARMSX3 or aPS3e, and Steam games from your DroidDeck library."],
+        ["Native ports", "A game rebuilt as an Android app of its own shows on its page. Mirmire installs the port, hands it your copy of the game and plays it with no emulator.", "107-port-page"],
+        ["Performance that learns", "Each console gets a battery, standard or performance mode, and games that ran hot step down to a cooler one. On Snapdragon devices Mirmire suggests a newer GPU driver.", "87-performance"],
+        ["DOS games, ready to run", "Mirmire looks up each DOS game and gives DOSBox Pure the settings that game wants before it starts."],
+        ["Boot sequences", "Choose what plays as each console's games start: Mirmire's own sequence, or files you import.", "88-boot-sequences"],
+        ["Refresh rate per console", "Run the screen at 60 Hz, 120 Hz or the rate of the game's region.", "89-refresh-rate"],
+        ["Emulator updates", "Mirmire checks for new versions of your emulators and can close an emulator when you come back.", "86-emulator-updates"],
+      ] },
+      { name: "Saves and devices", icon: "i-refresh", shot: "61-settings-sync", items: [
+        ["Continue on another device", "When another of your devices played a game more recently, the home screen offers to continue it, with that device's save and save state.", "47-continue"],
+        ["Saves that sync", "Saves, save states and favorites sync with your storage. Press power in the middle of a game and its saves upload.", "61-settings-sync"],
+        ["Syncthing, no NAS needed", "Sync saves straight between your devices through a Syncthing folder. When two devices change the same save, Mirmire asks which one to keep.", "71-syncthing"],
+        ["Backups that travel", "Back up settings, themes and RetroArch's own settings to your storage, and restore on any device.", "52-backups"],
+        ["Play together", "Invite a paired device on the same Wi-Fi to a netplay game. Your device starts hosting by itself; theirs opens the same game."],
+      ] },
+      { name: "Home and widgets", icon: "i-layout", shot: "53-home-page", items: [
+        ["A Home page you build", "Clock, weather, calendar, your last game, achievements, play time and music, plus widgets from your other apps.", "53-home-page"],
+        ["Arrange it by touch or controller", "Drag and resize widgets as on a phone, or move them with a controller.", "64-home-edit"],
+        ["Widgets from three places", "Add Mirmire's own widgets, widgets from plugins, or widgets from your other Android apps.", "97-add-widget"],
+        ["Spotlight", "The RetroAchievements weekly challenge, games you're close to mastering, quick picks, and your play time.", "40-spotlight"],
+        ["Pixel Pal and widget plugins", "Players make widgets and share them as a ZIP. Pixel Pal comes with hundreds of pals that eat, play, nap and cheer your achievements.", "55-pixel-pet"],
+        ["A pal that helps you play", "Turn on AI and Pixel Pal shares tips about the game you just played and chats when you're stuck. Use a cloud AI with your own key, or a model on the device.", "65-pal-chat"],
+        ["Your choice of AI", "Google Gemini, Groq or OpenRouter on their free tiers, any OpenAI-compatible server, or a model downloaded to the device.", "99-ai"],
+        ["Plugins you control", "Turn plugins on or off, update them and remove them in Settings. Each plugin only reaches what it asks for when you add it.", "96-plugins-list"],
+        ["Your launcher, if you like", "Set Mirmire as the home app on a handheld or TV box, with your other apps one press away.", "66-home-welcome"],
+        ["Music", "A Music widget plays music from your storage, with play, skip and back."],
+        ["A widget for Android's home screen", "Continue your last game from the device's own home screen.", "94-updates"],
+      ] },
+      { name: "Dual screen", icon: "i-dual", shot: "57-dual-screen", tall: true, items: [
+        ["The list above, the game below", "On the AYN Thor, AYANEO Pocket DS or a Retroid with the Dual Screen add-on, the second screen shows the selected game: its cover, description, achievements, manual and map.", "57-dual-screen"],
+        ["Or your widgets", "Put your Home page widgets on the second screen instead. Swap the two screens if you'd rather have the menu on the lower one.", "64-home-edit"],
+        ["A TV as the main screen", "No second screen? Make a TV the main one and your handheld the second.", "77-tv-main-screen"],
+        ["Themes for both screens", "Theme Studio previews your theme on both screens of a dual-screen handheld as you edit.", "theme-studio-dual"],
+        ["A phone as the second screen", "A phone or tablet can ask to be your handheld's second screen. You approve it by its code.", "100-phone-second-screen"],
+      ] },
+      { name: "TV", icon: "i-tv", shot: "56-big-picture", items: [
+        ["Big Picture", "A full-screen home for TVs and controllers, with big cards for consoles and games. Plug into a TV or dock and it switches on by itself; unplug and your layout comes back.", "56-big-picture"],
+        ["Big Picture in 3D", "Install Mirmire Cartouche and Big Picture becomes a 3D home, with your consoles in 3D and your games as discs and cartridges.", "56c-cartouche-home"],
+        ["It notices a screen", "Connect a TV or monitor and Mirmire asks how you want to use it.", "79-screen-connected"],
+        ["Attract mode", "Leave Big Picture alone for a while and it shows off your library until you press a button."],
+      ] },
+      { name: "Family", icon: "i-users", shot: "51-profiles", items: [
+        ["Profiles", "Each player has their own saves, favorites, play time and a pixel-art avatar.", "51-profiles"],
+        ["Games that fit their age", "A child profile shows only games rated for their age, using ESRB, PEGI and CERO ratings.", "67-parental"],
+        ["Daily play time", "Set how long a child can play each day, behind a parent PIN.", "68-parental-time"],
+      ] },
+      { name: "Controls and device", icon: "i-gauge", shot: "36-device-lights", items: [
+        ["Your controller, your buttons", "Xbox, PlayStation or Nintendo button labels, swap confirm and back, and map a controller Mirmire doesn't know.", "90-controls"],
+        ["Stick lights that react", "On Retroid and AYN handhelds the lights follow the theme, the battery, the console, the cover art or the performance mode.", "36-device-lights"],
+        ["Device report", "See what's inside your device, with RetroArch settings recommended for it.", "92-device-report"],
+        ["Tools", "A performance monitor with CPU, GPU and memory graphs, close background apps, and clear temporary files and the artwork cache.", "93-tools"],
+        ["Look and sound", "Accent color, corners, wallpaper and blur, menu sounds and background music, text size and screen orientation.", "91-look"],
+        ["Keeps itself up to date", "Mirmire checks for its own updates, downloads them and installs them.", "94-updates"],
+      ] },
+      { name: "Big Picture styles", plugins: true, icon: "i-tv", shot: "plugins/shelves/shelves-shelf", items: [
+        ["Shelves", "A room of shelves, one for each console, with your games standing in their boxes. Take a box down and open it: disc or cartridge on one side, details, pictures and video on the other.", "plugins/shelves/shelves-shelf"],
+        ["Crossbar", "In the style of 2000s console menus: consoles along a bar, games down a column, over a slow moving wave, with its own sounds and music.", "plugins/crossbar/crossbar-all-games"],
+        ["Timeline", "Your library along a line in the order the games came out, year by year, with a map of the whole span.", "plugins/timeline/timeline-1992"],
+        ["Ledger", "Made of text: consoles and games as large plain rows, and one cover with the facts for the game you're on.", "plugins/ledger/ledger-home"],
+        ["Game Wall", "One wall of covers: every game, your favorites, what you played last, or one console at a time.", "plugins/game-wall/game-wall-all-games"],
+      ] },
+      { name: "Homelab", plugins: true, icon: "i-server", shot: "plugins/home-assistant/home-assistant-page", items: [
+        ["Home Assistant", "The lights, sensors, locks, doors, climate and media you pick, with what each is doing, and a press to switch them.", "plugins/home-assistant/home-assistant-page"],
+        ["NAS", "Your Synology or TrueNAS: processor, memory and how full it is, the network as a graph, each drive's health and temperature.", "plugins/nas/nas-page"],
+        ["Proxmox", "One node or a cluster: CPU, memory and storage, and every virtual machine and container with whether it's running.", "plugins/proxmox/proxmox-page"],
+        ["Jellyfin and Plex", "Who's watching what and where, direct or transcoding, what was added last and how big the library is.", "plugins/jellyfin/jellyfin-page"],
+        ["Ad blocker", "Your Pi-hole or AdGuard Home: queries and blocked queries today, what it blocked most, and a button to pause blocking.", "plugins/ad-blocker/ad-blocker-page"],
+        ["OpenWrt", "Your router: download and upload right now, whether the internet is up, and every device connected.", "plugins/openwrt/openwrt-page"],
+        ["Tailscale", "Your tailnet or Headscale server: which devices are online, when the others were last seen, and keys about to expire.", "plugins/tailscale/tailscale-page"],
+        ["Uptime Kuma", "What's up and what's down, each monitor's last checks as bars, its uptime and response time, updated live.", "plugins/uptime-kuma/uptime-kuma-page"],
+        ["RomM", "Your RomM server's games, platforms, saves and space used, with every platform a press away.", "plugins/romm/romm-library"],
+      ] },
+      { name: "More plugins", plugins: true, icon: "i-plug", shot: "plugins/steam/steam-page", items: [
+        ["Steam", "Your Steam profile: your level, what you're playing, the hours in your games, and your whole library to search and sort.", "plugins/steam/steam-page"],
+        ["Vitals", "A live performance monitor in four styles: rings in your theme's colors, a neon halo, a segmented gauge or a retro LCD.", "plugins/vitals/vitals-rings"],
+        ["EmuHub catalog", "The latest emulator releases, an emulator of the day, and a note when one you have has a newer version.", "plugins/emuhub/emuhub-catalog"],
+        ["Native ports", "Games rebuilt as Android apps of their own, with the ones for games in your library first.", "plugins/ports/ports-page"],
+        ["Play Calendar", "A heatmap of the days you played, with your streaks.", "plugins/play-calendar/play-calendar"],
+        ["Speedrun clock", "The world record for the game you played last, from speedrun.com.", "plugins/speedrun-clock/speedrun-clock"],
+        ["Sky Clock", "A clock over the sky outside, with the forecast for up to three cities.", "plugins/sky-clock/sky-clock"],
+        ["All 22, in the catalog", "Install any of them in a few presses in Settings › Plugins. Plugins for other services are unofficial. <a href=\"catalog.html\">Browse the plugin catalog</a>"],
+      ] },
+      { name: "Theme Studio", icon: "i-palette", shot: "theme-studio", items: [
+        ["Live preview", "Home, the games list, a game's page, Spotlight and Settings update as you edit. Move around with the arrow keys and hear your sounds.", "theme-studio"],
+        ["A palette from one color", "Pick a color and get a full, readable palette, or start from one of Mirmire's built-in themes.", "95-themes"],
+        ["Drop in your files", "Wallpapers, console icons, backdrops, sounds and music. Files that use another frontend's names, like ES-DE or muOS, are matched automatically."],
+        ["Make a widget plugin", "Start from a template, write a little HTML and JavaScript, and try it on the Home page with sample games and achievements."],
+      ] },
+      { name: "Achievements and extras", icon: "i-trophy", shot: "40-spotlight", items: [
+        ["RetroAchievements", "Progress on every game card, the weekly challenge, games close to mastery, and your points and streak at a glance.", "40-spotlight"],
+        ["Home Assistant", "Dim the lights when a game starts on the TV, or run any scene or script when you play, stop or step away.", "69-home-assistant"],
+        ["Themes", "Built-in themes and a catalog of ones other players share, with console icon packs.", "95-themes"],
+      ] },
+    ];
+    const HEADLINES = { "Library": "Every game, wherever it lives", "Game page": "One page for each game", "Emulators": "Emulators, set up for you",
+      "Saves and devices": "Your progress follows you", "Home and widgets": "A home screen you build", "Dual screen": "Two screens, both put to work", "TV": "Made for the TV", "Theme Studio": "Design your own look, in your browser",
+      "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, five more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
+    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 22 plugins. Keep scrolling.`;
+    const fxGroups = document.getElementById("fx-groups");
+    FEATURES.forEach((g, gi) => {
+      const shown = g.items.filter((it) => it[2]), rest = g.items.filter((it) => !it[2]);
+      const shots = [...new Set([g.shot, ...shown.map((it) => it[2])])];
+      const el = document.createElement("div");
+      el.className = "fxg" + (gi % 2 ? " flip" : "") + (g.tall ? " tall" : "");
+      el.innerHTML = `
+        <div class="fxg-scene">
+          <p class="kicker">${g.name}</p>
+          <h3>${HEADLINES[g.name]}</h3>
+          <div class="frames">${shots.map((sh) => `<img src="${sh.includes("/") ? `images/${sh}` : `images/site/${sh}`}.jpg" alt="" data-shot="${sh}" loading="lazy">`).join("")}</div>
+          <div class="fxg-dots" aria-hidden="true">${shown.map(() => "<i></i>").join("")}${rest.length ? "<i></i>" : ""}</div>
+        </div>
+        <div class="fxg-beats">
+          ${shown.map(([t, d, sh]) => `<article class="fxb" data-shot="${sh}"><h4>${t}</h4><p>${d}</p></article>`).join("")}
+          ${rest.length ? `<article class="fxb" data-shot="${g.shot}"><h4>And more</h4><ul>${rest.map(([t, d]) => `<li><b>${t}</b>${d}</li>`).join("")}</ul></article>` : ""}
+        </div>`;
+      fxGroups.append(el);
+      const fb = [...el.querySelectorAll(".fxb")], dots = [...el.querySelectorAll(".fxg-dots i")];
+      const show = (b) => {
+        fb.forEach((x, i) => { x.classList.toggle("on", x === b); dots[i].classList.toggle("on", x === b); });
+        el.querySelectorAll(".frames img").forEach((im) => im.classList.toggle("on", im.dataset.shot === b.dataset.shot));
+      };
+      show(fb[0]);
+      scenes.push({ beats: fb, show });
+    });
+    follow();
   </script>
 </body>
 </html>
