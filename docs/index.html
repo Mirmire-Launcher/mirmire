@@ -109,11 +109,11 @@
     .hero .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--ink-3); font-size: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
     .hero .meta li { display: inline-flex; align-items: center; gap: 7px; }
     .hero .meta .i { color: var(--accent-text); font-size: 14px; stroke-width: 2.4; }
-    .works span .i { font-size: 13px; color: var(--ink); }
+    .works span .i { font-size: 18px; color: var(--ink); }
     .worksband { border-bottom: 1px solid var(--hair); }
-    .works { padding: 6px 0 26px; display: flex; align-items: center; justify-content: center; gap: 10px 12px; flex-wrap: wrap; }
-    .works b { font-family: Oxanium, sans-serif; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-right: 6px; }
-    .works span { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 5px 12px; border-radius: 999px; background: var(--ghost); border: 1px solid var(--hair); }
+    .works { padding: 14px 0 34px; display: flex; align-items: center; justify-content: center; gap: 12px 14px; flex-wrap: wrap; }
+    .works b { font-family: Oxanium, sans-serif; font-size: 15px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-right: 6px; }
+    .works span { display: inline-flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600; color: var(--ink-2); padding: 9px 18px; border-radius: 999px; background: var(--ghost); border: 1px solid var(--hair); }
 
 /* Handheld: a rounded-rectangle body with shoulder buttons, recessed sticks with lights, D-pad, face buttons,
    Start/Select and speaker grilles. Grips are flex columns, so the parts scale with the device. */
@@ -294,7 +294,9 @@
       nav .links a:not(.btn):not(.gh) { display: none; }
       nav .links a.gh span { display: none; }
       .grid, .steps, .gallery, .studio .grid, .items { grid-template-columns: 1fr; }
-      .works { justify-content: flex-start; }
+      .works { justify-content: flex-start; gap: 8px 8px; }
+      .works span { font-size: 15px; padding: 7px 13px; }
+      .works span .i { font-size: 16px; }
       .gallery figure.big { grid-column: auto; }
       .hero p.lead { font-size: 18px; }
       .hh { border-radius: 30px; }
