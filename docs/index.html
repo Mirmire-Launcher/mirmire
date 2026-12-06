@@ -458,6 +458,7 @@
     .fxb p { margin: 0; color: var(--ink-2); font-size: 17.5px; max-width: 460px; }
     .fxb ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 460px; }
     .fxb li { color: var(--ink-2); font-size: 15.5px; line-height: 1.5; padding-left: 14px; border-left: 2px solid var(--line); }
+    .fxb p a { color: var(--accent-text); font-weight: 600; }
     .fxb li a { display: block; margin-top: 4px; color: var(--accent-text); font-weight: 600; }
     .fxb li b { display: block; color: var(--ink); font: 700 16.5px/1.3 Oxanium, system-ui, sans-serif; }
     .fxb:first-child { margin-top: 16vh; } .fxb:last-child { margin-bottom: 16vh; }
@@ -1056,14 +1057,15 @@
       ] },
       { name: "TV", icon: "i-tv", shot: "56-big-picture", items: [
         ["Big Picture", "A full-screen home for TVs and controllers, with big cards for consoles and games. Plug into a TV or dock and it switches on by itself; unplug and your layout comes back.", "56-big-picture"],
-        ["Big Picture in 3D", "Install Mirmire Cartouche and Big Picture becomes a 3D home, with your consoles in 3D and your games as discs and cartridges.", "56c-cartouche-home"],
+        ["Big Picture in 3D", "Install Mirmire Cartouche and Big Picture becomes a 3D home, with your consoles in 3D and your games as discs and cartridges. <a href=\"https://github.com/Mirmire-Launcher/mirmire-cartouche\">Mirmire Cartouche</a> is free and open source, built on <a href=\"https://github.com/Hakimba/cartouche\">Cartouche</a> by Hakimba.", "56c-cartouche-home"],
+        ["A Big Picture of your own", "A Big Picture plugin is a web page that fills the screen and is driven by the controller. A separate app, such as a 3D front end built in Godot, can be your Big Picture too. <a href=\"PLUGINS.html#make-a-big-picture\">Make a Big Picture plugin</a><a href=\"BRIDGE.html\">Connect your own app</a>"],
         ["It notices a screen", "Connect a TV or monitor and Mirmire asks how you want to use it.", "79-screen-connected"],
         ["Attract mode", "Leave Big Picture alone for a while and it shows off your library until you press a button."],
       ] },
       { name: "Family", icon: "i-users", shot: "51-profiles", items: [
         ["Profiles", "Each player has their own saves, favorites, play time and a pixel-art avatar.", "51-profiles"],
         ["Games that fit their age", "A child profile shows only games rated for their age, using ESRB, PEGI and CERO ratings.", "67-parental"],
-        ["Daily play time", "Set how long a child can play each day, behind a parent PIN.", "68-parental-time"],
+        ["Daily play time", "Set how long a child can play each day, with different limits on some days, and allow or block single games. A parent PIN guards it all, and a running game is never cut off.", "68-parental-time"],
       ] },
       { name: "Controls and device", icon: "i-gauge", shot: "36-device-lights", items: [
         ["Your controller, your buttons", "Xbox, PlayStation or Nintendo button labels, swap confirm and back, and map a controller Mirmire doesn't know.", "90-controls"],
@@ -1110,7 +1112,7 @@
       { name: "Achievements and extras", icon: "i-trophy", shot: "40-spotlight", items: [
         ["RetroAchievements", "Progress on every game card, the weekly challenge, games close to mastery, and your points and streak at a glance.", "40-spotlight"],
         ["Home Assistant", "Dim the lights when a game starts on the TV, or run any scene or script when you play, stop or step away.", "69-home-assistant"],
-        ["Themes", "Built-in themes and a catalog of ones other players share, with console icon packs.", "95-themes"],
+        ["Themes", "Built-in themes and a <a href=\"https://github.com/Mirmire-Launcher/mirmire-themes\">catalog</a> of ones other players share, with console icon packs.", "95-themes"],
       ] },
     ];
     const HEADLINES = { "Library": "Every game, wherever it lives", "Game page": "One page for each game", "Emulators": "Emulators, set up for you",
