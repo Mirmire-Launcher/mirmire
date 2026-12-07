@@ -462,6 +462,7 @@
     .fxb p { margin: 0; color: var(--ink-2); font-size: 17.5px; max-width: 460px; }
     .fxb ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 460px; }
     .fxb li { color: var(--ink-2); font-size: 15.5px; line-height: 1.5; padding-left: 14px; border-left: 2px solid var(--line); }
+    .fxb-logo { display: block; width: 48px; height: 48px; border-radius: 11px; margin-bottom: 12px; }
     .fxb p a { color: var(--accent-text); font-weight: 600; }
     .fxb li a { display: block; margin-top: 4px; color: var(--accent-text); font-weight: 600; }
     .fxb li b { display: block; color: var(--ink); font: 700 16.5px/1.3 Oxanium, system-ui, sans-serif; }
@@ -1099,7 +1100,8 @@
         ["Uptime Kuma", "What's up and what's down, each monitor's last checks as bars, its uptime and response time, updated live.", "plugins/uptime-kuma/uptime-kuma-page"],
         ["RomM", "Your RomM server's games, platforms, saves and space used, with every platform a press away.", "plugins/romm/romm-library"],
       ] },
-      { name: "More plugins", plugins: true, icon: "i-plug", shot: "plugins/steam/steam-page", items: [
+      { name: "More plugins", plugins: true, icon: "i-plug", shot: "55-pixel-pet", items: [
+        ["Pixel Pal", "Comes with Mirmire. A pal that lives on your Home page: it walks around, gets hungry, bored and sleepy, naps at night, and cheers when you play and earn achievements. Choose from hundreds of pals from OpenPets.", "55-pixel-pet", "pixel-pal"],
         ["Steam", "Your Steam profile: your level, what you're playing, the hours in your games, and your whole library to search and sort.", "plugins/steam/steam-page"],
         ["Vitals", "A live performance monitor in four styles: rings in your theme's colors, a neon halo, a segmented gauge or a retro LCD.", "plugins/vitals/vitals-rings"],
         ["EmuHub catalog", "The latest emulator releases, an emulator of the day, and a note when one you have has a newer version.", "plugins/emuhub/emuhub-catalog"],
@@ -1139,7 +1141,7 @@
           <div class="fxg-dots" aria-hidden="true">${shown.map(() => "<i></i>").join("")}${rest.length ? "<i></i>" : ""}</div>
         </div>
         <div class="fxg-beats">
-          ${shown.map(([t, d, sh]) => `<article class="fxb" data-shot="${sh}"><h4>${t}</h4><p>${d}</p></article>`).join("")}
+          ${shown.map(([t, d, sh, logo]) => { const id = logo || (g.plugins && sh.split("/")[1]); return `<article class="fxb" data-shot="${sh}">${id ? `<img class="fxb-logo" src="images/plugins/${id}/icon.png" alt="" width="48" height="48" loading="lazy">` : ""}<h4>${t}</h4><p>${d}</p></article>`; }).join("")}
           ${rest.length ? `<article class="fxb" data-shot="${g.shot}"><h4>And more</h4><ul>${rest.map(([t, d]) => `<li><b>${t}</b>${d}</li>`).join("")}</ul></article>` : ""}
         </div>`;
       fxGroups.append(el);
