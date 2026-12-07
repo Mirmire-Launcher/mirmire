@@ -1091,6 +1091,7 @@
         ["Home Assistant", "The lights, sensors, locks, doors, climate and media you pick, with what each is doing, and a press to switch them.", "plugins/home-assistant/home-assistant-page"],
         ["NAS", "Your Synology or TrueNAS: processor, memory and how full it is, the network as a graph, each drive's health and temperature.", "plugins/nas/nas-page"],
         ["Proxmox", "One node or a cluster: CPU, memory and storage, and every virtual machine and container with whether it's running.", "plugins/proxmox/proxmox-page"],
+        ["Sonarr and Radarr", "What's downloading and when it's done, what's coming up, requests waiting in Jellyseerr, what was added and what's missing. Lidarr, Prowlarr, qBittorrent and SABnzbd too.", "plugins/arr/arr-page"],
         ["Jellyfin and Plex", "Who's watching what and where, direct or transcoding, what was added last and how big the library is.", "plugins/jellyfin/jellyfin-page"],
         ["Ad blocker", "Your Pi-hole or AdGuard Home: queries and blocked queries today, what it blocked most, and a button to pause blocking.", "plugins/ad-blocker/ad-blocker-page"],
         ["OpenWrt", "Your router: download and upload right now, whether the internet is up, and every device connected.", "plugins/openwrt/openwrt-page"],
@@ -1123,7 +1124,7 @@
     const HEADLINES = { "Library": "Every game, wherever it lives", "Game page": "One page for each game", "Emulators": "Emulators, set up for you",
       "Saves and devices": "Your progress follows you", "Home and widgets": "A home screen you build", "Dual screen": "Two screens, both put to work", "TV": "Made for the TV", "Theme Studio": "Design your own look, in your browser",
       "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, five more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
-    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 22 plugins. Keep scrolling.`;
+    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 23 plugins. Keep scrolling.`;
     const fxGroups = document.getElementById("fx-groups");
     FEATURES.forEach((g, gi) => {
       const shown = g.items.filter((it) => it[2]), rest = g.items.filter((it) => !it[2]);

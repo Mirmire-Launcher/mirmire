@@ -38,7 +38,7 @@ Most launchers expect your games on the device and leave the emulators, saves an
 |---|---|---|
 | 📡 **[Your NAS is the library](#-your-nas-is-the-library)**<br>SMB, SFTP, WebDAV, FTP, RomM and cloud drives. Games download when you press Play. | ⚙️ **[Emulators set up for you](#️-retroarch-and-standalone-emulators-set-up-for-you)**<br>RetroArch cores, hotkeys and picture settings, plus standalone emulators up to PS3 and Xbox 360. | 🔄 **[Saves that follow you](#-pick-up-where-you-left-off-on-any-device)**<br>Stop on the phone, continue on the handheld from the same moment. |
 | 🧹 **[A clean, complete library](#-a-clean-complete-library)**<br>One version of each game, bad dumps flagged, every BIOS file checked. | 🚀 **[Native ports](#-native-ports-of-your-games)**<br>Recompiled games installed and fed your own copy, with texture packs. | 🩹 **[Patches](#-patches-translations-and-romhacks)**<br>Translations and romhacks from an IPS, UPS or BPS file, as a game of their own. |
-| 🧱 **[A Home page you build](#-a-home-page-you-build)**<br>Widgets for your games, your day and your home servers. | 🧩 **[22 plugins](#-plugins)**<br>Pi-hole, Home Assistant, Jellyfin, Plex, Proxmox, Steam and more, one press to install. | 🤖 **[Pixel Pal and AI](#-a-home-page-you-build)**<br>A pal on your Home page that gives hints and chats over the game. |
+| 🧱 **[A Home page you build](#-a-home-page-you-build)**<br>Widgets for your games, your day and your home servers. | 🧩 **[23 plugins](#-plugins)**<br>Pi-hole, Home Assistant, Jellyfin, Plex, Proxmox, Sonarr and Radarr, Steam and more, one press to install. | 🤖 **[Pixel Pal and AI](#-a-home-page-you-build)**<br>A pal on your Home page that gives hints and chats over the game. |
 | 📺 **[Big Picture](#-big-picture-for-the-tv)**<br>A full-screen home for the TV in eight styles, two of them in 3D. | 🪟 **[Two screens](#-two-screens)**<br>Dual-screen handhelds, a TV as the main screen, or a spare phone as the second. | 👨‍👩‍👧 **[Profiles and parental controls](#profiles-and-parental-controls)**<br>Each player's own saves, with age ratings and daily play time for children. |
 | 🖥️ **[PC games, streamed](#️-your-pc-games-streamed)**<br>Moonlight, Artemis and Steam Link games next to everything else. | 💡 **[Stick lights](#-stick-lights-that-react)**<br>Retroid and AYN stick LEDs that follow the game, console or battery. | 🎨 **[Themes and Theme Studio](#make-it-yours-with-theme-studio)**<br>15 built-in themes, a catalog, and a studio in your browser. |
 
@@ -174,7 +174,7 @@ A whole catalog, one press to install in **Settings › Plugins**. Each plugin o
 | | Plugins |
 |---|---|
 | **Big Picture styles** | Game Wall · Crossbar · Ledger · Timeline · Shelves |
-| **Home servers** | RomM · Pi-hole and AdGuard Home · Home Assistant · Jellyfin · Plex · Synology and TrueNAS · Tailscale and Headscale · OpenWrt · Uptime Kuma · Proxmox |
+| **Home servers** | RomM · Pi-hole and AdGuard Home · Home Assistant · Jellyfin · Plex · Synology and TrueNAS · Tailscale and Headscale · OpenWrt · Uptime Kuma · Proxmox · Sonarr and Radarr |
 | **How you play** | Play Calendar · Speedrun clock · Steam |
 | **Emulators** | EmuHub catalog · Native ports |
 | **Device and clock** | Vitals · Sky Clock |
@@ -195,6 +195,7 @@ A whole catalog, one press to install in **Settings › Plugins**. Each plugin o
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#openwrt"><img src="docs/images/plugins/openwrt/icon.png" width="48" height="48" alt="openwrt"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#uptime-kuma"><img src="docs/images/plugins/uptime-kuma/icon.png" width="48" height="48" alt="uptime-kuma"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#proxmox"><img src="docs/images/plugins/proxmox/icon.png" width="48" height="48" alt="proxmox"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#arr"><img src="docs/images/plugins/arr/icon.png" width="48" height="48" alt="sonarr and radarr"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#play-calendar"><img src="docs/images/plugins/play-calendar/icon.png" width="48" height="48" alt="play calendar"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#speedrun-clock"><img src="docs/images/plugins/speedrun-clock/icon.png" width="48" height="48" alt="speedrun clock"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#steam"><img src="docs/images/plugins/steam/icon.png" width="48" height="48" alt="steam"></a>
@@ -209,6 +210,8 @@ A whole catalog, one press to install in **Settings › Plugins**. Each plugin o
 | ![Home Assistant's sensors and lights beside Pi-hole's queries over 24 hours](screenshots/89-home-smart-home.jpg) | ![Jellyfin and Plex, each with two streams playing](screenshots/90-home-media.jpg) |
 | **Proxmox, play time and new games** | **OpenWrt** |
 | ![Proxmox with its guests, above this week's play time and recently added games](screenshots/93-home-proxmox.jpg) | ![An OpenWrt router: traffic now, load, memory and every connected device](screenshots/92-home-router.jpg) |
+| **Sonarr and Radarr** | **Requests from Jellyseerr** |
+| ![Sonarr and Radarr: what's downloading and when it's done, what's coming up, and free space](docs/images/plugins/arr/arr-page.jpg) | ![Requests waiting in Jellyseerr, with posters](docs/images/plugins/arr/arr-requests.jpg) |
 
 <p align="center"><a href="https://mirmire-launcher.github.io/mirmire/catalog.html"><b>Browse the plugin catalog</b></a> · <a href="https://github.com/Mirmire-Launcher/mirmire-plugins">on GitHub</a> · <a href="docs/PLUGINS.md">Make your own</a></p>
 
