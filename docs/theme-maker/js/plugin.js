@@ -170,6 +170,8 @@ function shim(P, theme, base) {
       art: function (id) { var g = byId(games, id); return g ? g.cover : ''; },
       // The sample games have no videos: none says "video": true, and this is an address with nothing behind it.
       video: function () { return ''; },
+      // The sample games have no manuals either: none says "manual": true.
+      manual: function (id) { var g = allow('library') && byId(games, id); if (g) say('In Mirmire, this opens the manual of "' + g.title + '"'); },
       // In the preview, the first sample game is "being played".
       playing: function () { return allow('library') ? games[0] : null; }
     },

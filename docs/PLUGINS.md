@@ -54,7 +54,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Tall and Full
@@ -129,6 +129,7 @@ mirmire.games.art(id, "box", 300)
                          // From API 8 also "spine" and "back": scans of the box's spine and back. Like "marquee" they have no
                          // stand-in, so most games answer 404; draw your own when the picture fails to load
 mirmire.games.video(id)  // an address for the game's video, to use as a <video> src (API 8). See below
+mirmire.games.manual(id) // opens the game's manual in Mirmire's reader, over your page (API 9). See below
 mirmire.systems.all()    // consoles that have games: [{ id: "snes", name: "Super Nintendo", games: 42, onDevice: 7 }]
 mirmire.systems.icon("snes", 300)   // an address for the console's icon, from the player's theme or icon pack
 
@@ -171,6 +172,12 @@ From API 8, a game also says whether it has a video (`"video": true`), and `mirm
 - **Play it muted.** A page can't start sound by itself, and Mirmire's own music keeps playing behind your page.
 - **Most videos are MP4.** A few libraries keep an animated GIF or WebP where the video goes; a `<video>` can't play those, so on its `error` event show the same address in an `<img>`.
 - **One at a time.** Give `src` to the video the player is looking at, and take the element away when they move on.
+
+From API 9, a game says whether it has a manual (`"manual": true`), and `mirmire.games.manual(id)` opens it in Mirmire's own reader over your page: pages turn with the D-pad or a swipe, **A** zooms and **B** closes it. Your page stays as it was underneath and gets a `mirmire:manualclosed` event when the player comes back. A plugin that also runs on an older Mirmire checks that `mirmire.games.manual` is there first.
+
+```js
+if (game.manual && mirmire.games.manual) button.onclick = () => mirmire.games.manual(game.id);
+```
 
 ### The device
 
