@@ -107,6 +107,7 @@ export function optionsPanel(P, presets) {
     <div class="chips">${KINDS.map(([k, l, d]) => `<button class="chip ${p.kind === k ? "on" : ""}" data-pkind="${k}">${l} <small style="opacity:.7">${d}</small></button>`).join("")}</div>
     ${big ? `<p class="hint">A Big Picture needs Mirmire with plugin API ${BIG_PICTURE_API}. Players choose it in <b>Settings › Layout › Big Picture style</b>. Start always opens Mirmire's own menu, and so does B when your page doesn't use it.</p>` : `<h3>Sizes</h3>
     <div class="chips">${SIZES.map(([k, l, d]) => `<button class="chip ${p.sizes.includes(k) ? "on" : ""}" data-psize="${k}">${l} <small style="opacity:.7">${d}</small></button>`).join("")}</div>
+    <p class="hint">The cards here are roomy. On a phone held sideways a row is only about 90 pixels, so a card can be as short as 82: Wide 472 × 82, Medium 472 × 183, Large 962 × 183. Keep text at 11 pixels or more, as in <code>font-size: max(.6em, 11px)</code>, and on a short card show less (fewer rows, no second lines) rather than smaller text.</p>
     <h3>Starts as</h3>
     <div class="chips">${SIZES.filter(([k]) => p.sizes.includes(k)).map(([k, l]) => `<button class="chip ${p.defaultSize === k ? "on" : ""}" data-pdefault="${k}">${l}</button>`).join("")}</div>`}
     <h3>Permissions</h3>

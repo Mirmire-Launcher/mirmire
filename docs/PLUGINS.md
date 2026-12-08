@@ -463,6 +463,7 @@ On a phone, Big Picture is played by touch, and in landscape the camera cutout s
 ## Tips
 
 - **Size with the page, not with pixels.** The widget fills its card. Use `vh`, `vw`, percentages or flexbox, and check every size you list in Theme Studio.
+- **Cards can be short.** On a phone held sideways a row is only about 90 pixels, so a card can be much smaller than in Theme Studio's preview: about 227 × 82 CSS pixels for Small, 472 × 82 for Wide, 472 × 183 for Medium, 962 × 183 for Large, and 284 tall for Tall and Full on a three-row page. Text sized from the card's height then comes out tiny, and Android draws nothing under 8 pixels. Give each text size a floor, such as `font-size: max(.62em, 11px)`, and when the text no longer fits, show less rather than shrinking it: hide second lines with `@media (max-height: 230px)`, and drop list rows that don't wholly fit. The widgets in the [catalog](https://github.com/Mirmire-Launcher/mirmire-plugins) all do this; [Newsstand](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/newsstand) is a short example.
 - **Keep it light.** Several widgets can be on screen at once, often on a handheld. Avoid heavy animation loops; pause them when `document.hidden` is true.
 - **Don't expect a mouse.** Players select your widget with a controller. React to `mirmire:select` rather than to clicks on small buttons.
 - **No links.** Navigation away from the plugin's page is blocked. Use `mirmire.games.open(id)` to open a game, and `mirmire.openSite()` to show a website named in `sites`.
