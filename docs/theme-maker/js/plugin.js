@@ -189,7 +189,8 @@ function shim(P, theme, base) {
       settings: function () { if (bigOnly('bigPicture.settings()')) say('In Mirmire, this opens Settings'); },
       search: function () { if (bigOnly('bigPicture.search()')) say("In Mirmire, this opens the quick menu's search"); },
       exit: function () { if (bigOnly('bigPicture.exit()')) say('In Mirmire, this leaves Big Picture'); },
-      select: function () {}
+      select: function () {},
+      screenEffect: function (name) { if (bigOnly('bigPicture.screenEffect()')) say(name ? 'In Mirmire, games started from here get the "' + name + '" screen effect in RetroArch' : 'In Mirmire, games start with their own screen effect again'); }
     },
     achievements: function () { return allow('achievements') ? ach : null; },
     // Sample readings that move a little each time; in Mirmire they're the device's own (API 5).

@@ -54,7 +54,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Tall and Full
@@ -343,7 +343,7 @@ Theme Studio previews the widget page only; add an options page (or other pages 
 
 ## Make a Big Picture
 
-A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. (Need a 3D engine or native speed instead of a web page? A separate app can be a Big Picture too: see [Make a Big Picture app](BRIDGE.md).) Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall), [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar), [Ledger](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/ledger) and [Timeline](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/timeline) in the catalog are complete ones, each a single readable file, and each a different idea of what a library can look like. [Shelves](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/shelves) is a larger one: boxes in CSS 3D, console models drawn with three.js, and a game's video. Theme Studio's **New Big Picture** starts from Game Wall, and the others are among its templates.
+A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. (Need a 3D engine or native speed instead of a web page? A separate app can be a Big Picture too: see [Make a Big Picture app](BRIDGE.md).) Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall), [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar), [Ledger](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/ledger) and [Timeline](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/timeline) in the catalog are complete ones, each a single readable file, and each a different idea of what a library can look like. [Channel 3](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/channel-3) draws everything on a small canvas, as an old TV. [Shelves](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/shelves) is a larger one: boxes in CSS 3D, console models drawn with three.js, and a game's video. Theme Studio's **New Big Picture** starts from Game Wall, and the others are among its templates.
 
 ```json
 {
@@ -401,12 +401,16 @@ mirmire.bigPicture.search()    // opens the quick menu's search
 mirmire.bigPicture.exit()      // leaves Big Picture, back to the home screen
 mirmire.bigPicture.select(id)  // tells Mirmire which game the player is on (null for none), so a handheld's
                                // second screen shows it
+mirmire.bigPicture.screenEffect("crt")  // games started while yours is the Big Picture in use get CRT scanlines in
+                               // RetroArch; null puts that back (API 10). See below
 
 // With the "library" permission, as well as everything a widget gets:
 mirmire.games.favorite(id, true)   // marks a game as a favorite, or not (false)
 ```
 
 `mirmire.openSettings()`, `openPage()` and `openSite()` work as in a widget, and open over your Big Picture. `mirmire.bubble()` does nothing here: draw your own.
+
+From API 10, a Big Picture drawn as an old TV can have its games look the part: after `mirmire.bigPicture.screenEffect("crt")`, a game that runs in RetroArch starts with the CRT screen effect, in place of its own screen effect and of an upscaler. It holds only while your plugin is the Big Picture the player has chosen, and for that launch only: the player's RetroArch settings aren't rewritten, handheld consoles keep their own look, and other emulators aren't touched. Mirmire remembers what you asked for, so call it when the player changes the setting and once when your page loads; `null` turns it off. Make it the player's choice, as [Channel 3](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/channel-3) does, and check that `mirmire.bigPicture.screenEffect` is there on an older Mirmire.
 
 What you list is what Mirmire's own Big Picture would: games hidden by library cleanup or by a child's profile aren't in `mirmire.games.all()`.
 
