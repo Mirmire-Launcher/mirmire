@@ -43,6 +43,10 @@ The app accepts at most **1024 files** and **1 GB** uncompressed. Stay well unde
 
 Paths must stay inside the pack (no `..`, no absolute paths). You can omit the maps and drop files into the folders below — Mirmire picks them up by name.
 
+### A matching Big Picture
+
+`"bigPicture": "frost"` names a Big Picture plugin from the plugin catalog that the theme was made to go with. When a player chooses the theme, Mirmire asks whether to use that Big Picture too, and installs it from the catalog if they say yes. Saying no keeps their Big Picture as it is; nothing changes until they answer. The Frost theme offers the Frost Big Picture this way.
+
 ## Colors
 
 `#RRGGBB` or `#AARRGGBB`. Omitted keys use Material defaults for `dark`.
@@ -76,6 +80,7 @@ Paths must stay inside the pack (no `..`, no absolute paths). You can omit the m
 | `focus` | `outline`, `corners` or `frame` | How the selected tile is marked: the usual outline, corner brackets, or a thick frame. Default `outline`. |
 | `focusColor` | color | Color of that mark. Defaults to `primary`. |
 | `bezel` | `true` / `false` | Plain cards in the surface color with a soft shadow; console icons fill the card and game art sits inset, like apps on a handheld's home menu. |
+| `glass` | `true` / `false` | See-through cards, tiles, Home panels and popups with a bright rim, so the wallpaper shows through them. Popups also blur the screen behind them on Android 12 and later. Suits a soft wallpaper such as blurred glows. |
 | `stockWallpaper` | `true` / `false` | `false` shows a gradient from `primary` to `background` when the theme has no wallpaper or `tiles`, like the built-in Mirmire theme. By default Mirmire's own wallpaper is used. |
 
 ### Tiles

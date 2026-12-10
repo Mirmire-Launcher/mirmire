@@ -13,7 +13,7 @@ const blankStyle = () => ({ cardKind: "rounded", cardRadius: 12, cardBorder: "",
 
 function blankProject(mode = "theme") {
   return {
-    mode, name: "", id: "", idTouched: false, author: "", dark: true,
+    mode, name: "", id: "", idTouched: false, author: "", dark: true, bigPicture: "",
     colors: {}, style: blankStyle(),
     fontFile: null, wallpaper: null, wallpaperVideo: null,
     secondWallpaper: null, secondWallpaperVideo: null, second: blankSecond(),
@@ -224,6 +224,7 @@ function manifest() {
   if (s.focus) style.focus = s.focus;
   if (s.focusColor) style.focusColor = s.focusColor;
   if (s.bezel) style.bezel = true;
+  if (s.glass) style.glass = true;
   if (s.stockWallpaper === false) style.stockWallpaper = false;
   const assets = {};
   if (one("wallpaper")) assets.wallpaper = one("wallpaper");
@@ -242,7 +243,9 @@ function manifest() {
   if (sec.background !== def.background) secondScreen.background = sec.background;
   if (sec.dim !== def.dim) secondScreen.dim = sec.dim / 100;
   if (sec.idle !== def.idle) secondScreen.idle = sec.idle;
-  return { id: P.id, name: P.name, ...(P.author ? { author: P.author } : {}), version: 1, dark: P.dark, colors, style, assets,
+  const bigPicture = (P.bigPicture || "").trim();
+  return { id: P.id, name: P.name, ...(P.author ? { author: P.author } : {}), version: 1, dark: P.dark,
+    ...(ID_RE.test(bigPicture) ? { bigPicture } : {}), colors, style, assets,
     ...(Object.keys(secondScreen).length ? { secondScreen } : {}) };
 }
 
@@ -540,6 +543,7 @@ const PANELS = {
       ${field("ID", `<input class="input ${P.id && !ID_RE.test(P.id) ? "bad" : ""}" data-bind="id" value="${esc(P.id)}" placeholder="neon-rider" maxlength="64">`, "Made from the name. Importing a pack with the same ID replaces the old one.")}
       ${field("Author", `<input class="input" data-bind="author" value="${esc(P.author)}" placeholder="Your name or handle">`, "Optional. Credit anyone whose art you used here too.")}
       ${pluginMode ? field("Description", `<input class="input" data-pbind="description" value="${esc(P.plugin.description)}" placeholder="What it shows, in a sentence" maxlength="160">`, bigMode ? "Shown under Big Picture style and when installing." : "Shown in the widget picker and when installing.") : ""}
+      ${iconMode || pluginMode ? "" : field("Big Picture to offer", `<input class="input ${P.bigPicture && !ID_RE.test(P.bigPicture) ? "bad" : ""}" data-bind="bigPicture" value="${esc(P.bigPicture || "")}" placeholder="frost" maxlength="64">`, "Optional. The ID of a Big Picture in the plugin catalog made to go with this theme. Choosing the theme asks the player whether to use it too.")}
       ${iconMode || pluginMode ? "" : `<div class="toggle"><div><b>Dark theme</b><div class="hint">Any color you leave out uses Material's ${P.dark ? "dark" : "light"} default.</div></div><input type="checkbox" class="switch" data-bind="dark" ${P.dark ? "checked" : ""}></div>`}
       <h3>Start over</h3>
       <button class="btn small" data-action="start">${icon("apps", 16)} Pick a different starting point</button>`;
@@ -604,6 +608,9 @@ const PANELS = {
       <h3>Card style</h3>
       <div class="chips">${[["", "Standard"], ["1", "Plain white cards"]].map(([k, l]) => `<button class="chip ${(s.bezel ? "1" : "") === k ? "on" : ""}" data-stylepick="bezel:${k}" data-goscene="consoles">${l}</button>`).join("")}</div>
       <p class="hint">Plain cards are flat in the theme's surface color with a soft shadow; console icons fill the card and game art sits inset, like apps on a handheld home menu.</p>
+      <h3>Glass</h3>
+      <div class="chips">${[["", "Solid"], ["1", "Glass"]].map(([k, l]) => `<button class="chip ${(s.glass ? "1" : "") === k ? "on" : ""}" data-stylepick="glass:${k}">${l}</button>`).join("")}</div>
+      <p class="hint">Glass makes cards, tiles, panels and popups see-through with a bright rim, so the wallpaper shows through them. It suits a soft wallpaper, such as blurred glows, which then looks frosted behind the glass. Popups also blur the screen behind them on Android 12 and later.</p>
       <h3>Font</h3>
       <div class="chips" style="margin-bottom:10px">${[["", "Oxanium"], ["sans", "Sans"], ["serif", "Serif"], ["monospace", "Mono"], ["cursive", "Cursive"]].map(([k, l]) => `<button class="chip ${!P.fontFile && s.font === k ? "on" : ""}" data-stylepick="font:${k}">${l}</button>`).join("")}</div>
       ${dropSlot("fontFile", "Your own font", "TTF or OTF, under 2 MB, licensed for sharing", P.fontFile, acc(FONTS))}
@@ -886,7 +893,8 @@ async function importEntries(entries, label) {
       font: String(st.font || "").startsWith("file:") ? "" : st.font || "", headerStyle: (st.headerStyle || "PLAIN").toUpperCase(),
       navigation: st.navigation === "side" ? "rail" : st.navigation || "",
       ...(st.tiles && typeof st.tiles === "object" ? { tiles: st.tiles } : {}),
-      ...(st.focus ? { focus: String(st.focus) } : {}), ...(st.focusColor ? { focusColor: String(st.focusColor) } : {}), ...(st.bezel ? { bezel: true } : {}), ...(st.stockWallpaper === false ? { stockWallpaper: false } : {}) };
+      ...(st.focus ? { focus: String(st.focus) } : {}), ...(st.focusColor ? { focusColor: String(st.focusColor) } : {}), ...(st.bezel ? { bezel: true } : {}), ...(st.glass ? { glass: "1" } : {}), ...(st.stockWallpaper === false ? { stockWallpaper: false } : {}) };
+    P.bigPicture = typeof m.bigPicture === "string" ? m.bigPicture : "";
     P.seed = P.colors.primary || P.seed;
     const used = new Set(["theme.json"]);
     const take = async (path, key) => {
