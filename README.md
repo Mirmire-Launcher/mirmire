@@ -173,7 +173,7 @@ A whole catalog, one press to install in **Settings › Plugins**. Each plugin o
 
 | | Plugins |
 |---|---|
-| **Big Picture styles** | Game Wall · Crossbar · Ledger · Timeline · Shelves |
+| **Big Picture styles** | Game Wall · Crossbar · Ledger · Timeline · Shelves · Frost |
 | **Home servers** | RomM · Pi-hole and AdGuard Home · Home Assistant · Jellyfin · Plex · Synology and TrueNAS · Tailscale and Headscale · OpenWrt · Uptime Kuma · Proxmox · Sonarr and Radarr |
 | **How you play** | Play Calendar · Speedrun clock · Steam |
 | **Emulators** | EmuHub catalog · Native ports |
@@ -233,6 +233,7 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 | **Ledger** | Plain rows of text, quick with thousands of games |
 | **Timeline** | Your games in the order they came out |
 | **Shelves** | A 3D room of shelves with your games in their boxes |
+| **Frost** | Panes of clear glass over the game's artwork, and Mirmire's popups turn to glass too. The Frost theme matches it |
 | **[Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche)** | A 3D home: consoles as 3D models, games as their real discs and cartridges |
 
 | Mirmire | Crossbar |
