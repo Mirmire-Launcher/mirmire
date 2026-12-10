@@ -235,6 +235,7 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 | **Shelves** | A 3D room of shelves with your games in their boxes |
 | **Channel 3** | An old television: a pixel menu on a tube with scanlines, a channel for each console, and RetroArch games can start with the CRT effect |
 | **Frost** | Panes of clear glass over the game's artwork, and Mirmire's popups turn to glass too. The Frost theme matches it |
+| **[Cover Row](samples/bigpicture-godot)** and **[Plain List](samples/bigpicture-app)** | Two sample Big Picture apps to build your own from: a row of covers in 3D, made in Godot, and a plain list in one Kotlin file. They show up here once you build and install them |
 | **[Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche)** | A 3D home: consoles as 3D models, games as their real discs and cartridges |
 
 | Mirmire | Crossbar |
@@ -246,8 +247,10 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 | ![Timeline: games along a line by release year](screenshots/84-big-picture-timeline.jpg) | ![Ledger: plain rows with a cover beside them](screenshots/85-big-picture-ledger.jpg) |
 | **Frost** | **Channel 3** |
 | ![Frost: games in rounded tiles on panes of clear glass over the selected game's artwork](screenshots/85b-big-picture-frost.jpg) | ![Channel 3: a pixel menu of games on an old television, with the channel number beside it](screenshots/85c-big-picture-channel-3.jpg) |
+| **Cover Row** (sample app) | **Plain List** (sample app) |
+| ![Cover Row: a row of game covers standing in 3D, from the Godot sample](screenshots/85d-big-picture-cover-row.jpg) | ![Plain List: a list of games with the selected one's cover, from the Kotlin sample](screenshots/85e-big-picture-plain-list.jpg) |
 
-**Make your own.** A Big Picture plugin is a web page that fills the screen and is driven by the controller. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins). Building a 3D front end in Godot or another engine? A separate app can be a Big Picture as well, through the same bridge Mirmire Cartouche uses: see [Make a Big Picture app](docs/BRIDGE.md) and the [Godot starter](samples/bigpicture-godot).
+**Make your own.** A Big Picture plugin is a web page that fills the screen and is driven by the controller. It reaches only what it asks for, and Start always opens Mirmire's own menu, with the way back. [Make one](docs/PLUGINS.md#make-a-big-picture) in Theme Studio and share it in [mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins). Building a 3D front end in Godot or another engine? A separate app can be a Big Picture as well, through the same bridge Mirmire Cartouche uses: see [Make a Big Picture app](docs/BRIDGE.md), the [Godot starter](samples/bigpicture-godot) (Cover Row) and the [one-file Kotlin sample](samples/bigpicture-app) (Plain List).
 
 ### 🧊 Big Picture in 3D, with Mirmire Cartouche
 
