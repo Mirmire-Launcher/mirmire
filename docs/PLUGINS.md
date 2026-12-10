@@ -174,6 +174,12 @@ From API 8, a game also says whether it has a video (`"video": true`), and `mirm
 - **Most videos are MP4.** A few libraries keep an animated GIF or WebP where the video goes; a `<video>` can't play those, so on its `error` event show the same address in an `<img>`.
 - **One at a time.** Give `src` to the video the player is looking at, and take the element away when they move on.
 
+An app with no cover of its own (an Android game, a port, or a streaming app such as Moonlight) has only its icon as artwork: small and square. From Mirmire 1.6.7 such a game has `"appIcon": true`; on an older Mirmire, its `cover` has `/stream-icons/` in it. Show the icon whole, in the middle of a card with the game's name, rather than stretched over a box-shaped tile, and leave it out of anything drawn full screen:
+
+```js
+function appIcon(g) { return g.appIcon === true || /\/stream-icons\//.test(g.cover || ""); }
+```
+
 From API 9, a game says whether it has a manual (`"manual": true`), and `mirmire.games.manual(id)` opens it in Mirmire's own reader over your page: pages turn with the D-pad or a swipe, **A** zooms and **B** closes it. Your page stays as it was underneath and gets a `mirmire:manualclosed` event when the player comes back. A plugin that also runs on an older Mirmire checks that `mirmire.games.manual` is there first.
 
 ```js
