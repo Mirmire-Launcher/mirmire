@@ -524,6 +524,7 @@ A game that plays in RetroArch has **More › Cheats** on its page when [libretr
 - **Made for one release.** Codes are written for one region and revision of a game. Mirmire lists the ones for your copy's region when the database has them, grouped by cheat device (Game Genie, Action Replay, GameShark) when there are several. When it only has codes for another release, it says so: those may do nothing, or crash the game.
 - **Long lists** get a **Find a cheat** box.
 - **RetroAchievements:** playing with a cheat on turns hardcore mode off for that session.
+- **On your other devices too.** Which cheats are on is part of the backup, and with **Keep settings in sync** a device with the same game takes them over, including turning them all off.
 - Games in standalone emulators (DuckStation, ARMSX2 and the others) keep using their emulator's own cheats.
 
 ### Bring over from RetroArch
