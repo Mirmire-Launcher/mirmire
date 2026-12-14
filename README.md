@@ -124,6 +124,10 @@ Some console games have been rebuilt as Android apps of their own (recompilation
 
 On a cartridge game's page, **More › Apply a patch** takes a translation, romhack or fix as an IPS, UPS or BPS file (or a ZIP of them) and makes a patched copy as a game of its own, with the original's artwork, leaving the original alone. On a network library the copy goes next to the original, so every device gets it. A patch made for another release is caught before anything is saved. [More on patches](docs/GUIDE.md#patches-translations-and-romhacks)
 
+### ⚡ Cheats
+
+A game that plays in RetroArch gets **More › Cheats** when libretro's cheat database has codes for it: infinite lives, level select and the like, each with a switch. The ones you turn on apply from the game's next start, with nothing to set in RetroArch. Mirmire lists the codes made for your copy's region and says when it only has another release's. [More on cheats](docs/GUIDE.md#cheats)
+
 ### 🔄 Pick up where you left off, on any device
 
 - **Saves, save states and favorites sync** with your storage.
