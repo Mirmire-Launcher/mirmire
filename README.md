@@ -128,9 +128,13 @@ On a cartridge game's page, **More › Apply a patch** takes a translation, romh
 
 A game that plays in RetroArch gets **More › Cheats** when libretro's cheat database has codes for it: infinite lives, level select and the like, each with a switch. The ones you turn on apply from the game's next start, with nothing to set in RetroArch. Mirmire lists the codes made for your copy's region and says when it only has another release's. [More on cheats](docs/GUIDE.md#cheats)
 
+![Cheats](screenshots/97-cheats.jpg)
+
 ### 📸 Your screenshots
 
 Pictures you take in RetroArch show on the game's page, newest first, and the quick menu's **Screenshots** lists them for every game. Open one to share it, delete it or use it as the game's artwork. [More on screenshots](docs/GUIDE.md#your-screenshots)
+
+![Your screenshots](screenshots/99-your-screenshots.jpg)
 
 ### 🔄 Pick up where you left off, on any device
 
@@ -140,11 +144,11 @@ Pictures you take in RetroArch show on the game's page, newest first, and the qu
 - **No shared storage?** Devices pair over Wi-Fi with a 6-digit code, or sync saves through [Syncthing](docs/GUIDE.md#syncthing).
 - **Conflicts ask first:** played the same game on two devices before they synced? Mirmire asks which save to keep, or keeps both, and never overwrites progress.
 - **Earlier saves:** your storage keeps the last five saves a newer one replaced. **More › Earlier saves** on a game's page lists them and puts one back, keeping the save you had. [More on earlier saves](docs/GUIDE.md#save-sync)
-- **Backups:** your settings are backed up to your storage, kept in sync between your devices, and can be restored during setup.
+- **Backups:** your settings, play history, players, collections and more are backed up to your storage, kept in sync between your devices, and can be restored during setup. Passwords, keys and PINs are never in a backup; a restore lists the ones to enter again. [More on backups](docs/GUIDE.md#backups)
 
-| Sync & backup | Continue on another device |
-|---|---|
-| ![Sync and backup](screenshots/61-settings-sync.jpg) | ![Continue on another device](screenshots/47-continue.jpg) |
+| Sync & backup | Continue on another device | Earlier saves |
+|---|---|---|
+| ![Sync and backup](screenshots/61-settings-sync.jpg) | ![Continue on another device](screenshots/47-continue.jpg) | ![Earlier saves](screenshots/98-earlier-saves.jpg) |
 
 ### 🏆 RetroAchievements
 

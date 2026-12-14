@@ -26,7 +26,7 @@ The guided setup walks through everything in about two minutes. **Next** moves o
 1. **Your controller:** Xbox, PlayStation or Nintendo labels, and whether A/B are swapped. **Map buttons** shows your controller and lets you change any button (see [Controls](#controls)).
 2. **Make it yours:** a theme and an accent color.
 3. **Your layout:** how consoles and games are shown, and whether to start in Big Picture. Turning Big Picture on here only saves the choice: it opens when setup finishes.
-4. **This device:** make Mirmire the home screen, and give it what it needs from Android: **Notifications**, **All files access**, **Install apps**, **Display over other apps** and **Unrestricted battery use**. Each says what it's for, all are optional, and Android opens its own page for each (press Back to return). A row says **Done** once it's allowed.
+4. **This device:** make Mirmire the home screen, and give it what it needs from Android: **Notifications**, **All files access**, **Install apps**, **Display over other apps** and **Unrestricted battery use**. Each says what it's for, all are optional, and Android opens its own page for each (press Back to return). A row says **Done** once it's allowed. If Mirmire is greyed out under **Display over other apps** ("Restricted setting", on a copy installed from an APK on Android 13 or later), the step shows how to lift it: open Mirmire's app info, tap ⋮, choose **Allow restricted settings**, then tap **Allow** again. Do this only for a copy from the [official releases](https://github.com/Mirmire-Launcher/mirmire/releases); it also covers Accessibility for [Pixel Pal's shortcut](#ai).
 5. **Local game folder:** a folder on this device for the games you play. Emulators can't open games straight from a NAS or server, so Mirmire copies a game from your network library here when you play it. Games already on this device stay where they are.
 6. **Connect your library:** your network storage or a device folder. If ES-DE, RetroArch or LaunchBox already downloaded artwork on this device, **Found on this device** lists it: Mirmire uses that artwork and game info straight away, without copying or changing it. If ES-DE plays games from a folder here, **Add this ROM folder** adds it in one tap. Saves, states, settings and BIOS files from RetroArch can come too (see [Bring over from RetroArch](#bring-over-from-retroarch)). Set up before? Once a network library is connected, **Restore a backup** (under **Set up before?**) brings back your settings, emulator choices, favorites and themes from this device or another; then **Finish later**, as the rest is done.
 7. **Other frontends** (optional): bring over favorites, play time, collections and artwork from Pegasus or LaunchBox (see [Bring over from Pegasus or LaunchBox](#bring-over-from-pegasus-or-launchbox)).
@@ -520,6 +520,8 @@ A fan translation, romhack or bug fix usually comes as a patch: a small IPS, UPS
 
 A game that plays in RetroArch has **More › Cheats** on its page when [libretro's cheat database](https://github.com/libretro/libretro-database/tree/master/cht) has codes for it: infinite lives, level select and the like, each with a switch. The ones you switch on apply from the game's next start, with nothing to set in RetroArch's menus. **Turn all off** clears them.
 
+![Cheats](../screenshots/97-cheats.jpg)
+
 - **Downloaded the first time.** A game's codes are fetched when you first open its cheats and kept on the device, so they still apply offline.
 - **Made for one release.** Codes are written for one region and revision of a game. Mirmire lists the ones for your copy's region when the database has them, grouped by cheat device (Game Genie, Action Replay, GameShark) when there are several. When it only has codes for another release, it says so: those may do nothing, or crash the game.
 - **Long lists** get a **Find a cheat** box.
@@ -530,6 +532,8 @@ A game that plays in RetroArch has **More › Cheats** on its page when [libretr
 ### Your screenshots
 
 Pictures you take in RetroArch (its menu › **Take Screenshot**) show on the game's page under **Your screenshots**, newest first, each with when it was taken. Choose one to see it large; **Previous** and **Next** move between them.
+
+![Your screenshots](../screenshots/99-your-screenshots.jpg)
 
 - **Share** opens Android's share sheet with that picture. The other app gets a copy of that one picture and nothing else.
 - **Use as artwork** makes it the game's screenshot artwork, shown wherever the **Screenshot** artwork type is. Mirmire keeps its own copy, so it stays if you delete the picture. Scraping the game again can replace it.
@@ -653,6 +657,8 @@ To push games from the local game folder **up** to a network library when they'r
 
 **Earlier saves.** Each time a newer save replaces the one on your storage, the replaced one is kept: the last five for each game. On a game's page, **More › Earlier saves** lists them, latest first, with when each was replaced and, for ones kept from now on, on which device. Pick one and press **Restore it** to make it the game's save again, on your storage and on this device; your other devices take it at their next sync. The save you had is kept as an earlier save first, so you can go back the same way. Anything you played on this device since the last sync is uploaded before the restore. Close the game in RetroArch first, or it may write its own save over the restored one. A game with a **Which save should Mirmire keep?** question waiting needs that answered first. Save states are listed only where **Keep both** set one aside. For [RomM](#romm) games the earlier saves are the ones kept on this device.
 
+![Earlier saves](../screenshots/98-earlier-saves.jpg)
+
 **Sync favorites with your storage** (same page) keeps each player's favorites and **Keep on device** pins in `Mirmire/collections.json` on your storage, so every device shows the same favorites. If you change favorites on two devices while one is offline, both changes are kept: each game's favorite and pin keep whichever change was made last, and removing a favorite on one device removes it on the others too.
 
 **Played on two devices before syncing?** If a game's save or save state changed on this device *and* on your storage (or a paired device) since they last matched, Mirmire never overwrites either one. The next time you open or play that game it asks **Which save should Mirmire keep?**, showing each side's device, when it was saved and how long it was played:
@@ -687,16 +693,25 @@ When another of your devices played a game more recently, the home screen offers
 
 ## Backups
 
-**Settings › Sync & backup › Backups** saves Mirmire's setup to your storage: settings, libraries (without passwords), emulator choices, RetroArch settings, favorites, stick-light colors, imported themes, icon packs and widget plugins, and your Home page widgets (widgets from other apps are left out). Pick the **Backups folder** like the saves folder (automatic: `Mirmire/backups` in your first network library).
+**Settings › Sync & backup › Backups** saves Mirmire's setup, and what you've built up in it, to your storage:
+
+- **Setup:** settings, libraries (without passwords), emulator choices and emulators you added by hand, RetroArch settings, stick-light colors, imported themes, icon packs and widget plugins, your Home page widgets (widgets from other apps are left out), and switches such as Syncthing, the second screen, refresh rates and boot sequences.
+- **Your play:** favorites, play history and play sessions, play status, collections and which cheats are on.
+- **Players:** each player with their own history and limits, and the parental rules.
+- **Plugins and AI:** plugin settings and the AI setup, and Home Assistant's address and actions.
+- **Small extras:** the Home wallpaper and your own boot clips, when they're small enough to send with every backup.
+ Pick the **Backups folder** like the saves folder (automatic: `Mirmire/backups` in your first network library).
 
 ![Backups](../screenshots/52-backups.jpg)
 
 - **Back up automatically:** once a day; the newest 10 backups of each device are kept.
-- **Restore a backup:** from this device or any other. Libraries it adds ask for their password.
+- **Restore a backup:** from this device or any other. Play history, players and collections are added to what the device has, never swapped for it. When it finishes, Mirmire lists what to enter again, because those are never in a backup: library passwords, the RetroAchievements and ScreenScraper sign-ins, AI keys, the Home Assistant token, players' PINs and plugin sign-ins. Setup shows the same list under **Restore a backup**.
+- **Games that aren't listed yet:** on a new device, or while a library still waits for its password, favorites, history and choices for those games are kept and put back after the next library scan.
+- **Older versions:** a device on an older Mirmire restores the parts it knows and ignores the rest, so update both devices for a full restore.
 - **Include RetroArch's own settings** (on by default): also backs up `retroarch.cfg` and the core options, overrides and remaps in RetroArch's config folder. Anything tied to one device is left out: folder paths, video and audio drivers, controller button numbers and screen size. RetroArch's sign-in isn't included either. Restoring merges these into the device's own RetroArch setup. Settings sync doesn't change RetroArch's files; they only come back when you restore a backup.
 - **Keep settings in sync:** changes back up a minute later, and Mirmire applies newer settings from your other devices when it opens. New themes and icon packs come over too, but not widget plugins, because they run code: restore a backup to bring those back, and Mirmire asks first. Each setting is merged on its own, so a change on one device doesn't undo a different change made on another. Screen orientation, menu style and sizes stay per device.
 
-Passwords and keys are never backed up.
+Passwords, keys, tokens and PINs are never backed up. That includes a plugin's own sign-in.
 
 ---
 
