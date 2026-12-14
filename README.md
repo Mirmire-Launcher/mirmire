@@ -135,6 +135,7 @@ A game that plays in RetroArch gets **More › Cheats** when libretro's cheat da
 - **Nothing lost at power-off:** press power mid-game and your saves upload before the device sleeps.
 - **No shared storage?** Devices pair over Wi-Fi with a 6-digit code, or sync saves through [Syncthing](docs/GUIDE.md#syncthing).
 - **Conflicts ask first:** played the same game on two devices before they synced? Mirmire asks which save to keep, or keeps both, and never overwrites progress.
+- **Earlier saves:** your storage keeps the last five saves a newer one replaced. **More › Earlier saves** on a game's page lists them and puts one back, keeping the save you had. [More on earlier saves](docs/GUIDE.md#save-sync)
 - **Backups:** your settings are backed up to your storage, kept in sync between your devices, and can be restored during setup.
 
 | Sync & backup | Continue on another device |
