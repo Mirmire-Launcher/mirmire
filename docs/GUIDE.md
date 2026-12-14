@@ -4,7 +4,7 @@ Everything Mirmire does, grouped the same way as its Settings.
 
 **Getting started:** [Install](#install) · [First-time setup](#first-time-setup) · [Adding your games](#adding-your-games) · [rclone (Google Drive, Dropbox, OneDrive)](#rclone-google-drive-dropbox-onedrive) · [RomM](#romm) · [Game streaming](#game-streaming-moonlight-and-steam-link)  
 **Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
-**Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [Cheats](#cheats) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
+**Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [Cheats](#cheats) · [Your screenshots](#your-screenshots) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
 **Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Backups](#backups)  
 **Make it yours:** [Themes and layout](#themes-and-layout) · [Profiles](#profiles) · [Parental controls](#parental-controls) · [Home Assistant](#home-assistant) · [Stick lights](#stick-lights) · [Home screen widget](#home-screen-widget)  
@@ -365,7 +365,7 @@ When a controller is connected, the buttons you can press are shown at the botto
 
 **Your list.** On a game's page, **Add to list** puts it on **Want to play** (for later: it moves to **Playing** when you start it), **Playing** (you're in the middle of it) or **Completed** (finished, and left out of suggestions of what to play next). A small mark shows the game's list on its card, and Spotlight, Big Picture and the quick menu each have a **Want to play** shelf.
 
-**The quick menu.** Press the left stick (**L3**) on any screen to open it over what you're doing. **L1** and **R1** move between its lists: **Recent**, **Most played**, **Not played yet** (best rated first), **Favorites**, **Want to play** and **Search** (words in any order). **Surprise me** opens a random game you haven't completed, preferring games on the device. **L3** closes it.
+**The quick menu.** Press the left stick (**L3**) on any screen to open it over what you're doing. **L1** and **R1** move between its lists: **Recent**, **Most played**, **Not played yet** (best rated first), **Favorites**, **Want to play** and **Search** (words in any order). **Surprise me** opens a random game you haven't completed, preferring games on the device. **Screenshots** shows [the pictures you took in RetroArch](#your-screenshots), game by game. **L3** closes it.
 
 ## Spotlight and play time
 
@@ -526,6 +526,16 @@ A game that plays in RetroArch has **More › Cheats** on its page when [libretr
 - **RetroAchievements:** playing with a cheat on turns hardcore mode off for that session.
 - **On your other devices too.** Which cheats are on is part of the backup, and with **Keep settings in sync** a device with the same game takes them over, including turning them all off.
 - Games in standalone emulators (DuckStation, ARMSX2 and the others) keep using their emulator's own cheats.
+
+### Your screenshots
+
+Pictures you take in RetroArch (its menu › **Take Screenshot**) show on the game's page under **Your screenshots**, newest first, each with when it was taken. Choose one to see it large; **Previous** and **Next** move between them.
+
+- **Share** opens Android's share sheet with that picture. The other app gets a copy of that one picture and nothing else.
+- **Use as artwork** makes it the game's screenshot artwork, shown wherever the **Screenshot** artwork type is. Mirmire keeps its own copy, so it stays if you delete the picture. Scraping the game again can replace it.
+- **Delete** removes the picture from the device, after asking.
+- **All of them:** the [quick menu](#your-list-and-the-quick-menu) has **Screenshots**, which lists every game with pictures, the most recent first. A game's name opens its page.
+- The pictures are kept in `Mirmire/retroarch/screenshots` on the device and aren't synced to your storage. Games in standalone emulators keep their screenshots in the emulator.
 
 ### Bring over from RetroArch
 
