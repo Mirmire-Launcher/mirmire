@@ -130,6 +130,12 @@ A game that plays in RetroArch gets **More › Cheats** when libretro's cheat da
 
 ![Cheats](screenshots/97-cheats.jpg)
 
+### ⏯️ Save states
+
+The save states you make in RetroArch show on the game's page, each with a picture and when it was made. **Play from here** starts the game at that moment, and the resume point you had is kept so you can go back to it. [More on save states](docs/GUIDE.md#save-states)
+
+![Save states](screenshots/100-save-states.jpg)
+
 ### 📸 Your screenshots
 
 Pictures you take in RetroArch show on the game's page, newest first, and the quick menu's **Screenshots** lists them for every game. Open one to share it, delete it or use it as the game's artwork. [More on screenshots](docs/GUIDE.md#your-screenshots)

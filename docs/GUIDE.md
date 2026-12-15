@@ -4,7 +4,7 @@ Everything Mirmire does, grouped the same way as its Settings.
 
 **Getting started:** [Install](#install) · [First-time setup](#first-time-setup) · [Adding your games](#adding-your-games) · [rclone (Google Drive, Dropbox, OneDrive)](#rclone-google-drive-dropbox-onedrive) · [RomM](#romm) · [Game streaming](#game-streaming-moonlight-and-steam-link)  
 **Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
-**Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [Cheats](#cheats) · [Your screenshots](#your-screenshots) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
+**Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [Cheats](#cheats) · [Save states](#save-states) · [Your screenshots](#your-screenshots) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
 **Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Backups](#backups)  
 **Make it yours:** [Themes and layout](#themes-and-layout) · [Profiles](#profiles) · [Parental controls](#parental-controls) · [Home Assistant](#home-assistant) · [Stick lights](#stick-lights) · [Home screen widget](#home-screen-widget)  
@@ -528,6 +528,21 @@ A game that plays in RetroArch has **More › Cheats** on its page when [libretr
 - **RetroAchievements:** playing with a cheat on turns hardcore mode off for that session.
 - **On your other devices too.** Which cheats are on is part of the backup, and with **Keep settings in sync** a device with the same game takes them over, including turning them all off.
 - Games in standalone emulators (DuckStation, ARMSX2 and the others) keep using their emulator's own cheats.
+
+### Save states
+
+A game with save states made in RetroArch shows them on its page under **Save states**: the **Resume point** first (where the game was when you last left it), then the rest, newest first. Each has RetroArch's picture of the moment and when it was made. To make one while playing, hold **Select** and press **R1**, or use RetroArch's menu › **Save State**.
+
+![Save states](../screenshots/100-save-states.jpg)
+
+Choose one to see it large; **Previous** and **Next** move between them.
+
+- **Play from here** starts the game at that moment, even with **Resume where you left off** off. The state becomes the game's resume point.
+- **Changed your mind?** The resume point you had is kept as **Resume point before**. Choose it and press **Play from here** to go back. Only the last one is kept.
+- **RetroAchievements:** hardcore mode doesn't allow loading states, so **Play from here** turns it off for that session. It's back as it was the next time you press **Play**.
+- **Delete** removes the state from this device, after asking. Your in-game saves aren't touched. If save states sync with your storage, it goes from there too, and from your other devices the next time each syncs that game. Deleted while offline, it goes at the next sync. A newer state made in the same slot on another device is kept. Two cases where another device keeps its copy: devices paired over Wi-Fi without shared storage, and games from a [RomM](#romm) library, where that device can also put the state back in RomM.
+- **No picture?** States made before RetroArch was saving pictures show the game's artwork, dimmed.
+- Each player has their own. Games in standalone emulators keep their states in the emulator.
 
 ### Your screenshots
 
