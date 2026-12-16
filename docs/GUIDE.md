@@ -386,7 +386,11 @@ Mirmire times each play from launch until you come back. A game's page shows its
 
 ## RetroAchievements
 
-Sign in under **Settings › Trophies** with your username and **Web API key** (from your RetroAchievements account settings). Progress shows on game cards and pages, and Mirmire also signs RetroArch in for you.
+Sign in under **Settings › Trophies** with your username and **Web API key** (from your RetroAchievements account settings). Progress shows on game cards and pages.
+
+To unlock achievements while you play, sign RetroArch in too, under **Unlock achievements in RetroArch** on the same page. RetroArch needs your RetroAchievements **password**; the API key only lets apps read your progress. The password is used once and goes only to RetroAchievements: Mirmire keeps the sign-in it gets back, and that isn't in backups. If RetroArch says the sign-in has expired (after you change your password, for instance), press **Sign RetroArch in again**. Standalone emulators have their own RetroAchievements sign-in, in their own settings.
+
+**Hardcore mode** is on the same page once RetroArch is signed in. With it on, achievements earn full points, but RetroAchievements doesn't allow save states, so games start from the beginning and **Resume where you left off** does nothing. With it off, resuming works and achievements count as softcore. Saves made inside a game work either way.
 
 ## AI
 
