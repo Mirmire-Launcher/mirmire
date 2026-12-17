@@ -21,7 +21,7 @@
   &nbsp;·&nbsp;
   <a href="https://mirmire-launcher.github.io/mirmire/theme-maker/"><b>🎨 Theme Studio</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mirmire-Launcher/mirmire-dock"><b>🖥️ Mirmire Dock</b></a>
+  <a href="https://mirmire-launcher.github.io/mirmire-dock/"><b>🖥️ Mirmire Dock</b></a>
 </p>
 
 <p align="center"><img src="screenshots/01-consoles.jpg" alt="Mirmire's consoles: Atari 2600 selected, with its games and a strip of 25 consoles" width="900"></p>
@@ -301,7 +301,7 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 
 ## 🖥️ Mirmire Dock: your library on your computer
 
-**[Mirmire Dock](https://github.com/Mirmire-Launcher/mirmire-dock)** is Mirmire's companion for macOS, Windows and Linux, free and in beta. Point it at the same game folders, on your computer or a server, and pair a handheld over Wi-Fi with a six-digit code. Then, from your desk:
+**[Mirmire Dock](https://mirmire-launcher.github.io/mirmire-dock/)** is Mirmire's companion for macOS, Windows and Linux, free and in beta. Point it at the same game folders, on your computer or a server, and pair a handheld over Wi-Fi with a six-digit code. Then, from your desk:
 
 - **Choose what goes on each handheld:** switch on the consoles and collections it should have and press Sync. Dock asks before anything is removed.
 - **Saves and BIOS files:** back up a device's saves, sync saves and BIOS files with your storage, and choose which save to keep when two differ.
