@@ -769,13 +769,14 @@
         <li><b>Saves and BIOS files</b>Back up a device's saves, sync saves and BIOS files with your storage, and choose which save to keep.</li>
         <li><b>Settings and backups</b>Mirmire's, its emulators' and RetroArch's settings. Back up a device's setup and put it on another.</li>
         <li><b>Updates</b>Update Mirmire, and the emulators on a device from EmuHub. The device asks before anything is installed.</li>
+        <li><b>Native ports</b>Build a port that needs a computer, such as A Link Between Screens, from your own copy and send it with the game to the handheld.</li>
         <li><b>A new device</b>Scan a code to get Mirmire on it, or install it over a USB cable.</li>
         <li><b>Collections</b>Your own and smart ones, such as top rated or never played. Drag one onto a device.</li>
       </ul>
       <div class="dock-ctas reveal">
         <a class="btn primary" href="https://github.com/Mirmire-Launcher/mirmire-dock/releases"><svg class="i"><use href="#i-download"/></svg>Download Mirmire Dock</a>
         <a class="btn ghost" href="https://mirmire-launcher.github.io/mirmire-dock/"><svg class="i"><use href="#i-tv"/></svg>About Mirmire Dock</a>
-        <small>Free, in beta. Needs Mirmire 1.6.15 or later on the handheld.</small>
+        <small>Free, in beta. Needs Mirmire 1.6.15 or later on the handheld (1.6.17 for native ports).</small>
       </div>
     </div>
   </section>
@@ -1075,7 +1076,7 @@
         ["BIOS checker", "Every file each emulator needs, checked by checksum, with the exact folder it belongs in. Games tell you before you press Play if one is missing.", "48-bios"],
         ["Standalone emulators picked for you", "Left on Automatic, Mirmire picks an installed app for each console, such as DuckStation for PS1 or ARMSX2 for PS2. Emulators that aren't on Google Play install from Mirmire in one tap.", "104-emulator-picks"],
         ["Xbox, PlayStation and Steam too", "Xbox in hakuX, Xbox 360 in Xendroid Plus, PS2 in ARMSX2, PS3 in ARMSX3 or aPS3e, and Steam games from your DroidDeck library."],
-        ["Native ports", "A game rebuilt as an Android app of its own shows on its page. Mirmire installs the port, hands it your copy of the game and plays it with no emulator.", "107-port-page"],
+        ["Native ports", "A game rebuilt as an Android app of its own shows on its page. Mirmire installs the port, checks your copy is the release it takes, hands it over and plays it with no emulator.", "107-port-page"],
         ["Performance that learns", "Each console gets a battery, standard or performance mode, and games that ran hot step down to a cooler one. On Snapdragon devices Mirmire suggests a newer GPU driver.", "87-performance"],
         ["DOS games, ready to run", "Mirmire looks up each DOS game and gives DOSBox Pure the settings that game wants before it starts."],
         ["Boot sequences", "Choose what plays as each console's games start: Mirmire's own sequence, or files you import.", "88-boot-sequences"],
@@ -1136,6 +1137,8 @@
         ["Timeline", "Your library along a line in the order the games came out, year by year, with a map of the whole span.", "plugins/timeline/timeline-1992"],
         ["Ledger", "Made of text: consoles and games as large plain rows, and one cover with the facts for the game you're on.", "plugins/ledger/ledger-home"],
         ["Game Wall", "One wall of covers: every game, your favorites, what you played last, or one console at a time.", "plugins/game-wall/game-wall-all-games"],
+        ["Channel 3", "An old television: a pixel menu on a tube with scanlines, each console on its own channel, snow between channels and its own chip sounds."],
+        ["Frost", "Frosted glass over the selected game's artwork: your games in a row of rounded tiles, with the time and a dock of shortcuts on panes of glass tinted by the art."],
       ] },
       { name: "Homelab", plugins: true, icon: "i-server", shot: "plugins/home-assistant/home-assistant-page", items: [
         ["Home Assistant", "The lights, sensors, locks, doors, climate and media you pick, with what each is doing, and a press to switch them.", "plugins/home-assistant/home-assistant-page"],
@@ -1158,7 +1161,7 @@
         ["Play Calendar", "A heatmap of the days you played, with your streaks.", "plugins/play-calendar/play-calendar"],
         ["Speedrun clock", "The world record for the game you played last, from speedrun.com.", "plugins/speedrun-clock/speedrun-clock"],
         ["Sky Clock", "A clock over the sky outside, with the forecast for up to three cities.", "plugins/sky-clock/sky-clock"],
-        ["All 22, in the catalog", "Install any of them in a few presses in Settings › Plugins. Plugins for other services are unofficial. <a href=\"catalog.html\">Browse the plugin catalog</a>"],
+        ["All 26, in the catalog", "Install any of them in a few presses in Settings › Plugins › Store. Plugins for other services are unofficial. <a href=\"catalog.html\">Browse the plugin catalog</a>"],
       ] },
       { name: "Theme Studio", icon: "i-palette", shot: "theme-studio", items: [
         ["Live preview", "Home, the games list, a game's page, Spotlight and Settings update as you edit. Move around with the arrow keys and hear your sounds.", "theme-studio"],
@@ -1174,8 +1177,8 @@
     ];
     const HEADLINES = { "Library": "Every game, wherever it lives", "Game page": "One page for each game", "Emulators": "Emulators, set up for you",
       "Saves and devices": "Your progress follows you", "Home and widgets": "A home screen you build", "Dual screen": "Two screens, both put to work", "TV": "Made for the TV", "Theme Studio": "Design your own look, in your browser",
-      "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, five more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
-    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 23 plugins. Keep scrolling.`;
+      "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, seven more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
+    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 26 plugins. Keep scrolling.`;
     const fxGroups = document.getElementById("fx-groups");
     FEATURES.forEach((g, gi) => {
       const shown = g.items.filter((it) => it[2]), rest = g.items.filter((it) => !it[2]);

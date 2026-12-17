@@ -228,7 +228,7 @@ page = """<!doctype html>
   <header class="cat-hero">
     <div class="wrap">
       <h1>Plugins for <em>Mirmire</em></h1>
-      <p class="lead">%(total)d plugins to make Mirmire yours: Big Picture styles, and Home page widgets for your home servers, how you play, your emulators and more. Install any of them in a few presses, in Settings › Plugins.</p>
+      <p class="lead">%(total)d plugins to make Mirmire yours: Big Picture styles, and Home page widgets for your home servers, how you play, your emulators and more. Install any of them in a few presses, in Settings › Plugins › Store.</p>
       <div class="ctas">
         <a class="btn primary" href="#browse">%(i_arrow)sBrowse the catalog</a>
         <a class="btn ghost" href="PLUGINS.html">%(i_code)sMake your own</a>
@@ -253,8 +253,8 @@ page = """<!doctype html>
     <div class="wrap">
       <h2>Install a plugin</h2>
       <div class="pc-steps">
-        <div class="pc-step"><h3>Open Settings › Plugins</h3><p>In Mirmire, <b>Available plugins</b> lists everything on this page, under the same categories.</p></div>
-        <div class="pc-step"><h3>Press Install</h3><p>Mirmire shows what the plugin can do before it installs, and keeps it up to date with <b>Update all</b>.</p></div>
+        <div class="pc-step"><h3>Open Settings › Plugins</h3><p>In Mirmire, the <b>Store</b> lists every plugin here that you don't have yet, under the same categories.</p></div>
+        <div class="pc-step"><h3>Press Install</h3><p>Mirmire shows what the plugin can do before it installs, and keeps it up to date with <b>Update all</b> on <b>Your plugins</b>.</p></div>
         <div class="pc-step"><h3>Put it to use</h3><p>A widget goes on Home with <b>Edit › Add widget › Plugins</b>. A Big Picture is picked in <b>Settings › Layout › Big Picture style</b>.</p></div>
       </div>
       <div class="make">

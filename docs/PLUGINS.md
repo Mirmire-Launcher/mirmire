@@ -47,7 +47,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `entry` | The page to open. Usually `index.html`. |
 | `sizes` | The sizes your widget can be: `small` (1×1), `wide` (2×1), `medium` (2×2), `large` (4×2), and `tall` (2 wide) and `full` (4 wide), which take every row of their page. See [Tall and Full](#tall-and-full). |
 | `defaultSize` | The size it starts at. One of `sizes`. |
-| `permissions` | What else it may do: `internet`, `library`, `achievements`, `ai` and `system`. Leave it empty if it needs none. |
+| `permissions` | What else it may do: `internet`, `library`, `achievements`, `ai`, `emulators`, `system`, `romm` and `homeassistant`. Leave it empty if it needs none. |
 | `sounds`, `music` | Optional, for a Big Picture: menu sounds and background music of its own. See [Sounds and music](#sounds-and-music). |
 | `kind` | Optional. `"widget"` (the default) or `"bigpicture"` for a [Big Picture](#make-a-big-picture). A Big Picture has no `sizes` or `defaultSize`, and needs `"api": 4`. |
 | `category` | Optional, for a widget: what it's about in a word or two, such as `"Emulators"`, `"Play stats"`, `"Clock and weather"` or `"Device"`. **Settings › Plugins** lists plugins under these headings; use one that's already there if it fits. Without it, a widget is under **Other widgets**. A Big Picture is always under **Big Picture**. |
@@ -97,6 +97,7 @@ Players see a plugin's permissions before they install it, so ask only for what 
 | `ai` | `mirmire.ai`: short lines from an AI model the player sets up, about a game or their collection. See [AI](#ai). |
 | `romm` | `mirmire.servers`: the RomM libraries the player added in **Settings › Library**, read-only. Mirmire signs each request in; the plugin never sees the password or token. See [Servers Mirmire is connected to](#servers-mirmire-is-connected-to). |
 | `homeassistant` | `mirmire.servers`: the Home Assistant the player connected in **Settings › Home Assistant**, to read states and run actions. The plugin never sees the token. |
+| `emulators` | `mirmire.emulators.updates()`: the installed emulators that EmuHub lists a newer version of, as `[{ name, package, installed, latest, page, icon }]`. |
 | `system` | `mirmire.system.stats()`: how busy the device is (processor, graphics, memory, storage, temperature and battery), and `mirmire.system.tools()` to open **Settings › Tools**. See [The device](#the-device). |
 
 ## The `window.mirmire` API
@@ -104,7 +105,7 @@ Players see a plugin's permissions before they install it, so ask only for what 
 Mirmire adds `window.mirmire` before your own scripts run.
 
 ```js
-mirmire.version        // 8
+mirmire.version        // 10
 mirmire.size           // "small", "wide", "medium", "large", "tall" or "full"; "settings" on the options page; "bigpicture" for a Big Picture
 mirmire.rows           // the rows of the board the widget takes: 1, 2, or every row of its page for "tall" and "full"
 mirmire.host           // "mirmire", or "dashboard" in Mirmire Dashboard (see Plugins in Mirmire Dashboard)
@@ -350,7 +351,7 @@ Theme Studio previews the widget page only; add an options page (or other pages 
 
 ## Make a Big Picture
 
-A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. (Need a 3D engine or native speed instead of a web page? A separate app can be a Big Picture too: see [Make a Big Picture app](BRIDGE.md).) Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall), [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar), [Ledger](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/ledger) and [Timeline](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/timeline) in the catalog are complete ones, each a single readable file, and each a different idea of what a library can look like. [Channel 3](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/channel-3) draws everything on a small canvas, as an old TV. [Shelves](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/shelves) is a larger one: boxes in CSS 3D, console models drawn with three.js, and a game's video. Theme Studio's **New Big Picture** starts from Game Wall, and the others are among its templates.
+A Big Picture plugin replaces the whole of Big Picture with your page: your layout, your motion, your idea of what a library should look like. (Need a 3D engine or native speed instead of a web page? A separate app can be a Big Picture too: see [Make a Big Picture app](BRIDGE.md).) Players install it like any plugin and pick it in **Settings › Layout › Big Picture style**. [Game Wall](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/game-wall), [Crossbar](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/crossbar), [Ledger](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/ledger) and [Timeline](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/timeline) in the catalog are complete ones, each a single readable file, and each a different idea of what a library can look like. [Channel 3](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/channel-3) draws everything on a small canvas, as an old TV. [Shelves](https://github.com/Mirmire-Launcher/mirmire-plugins/tree/main/plugins/shelves) is a larger one: boxes in CSS 3D, console models drawn with three.js, and a game's video. Theme Studio's **New Big Picture** starts from Game Wall, and Ledger, Timeline and Crossbar are among its templates.
 
 ```json
 {
@@ -503,10 +504,10 @@ Mirmire lists the plugins from **[mirmire-plugins](https://github.com/Mirmire-La
 ## Install a plugin
 
 - **Settings › Plugins › Store**: pick one from the catalog and press **Install**, or
-- **Settings › Plugins › Add a plugin** for a ZIP, or
+- **Settings › Plugins › Your plugins › Add a plugin** for a ZIP, or
 - on the Home page, **Edit › Add widget › Plugins › Import a plugin ZIP**.
 
-Mirmire shows the plugin's name, author and permissions, and installs it when you press **Install**. Then add a widget from **Add widget › Plugins**, or choose a Big Picture in **Settings › Layout › Big Picture style** and turn on **Big Picture**. To turn a plugin off or remove it, open **Settings › Plugins**; a Big Picture that's off or removed gives way to Mirmire's own.
+Mirmire shows the plugin's name, author and permissions, and installs it when you press **Install**. Then add a widget from **Add widget › Plugins**, or choose a Big Picture in **Settings › Layout › Big Picture style** and turn on **Big Picture**. To turn a plugin off or remove it, open **Settings › Plugins › Your plugins**; a Big Picture that's off or removed gives way to Mirmire's own.
 
 ## Troubleshooting
 

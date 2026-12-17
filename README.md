@@ -42,8 +42,8 @@ Most launchers expect your games on the device and leave the emulators, saves an
 |---|---|---|
 | 📡 **[Your NAS is the library](#-your-nas-is-the-library)**<br>SMB, SFTP, WebDAV, FTP, RomM and cloud drives. Games download when you press Play. | ⚙️ **[Emulators set up for you](#️-retroarch-and-standalone-emulators-set-up-for-you)**<br>RetroArch cores, hotkeys and picture settings, plus standalone emulators up to PS3 and Xbox 360. | 🔄 **[Saves that follow you](#-pick-up-where-you-left-off-on-any-device)**<br>Stop on the phone, continue on the handheld from the same moment. |
 | 🧹 **[A clean, complete library](#-a-clean-complete-library)**<br>One version of each game, bad dumps flagged, every BIOS file checked. | 🚀 **[Native ports](#-native-ports-of-your-games)**<br>Recompiled games installed and fed your own copy, with texture packs. | 🩹 **[Patches](#-patches-translations-and-romhacks)**<br>Translations and romhacks from an IPS, UPS or BPS file, as a game of their own. |
-| 🧱 **[A Home page you build](#-a-home-page-you-build)**<br>Widgets for your games, your day and your home servers. | 🧩 **[23 plugins](#-plugins)**<br>Pi-hole, Home Assistant, Jellyfin, Plex, Proxmox, Sonarr and Radarr, Steam and more, one press to install. | 🤖 **[Pixel Pal and AI](#-a-home-page-you-build)**<br>A pal on your Home page that gives hints and chats over the game. |
-| 📺 **[Big Picture](#-big-picture-for-the-tv)**<br>A full-screen home for the TV in eight styles, two of them in 3D. | 🪟 **[Two screens](#-two-screens)**<br>Dual-screen handhelds, a TV as the main screen, or a spare phone as the second. | 👨‍👩‍👧 **[Profiles and parental controls](#profiles-and-parental-controls)**<br>Each player's own saves, with age ratings and daily play time for children. |
+| 🧱 **[A Home page you build](#-a-home-page-you-build)**<br>Widgets for your games, your day and your home servers. | 🧩 **[26 plugins](#-plugins)**<br>Pi-hole, Home Assistant, Jellyfin, Plex, Proxmox, Sonarr and Radarr, Steam and more, one press to install. | 🤖 **[Pixel Pal and AI](#-a-home-page-you-build)**<br>A pal on your Home page that gives hints and chats over the game. |
+| 📺 **[Big Picture](#-big-picture-for-the-tv)**<br>A full-screen home for the TV in ten styles, two of them in 3D. | 🪟 **[Two screens](#-two-screens)**<br>Dual-screen handhelds, a TV as the main screen, or a spare phone as the second. | 👨‍👩‍👧 **[Profiles and parental controls](#profiles-and-parental-controls)**<br>Each player's own saves, with age ratings and daily play time for children. |
 | 🖥️ **[PC games, streamed](#️-your-pc-games-streamed)**<br>Moonlight, Artemis and Steam Link games next to everything else. | 💡 **[Stick lights](#-stick-lights-that-react)**<br>Retroid and AYN stick LEDs that follow the game, console or battery. | 🎨 **[Themes and Theme Studio](#make-it-yours-with-theme-studio)**<br>15 built-in themes, a catalog, and a studio in your browser. |
 
 **37 consoles and computers**, from the Atari 2600 to the PlayStation 3: [the full list](#consoles).
@@ -118,7 +118,9 @@ Some console games have been rebuilt as Android apps of their own (recompilation
 - **Get native port** on the game's page installs it from its developer's release when it suits your device.
 - **Your copy, in the right place:** Mirmire puts your copy of the game where the port looks for it, and says whether it's the release the port needs.
 - **Play uses the port** after the first play, with the same boot sequence, performance mode and play time as an emulator.
-- **Texture packs:** a port or an emulator that takes them gets **More › Texture packs**, which downloads packs players have shared and puts them where they're read.
+- **More than one port?** **Get native port** asks **Which port?**, with the best for your copy first.
+- **Set up from a computer:** a few ports need a step on a computer first. [Mirmire Dock](#️-mirmire-dock-your-library-on-your-computer) can do it from your own copy and send the result to the handheld.
+- **Texture packs:** for a port that takes them, **More › Texture packs for** *the port* downloads packs players have shared and puts them where the port reads them. For an emulator, **More › Texture pack** installs a pack you downloaded into the folder the emulator reads.
 
 [How native ports work](docs/GUIDE.md#native-ports)
 
@@ -192,7 +194,7 @@ On Retroid and AYN handhelds, the stick lights follow the theme, the battery lev
 
 ### 🧩 Plugins
 
-A whole catalog, one press to install in **Settings › Plugins**. Each plugin only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
+A whole catalog, one press to install from **Settings › Plugins › Store**. Each plugin only reaches what it asks for, and you see that before it installs. **Update all** keeps them current.
 
 | | Plugins |
 |---|---|
@@ -201,6 +203,7 @@ A whole catalog, one press to install in **Settings › Plugins**. Each plugin o
 | **How you play** | Play Calendar · Speedrun clock · Steam |
 | **Emulators** | EmuHub catalog · Native ports |
 | **Device and clock** | Vitals · Sky Clock |
+| **News** | Newsstand |
 
 <p align="center">
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#game-wall"><img src="docs/images/plugins/game-wall/icon.png" width="48" height="48" alt="game wall"></a>
@@ -208,6 +211,8 @@ A whole catalog, one press to install in **Settings › Plugins**. Each plugin o
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ledger"><img src="docs/images/plugins/ledger/icon.png" width="48" height="48" alt="ledger"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#timeline"><img src="docs/images/plugins/timeline/icon.png" width="48" height="48" alt="timeline"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#shelves"><img src="docs/images/plugins/shelves/icon.png" width="48" height="48" alt="shelves"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#channel-3"><img src="docs/images/plugins/channel-3/icon.png" width="48" height="48" alt="channel 3"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#frost"><img src="docs/images/plugins/frost/icon.png" width="48" height="48" alt="frost"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#romm"><img src="docs/images/plugins/romm/icon.png" width="48" height="48" alt="romm"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ad-blocker"><img src="docs/images/plugins/ad-blocker/icon.png" width="48" height="48" alt="ad blocker"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#home-assistant"><img src="docs/images/plugins/home-assistant/icon.png" width="48" height="48" alt="home assistant"></a>
@@ -226,6 +231,7 @@ A whole catalog, one press to install in **Settings › Plugins**. Each plugin o
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ports"><img src="docs/images/plugins/ports/icon.png" width="48" height="48" alt="native ports"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#vitals"><img src="docs/images/plugins/vitals/icon.png" width="48" height="48" alt="vitals"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#sky-clock"><img src="docs/images/plugins/sky-clock/icon.png" width="48" height="48" alt="sky clock"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#newsstand"><img src="docs/images/plugins/newsstand/icon.png" width="48" height="48" alt="newsstand"></a>
 </p>
 
 | Home Assistant and Pi-hole | Jellyfin and Plex |
@@ -277,7 +283,7 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 
 ### 🧊 Big Picture in 3D, with Mirmire Cartouche
 
-[Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche), built on [Cartouche](https://github.com/Hakimba/cartouche) by Hakimba, makes Big Picture a 3D home: your consoles as 3D models and your games as their real discs, cartridges and UMDs, with Mirmire's box art as their labels. It's a free, open-source add-on: install it from **Settings › Plugins**, then pick **Settings › Layout › Big Picture style › Cartouche 3D**. Mirmire still plays every game, so your emulators, saves, achievements and play time stay the same.
+[Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche), built on [Cartouche](https://github.com/Hakimba/cartouche) by Hakimba, makes Big Picture a 3D home: your consoles as 3D models and your games as their real discs, cartridges and UMDs, with Mirmire's box art as their labels. It's a free, open-source add-on: install it from **Settings › Plugins › Store**, then pick **Settings › Layout › Big Picture style › Cartouche 3D**. Mirmire still plays every game, so your emulators, saves, achievements and play time stay the same.
 
 | The 3D home | Your consoles in 3D |
 |---|---|
@@ -308,6 +314,7 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 - **Settings and backups:** change Mirmire's settings, its emulators' and RetroArch's, and back up a device's setup to put it on another.
 - **Updates:** update Mirmire, and the emulators on a device from EmuHub. The device asks before anything is installed.
 - **A new device:** scan a code to get Mirmire on it, or install it over a USB cable.
+- **Native ports:** build a port that needs a computer, such as A Link Between Screens, from your own copy and send it with the game to the handheld (Mirmire 1.6.17 or later).
 - **Live from the handheld:** its processor, memory, storage, temperature and battery, with ways to free up space.
 
 It needs Mirmire 1.6.15 or later on the handheld. On the handheld, a paired computer is listed in **Settings › Sync & backup › Continue on another device**, where it can be forgotten. [More in the guide](docs/GUIDE.md#mirmire-dock).
@@ -507,7 +514,7 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | | |
 |---|---|
 | **[mirmire](https://github.com/Mirmire-Launcher/mirmire)** | The launcher: releases, the user guide and the website. You are here. |
-| **[mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins)** | The plugin catalog: 22 widgets and Big Picture styles, open to pull requests |
+| **[mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins)** | The plugin catalog: 26 widgets and Big Picture styles, open to pull requests |
 | **[mirmire-themes](https://github.com/Mirmire-Launcher/mirmire-themes)** | The catalog of themes and console icon packs |
 | **[mirmire-dock](https://github.com/Mirmire-Launcher/mirmire-dock)** | Mirmire Dock, the companion for macOS, Windows and Linux: your library and your handhelds from your computer |
 | **[mirmire-dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard)** | The Home page and its plugins as a light dashboard app, without the games |

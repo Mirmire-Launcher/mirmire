@@ -2,7 +2,7 @@
 
 This is the file format reference. For a walkthrough, see [Make your own themes and icon packs](CREATING.md), or design a pack in **[Theme Studio](https://mirmire-launcher.github.io/mirmire/theme-maker/)**.
 
-A theme is a ZIP whose **root** contains `theme.json`. Open **Settings › Themes › Add a theme ZIP** in the app to install one, or share it with every player through the [themes catalog](https://github.com/Mirmire-Launcher/mirmire-themes#add-your-theme). A theme in the catalog also has a `"description"` in `theme.json`. Importing the same `id` replaces that pack.
+A theme is a ZIP whose **root** contains `theme.json`. Open **Settings › Themes › Add a theme ZIP** in the app to install one, or share it with every player through the [themes catalog](https://github.com/Mirmire-Launcher/mirmire-themes#add-your-theme). A theme in the catalog also needs an `"author"` and a `"description"` in `theme.json`, and an `id` of 2–48 lowercase letters, digits and hyphens (no underscores) that matches its folder's name. For the catalog, use MP4 or WebM video and no AAC sounds, and keep the pack under 50 MB. Importing the same `id` replaces that pack.
 
 `version` is the schema version and must be `1`. IDs are 1–64 characters: lowercase letters, digits, hyphens or underscores, starting with a letter or digit. Unknown JSON keys are ignored.
 
@@ -95,7 +95,7 @@ A light, handheld-menu-style backdrop without an image file. Pearl Console (stri
 | --- | --- |
 | `kind` | `grid`, `stripes`, `dots` or `blocks` |
 | `base` | The background color. Defaults to the theme's `background` |
-| `ink` | The pattern's color. Keep it close to `base` so text stays readable |
+| `ink` | Required: without it the pattern is left out. The pattern's color. Keep it close to `base` so text stays readable |
 | `size` | Size of one step of the pattern, 8–160 dp. Default 28 |
 | `glow` | Optional soft light from the top, usually your accent with some transparency (`#AARRGGBB`) |
 
@@ -179,7 +179,7 @@ Types: OGG, Opus, MP3, WAV, M4A, AAC, FLAC. Prefer OGG/Opus, 15–90 s loop, und
 
 ## System IDs and file names
 
-`atari2600` (2600, atari), `atari7800` (7800), `atarilynx` (lynx), `nes` (fc, famicom), `snes` (sfc, superfamicom), `n64`, `gb` (gameboy), `gbc` (gameboycolor), `gba` (gameboyadvance), `mastersystem` (ms, sms), `megadrive` (md, genesis), `gamegear` (gg), `sega32x` (32x), `segacd` (megacd), `saturn`, `pcengine` (pce, tg16), `pcenginecd` (pcecd, tg16cd), `ngp`, `ngpc`, `wonderswan` (ws), `wonderswancolor` (wsc), `psx` (ps, ps1, playstation), `dreamcast` (dc), `nds` (ds), `psp`, `ps2` (playstation2), `gc` (gamecube), `wii`, `n3ds` (3ds), `psvita` (vita), `wiiu`, `switch` (nsw).
+`atari2600` (2600, atari), `atari7800` (7800), `atarilynx` (lynx), `nes` (fc, famicom), `snes` (sfc, superfamicom), `n64`, `gb` (gameboy), `gbc` (gameboycolor), `gba` (gameboyadvance), `mastersystem` (ms, sms), `megadrive` (md, genesis), `gamegear` (gg), `sega32x` (32x), `segacd` (megacd), `saturn`, `pcengine` (pce, tg16), `pcenginecd` (pcecd, tg16cd), `ngp`, `ngpc`, `wonderswan` (ws), `wonderswancolor` (wsc), `psx` (ps, ps1, playstation), `dreamcast` (dc), `nds` (ds), `psp`, `ps2` (playstation2), `gc` (gamecube), `wii`, `n3ds` (3ds), `psvita` (vita), `wiiu`, `switch` (nsw), `ps3` (playstation3), `xbox`, `xbox360` (x360), `dos` (msdos, dosbox, pc, exodos), `steam` (steamdeck).
 
 ## Layout of a pack
 

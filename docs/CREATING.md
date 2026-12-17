@@ -144,7 +144,7 @@ To edit a hand-made pack in Theme Studio, open its ZIP or drop its folder on the
 ## Sharing your pack
 
 - **Only use art, fonts and sounds you're allowed to share**, and credit their creators in `author` or in a README inside the ZIP. Console names and logos are trademarks of their owners.
-- **Keep it small.** Most themes need well under 50 MB. The app's limit is 1,024 files and 1 GB.
+- **Keep it small.** Most themes need well under 50 MB. The app's limit is 1,024 files and 1 GB; the themes catalog takes up to 50 MB.
 - **Test with a controller.** Move through the home screen, a games list, a game's page and Settings, and check that the focus outline is always easy to see.
 
 ## Troubleshooting
