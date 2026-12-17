@@ -498,11 +498,11 @@ To make a widget that works in both, ask only for `internet`, `system` or `homea
 
 ## Share your plugin in Mirmire's catalog
 
-Mirmire lists the plugins from **[mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins)** under **Settings › Plugins › Available plugins**, where players install them with one press. To add yours, fork that repository, put your plugin's folder in `plugins/`, and open a pull request. Its [README](https://github.com/Mirmire-Launcher/mirmire-plugins#add-your-plugin) has the steps and what a pull request needs.
+Mirmire lists the plugins from **[mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins)** under **Settings › Plugins › Store**, where players install them with one press. To add yours, fork that repository, put your plugin's folder in `plugins/`, and open a pull request. Its [README](https://github.com/Mirmire-Launcher/mirmire-plugins#add-your-plugin) has the steps and what a pull request needs.
 
 ## Install a plugin
 
-- **Settings › Plugins › Available plugins**: pick one from the catalog and press **Install**, or
+- **Settings › Plugins › Store**: pick one from the catalog and press **Install**, or
 - **Settings › Plugins › Add a plugin** for a ZIP, or
 - on the Home page, **Edit › Add widget › Plugins › Import a plugin ZIP**.
 

@@ -26,23 +26,23 @@ The guided setup walks through everything in about two minutes. **Next** moves o
 1. **Your controller:** Xbox, PlayStation or Nintendo labels, and whether A/B are swapped. **Map buttons** shows your controller and lets you change any button (see [Controls](#controls)).
 2. **Make it yours:** a theme and an accent color.
 3. **Your layout:** how consoles and games are shown, and whether to start in Big Picture. Turning Big Picture on here only saves the choice: it opens when setup finishes.
-4. **This device:** make Mirmire the home screen, and give it what it needs from Android: **Notifications**, **All files access**, **Install apps**, **Display over other apps** and **Unrestricted battery use**. Each says what it's for, all are optional, and Android opens its own page for each (press Back to return). A row says **Done** once it's allowed. If Mirmire is greyed out under **Display over other apps** ("Restricted setting", on a copy installed from an APK on Android 13 or later), the step shows how to lift it: open Mirmire's app info, tap ⋮, choose **Allow restricted settings**, then tap **Allow** again. Do this only for a copy from the [official releases](https://github.com/Mirmire-Launcher/mirmire/releases); it also covers Accessibility for [Pixel Pal's shortcut](#ai).
-5. **Local game folder:** a folder on this device for the games you play. Emulators can't open games straight from a NAS or server, so Mirmire copies a game from your network library here when you play it. Games already on this device stay where they are.
-6. **Connect your library:** your network storage or a device folder. If ES-DE, RetroArch or LaunchBox already downloaded artwork on this device, **Found on this device** lists it: Mirmire uses that artwork and game info straight away, without copying or changing it. If ES-DE plays games from a folder here, **Add this ROM folder** adds it in one tap. Saves, states, settings and BIOS files from RetroArch can come too (see [Bring over from RetroArch](#bring-over-from-retroarch)). Set up before? Once a network library is connected, **Restore a backup** (under **Set up before?**) brings back your settings, emulator choices, favorites and themes from this device or another; then **Finish later**, as the rest is done.
-7. **Other frontends** (optional): bring over favorites, play time, collections and artwork from Pegasus or LaunchBox (see [Bring over from Pegasus or LaunchBox](#bring-over-from-pegasus-or-launchbox)).
-8. **Save files:** where saves sync on your storage, or [Syncthing](#syncthing) to sync them straight between your devices.
-9. **Artwork:** where box art comes from.
-10. **Emulators:** which app plays each console.
-11. **Stream from your PC** (only when Moonlight, Artemis or Steam Link is installed): turn on **Add Moonlight games** or **Add Steam Link** to set up the ones you use (see [Game streaming](#game-streaming-moonlight-and-steam-link)).
-12. **RetroArch setup:** cores and recommended settings. **Check BIOS files** opens the [BIOS page](#bios-files); Back returns to setup.
-13. **Performance modes** (optional): a one-time setup, also used for stick lights on Retroid and AYN handhelds.
-14. **Trophies:** your RetroAchievements account (optional).
-15. **AI helper** (optional): Pixel Pal's hints and chat (see [AI](#ai)).
-16. **Home Assistant** (optional): turn on **I use Home Assistant** to connect it (see [Home Assistant](#home-assistant)).
-17. **Plugins** (optional): turn plugins on or off, or add one from a ZIP (see [Plugins](#plugins)).
-18. **3D Big Picture** (optional): install Mirmire Cartouche, open or remove it, and turn on **Use as Big Picture** to make it your Big Picture (see [Big Picture in 3D](#big-picture-in-3d-mirmire-cartouche)). Skip it and Big Picture stays Mirmire's own.
-19. **Artwork & info:** where box art and descriptions come from.
-20. **Who's playing?** Your name, color, avatar and an optional PIN; **Set up parental controls** for a parent PIN and children's profiles; and anyone else who plays.
+4. **Who's playing?** Your name, color, avatar and an optional PIN; **Set up parental controls** for a parent PIN and children's profiles; and anyone else who plays.
+5. **This device:** make Mirmire the home screen, and give it what it needs from Android: **Notifications**, **All files access**, **Install apps**, **Display over other apps** and **Unrestricted battery use**. Each says what it's for, all are optional, and Android opens its own page for each (press Back to return). A row says **Done** once it's allowed. If Mirmire is greyed out under **Display over other apps** ("Restricted setting", on a copy installed from an APK on Android 13 or later), the step shows how to lift it: open Mirmire's app info, tap ⋮, choose **Allow restricted settings**, then tap **Allow** again. Do this only for a copy from the [official releases](https://github.com/Mirmire-Launcher/mirmire/releases); it also covers Accessibility for [Pixel Pal's shortcut](#ai).
+6. **Local game folder:** a folder on this device for the games you play. Emulators can't open games straight from a NAS or server, so Mirmire copies a game from your network library here when you play it. Games already on this device stay where they are.
+7. **Connect your library:** your network storage or a device folder. If ES-DE, RetroArch or LaunchBox already downloaded artwork on this device, **Found on this device** lists it: Mirmire uses that artwork and game info straight away, without copying or changing it. If ES-DE plays games from a folder here, **Add this ROM folder** adds it in one tap. Saves, states, settings and BIOS files from RetroArch can come too (see [Bring over from RetroArch](#bring-over-from-retroarch)). Set up before? Once a network library is connected, **Restore a backup** (under **Set up before?**) brings back your settings, emulator choices, favorites, play history, players and themes from this device or another; then **Finish later**, as the rest is done.
+8. **Other frontends** (optional): bring over favorites, play time, collections and artwork from Pegasus or LaunchBox (see [Bring over from Pegasus or LaunchBox](#bring-over-from-pegasus-or-launchbox)).
+9. **Artwork:** a folder on your storage for box art, screenshots, videos and game info, next to your games.
+10. **Artwork sources:** where box art, screenshots and descriptions come from.
+11. **Save files:** where saves sync on your storage, or [Syncthing](#syncthing) to sync them straight between your devices.
+12. **Emulators:** which app plays each console.
+13. **RetroArch setup:** cores and recommended settings. **Check BIOS files** opens the [BIOS page](#bios-files); Back returns to setup.
+14. **Performance modes** (optional): a one-time setup, also used for stick lights on Retroid and AYN handhelds.
+15. **Stream from your PC** (only when Moonlight, Artemis or Steam Link is installed): turn on **Add Moonlight games** or **Add Steam Link** to set up the ones you use (see [Game streaming](#game-streaming-moonlight-and-steam-link)).
+16. **Trophies:** your RetroAchievements account (optional).
+17. **AI helper** (optional): Pixel Pal's hints and chat (see [AI](#ai)).
+18. **Home Assistant** (optional): turn on **I use Home Assistant** to connect it (see [Home Assistant](#home-assistant)).
+19. **Plugins** (optional): turn plugins on or off, or add one from a ZIP (see [Plugins](#plugins)).
+20. **3D Big Picture** (optional): install Mirmire Cartouche, open or remove it, and turn on **Use as Big Picture** to make it your Big Picture (see [Big Picture in 3D](#big-picture-in-3d-mirmire-cartouche)). Skip it and Big Picture stays Mirmire's own.
 
 ![Who's playing? in setup: your name, color and avatar](../screenshots/74-setup-players.jpg)
 
@@ -58,7 +58,7 @@ Open **Settings › Library › Add library**. Mirmire looks for servers on your
 | rclone | Google Drive, Dropbox, OneDrive and other rclone remotes | A PC/NAS running `rclone serve webdav` (see [rclone](#rclone-google-drive-dropbox-onedrive)) |
 | FTP | Older NAS and routers | Server address, username, password |
 | RomM | A [RomM](https://romm.app) server you already run | RomM's web address, then pair the device in RomM, or sign in with your RomM username and password (see [RomM](#romm)) |
-| Device folder | Games already on the device or SD card | Pick the folder |
+| This device | Games already on the device or SD card | Pick the folder |
 
 **Sign in, then pick the folder.** For network storage, enter the address and your username and password, then choose **Connect & browse**. Mirmire signs in and shows the folders on the server (for SMB, first the shares on your NAS, so you don't need to know the share name): open a folder to look inside, choose **Up one level** to go back, and choose **Use this folder** on the folder that holds your console folders. Console folders it recognises are marked, so you can see when you've found the right place. You can still type the path yourself under **Or type the path (optional)**. **Test** checks the folder and lists the consoles it found.
 
@@ -122,7 +122,7 @@ If you run [RomM](https://romm.app), Mirmire can use it as a library directly. Y
 
 1. Open **Settings › Library › Add library** and choose **RomM**.
 2. Enter the address you open RomM at in a browser, for example `192.168.1.20` or `https://romm.example.com`. Add the port if it isn't 80 or 443, and turn on **Use HTTPS** if RomM is served over HTTPS. Pasting the full address with `https://` works too, and so does a sub-path such as `nas.local/romm`.
-3. Sign in. The easiest way is **Pair with RomM**: Mirmire shows a code and an address (`<your RomM address>/pair/device`). Open that address on your phone or computer, in a browser that's signed in to RomM, enter the code and choose **Approve**. Mirmire signs in by itself within a few seconds, and no password is typed or stored on the device. RomM then lists the device under your devices, where you can remove it later. The code lasts 10 minutes.
+3. Sign in. The easiest way is **Pair with RomM**: Mirmire shows an address and a code. Open that address on your phone or computer, in a browser that's signed in to RomM. RomM shows the same code: if it matches, choose **Approve**. Mirmire signs in by itself within a few seconds, and no password is typed or stored on the device. RomM then lists the device under your devices, where you can remove it later. The code lasts 10 minutes.
    - **On a phone, scan RomM's QR code:** in RomM, open **Profile › Client API tokens**, create a token (read access to ROMs, platforms and assets, plus write access to assets for save sync) and choose **Pair**. RomM shows a QR code. In Mirmire, choose **Scan RomM's QR code** and point the camera at it. Mirmire fills in the server's address and signs in by itself, so you can skip step 2. Allow camera access the first time. This button only shows on devices with a camera.
    - **Or use a pairing code from RomM:** in RomM, open **Profile › Client API tokens**, create a token and choose **Pair** as above. Type the code it shows into **Or a pairing code from RomM** and choose **Use code**. These codes last a minute.
    - **Or sign in** with your RomM username and password, or leave the username empty and paste an API token into the password field.
@@ -143,9 +143,9 @@ Games you stream from your PC can sit in Mirmire next to everything else, under 
 
 ![Game streaming](../screenshots/70-streaming.jpg)
 
-1. Open **Settings › Library › Game streaming** and choose **Add a streamed game**.
+1. Open **Settings › Library › Game streaming** and choose **Add streamed game**.
 2. Enter the **PC name** as Moonlight lists it and the game's name, like `Desktop` or `Hades`. Add the **PC address** and press **Look up** to check the PC answers, or **Paste a Moonlight shortcut** instead.
-3. For Steam Link, choose **Add Steam Link**. It opens Steam Link, where you pick the game.
+3. For Steam Link, choose **Add Steam Link**. Playing it opens Steam Link, where you pick the game.
 
 When Mirmire is your home app, Moonlight's **Create shortcut** on a PC or a game adds it to Mirmire too.
 
@@ -165,7 +165,7 @@ Press Play and the game opens straight in Moonlight. If a streamed game is also 
 
 Open a game for its details. **Download & play** downloads it to the device, then starts it. Games already on the device just say **Play**. **Offload** removes a game from the device: its saves and states sync to your storage first, and copies that are safely there are removed too. Artwork and play time stay, and downloading it again brings everything back. From the details page you can also:
 
-- favorite (**X**) and pin (**Y**); pinned games are never removed to free space;
+- favorite (**X**) and **Keep on device** (**Y**); games kept on the device are never removed to free space;
 - put it on [your list](#your-list-and-the-quick-menu): **Want to play**, **Playing** or **Completed**;
 - refresh the game's information;
 - pick a different emulator for just this game;
@@ -200,13 +200,13 @@ With a second screen in use, the Home tab leaves the main screen; choose **Home 
 
 ### Plugins
 
-**Settings › Plugins** has two pages: **Your plugins** and **Available plugins**. Both list plugins under what each is: **Big Picture** first, then the widgets by category (such as Home server, Play stats or Emulators), and **Other widgets** last.
+**Settings › Plugins** has two pages: **Your plugins** and **Store**. Both list plugins under what each is: **Big Picture** first, then the widgets by category (such as Home server, Play stats or Emulators), and **Other widgets** last.
 
 - **Your plugins:** each one shows who made it (or **Comes with Mirmire**) and what it can do, with a switch to turn it on or off. A plugin that's off stays installed but isn't offered or run; its widget on Home says it's turned off until you turn it back on. **Add a plugin** installs one from a ZIP. **Remove** deletes a plugin you added, and its widgets with it; plugins that come with Mirmire, such as Pixel Pal, can only be turned off.
-- **Available plugins** is the [plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html): every plugin you don't have yet, and newer versions of the ones you do. **Install** shows what the plugin can do before it installs (**Plugins can't read your files, saves or settings, or anything not listed here**). A plugin that needs a newer Mirmire says so.
-- **Update all** installs every update. Updates that ask for nothing new install right away; one that asks for more than before waits for you to say yes.
+- **Store** is the [plugin catalog](https://mirmire-launcher.github.io/mirmire/catalog.html): every plugin you don't have yet. A newer version of one you have shows an **Update** button on its row in **Your plugins**. **Install** shows what the plugin can do before it installs (**Plugins can't read your files, saves or settings, or anything not listed here**). A plugin that needs a newer Mirmire says so.
+- **Update all** (on **Your plugins**) installs every update. Updates that ask for nothing new install right away; one that asks for more than before waits for you to say yes.
 - **Your own servers:** plugins such as RomM, Ad blocker, Home Assistant, Jellyfin, Plex, NAS, Tailscale, OpenWrt, Uptime Kuma, Proxmox and Sonarr & Radarr show a server on your network. A plugin that uses the RomM library or the Home Assistant you set up in Mirmire needs no sign-in of its own: Mirmire signs in for it, and the plugin never sees your password or token.
-- **Make your own:** **Theme Studio** opens the browser tool for making one, and **Share your plugin** explains how to add it to the catalog. See [Make plugins](PLUGINS.md).
+- **Make your own** (on the **Store**): **Theme Studio** opens the browser tool for making one, and **Share your plugin** explains how to add it to the catalog. See [Make plugins](PLUGINS.md).
 
 The same page is a step in setup.
 
@@ -224,7 +224,7 @@ Big Picture opens with Mirmire's mark rising out of a ring of light, over a chim
 
 In **Mirmire Zen**:
 
-- **The main menu** is a row of large cards: **Widgets** (your Home page, when it's on), **Continue** (your last game), **Consoles**, **All games**, **Recent**, **Favorites**, **Apps**, **Settings** and **Exit Big Picture**.
+- **The main menu** is a row of large cards: **Continue** (your last game), **Consoles**, **All games**, **Recent**, **Favorites**, **Apps** and **Widgets** (your Home page, when it's on). **Settings** and **Exit** are in the bottom bar.
 - **Consoles, games and apps** open as a row of tiles: just the icon or cover, with its name underneath. The selected one sits in the middle.
 - **The Android status and navigation bars are hidden,** dialogs included, and again when you come back from a game. Swipe in from the edge to see them for a moment. Retroid handhelds keep their three-button bar on screen whatever an app asks; there Mirmire hides the status bar and keeps everything above the buttons. To hide them too, switch the Retroid to gesture navigation in its own settings.
 - **The bottom bar** shows the Mirmire logo and name, the buttons you can press, your RetroAchievements points (plus unlocks this week and your streak, when you have them), the time and battery, and **Settings** and **Exit** buttons. Press down to reach it.
@@ -236,7 +236,7 @@ In **Mirmire Zen**:
 | B | Back |
 | X | Favorite the selected game |
 | Y | Open the selected game's page |
-| L1 / R1 | Jump 10 games at a time |
+| L1 / R1 | Jump to the previous or next letter (10 at a time in Recent, Consoles and Apps) |
 | Start | Settings |
 
 
@@ -250,7 +250,7 @@ In **Mirmire Zen**:
 
 Anyone can make a Big Picture of their own as a plugin, and you can use it in place of Mirmire's.
 
-- **Install one** from **Settings › Plugins › Available plugins**, where Big Pictures are under the **Big Picture** heading (the first are **Game Wall**, a wall of covers; **Crossbar**, a bar of consoles crossed by a column of games over a moving wave; **Ledger**, plain rows of text; **Timeline**, your games in the order they came out; and **Shelves**, a room of wooden shelves with each console turning on its own stand and your games in their boxes, which you take down and open), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
+- **Install one** from **Settings › Plugins › Store**, where Big Pictures are under the **Big Picture** heading (the first are **Game Wall**, a wall of covers; **Crossbar**, a bar of consoles crossed by a column of games over a moving wave; **Ledger**, plain rows of text; **Timeline**, your games in the order they came out; and **Shelves**, a room of wooden shelves with each console turning on its own stand and your games in their boxes, which you take down and open), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
 - **Use it:** pick its name in **Settings › Layout › Big Picture style**, and turn on **Big Picture**.
 - **Its buttons are its own,** so look for its hints on screen. Two always belong to Mirmire: **Start** opens Mirmire's menu, with the volume, **All settings**, **Use Mirmire's Big Picture** (back to Mirmire's own style) and **Exit Big Picture**; and **L3** opens the quick menu. By touch, a **Menu** button appears in the top right corner when you touch the screen, and opens the same menu. Pressing B (or Back) three times quickly opens it too, whatever the plugin does.
 - **Sounds and music:** a plugin can bring its own menu sounds and background music. Where it doesn't, you hear your theme's. Either way, **Menu sounds** and **Background music** in Quick settings turn them on and off.
@@ -269,10 +269,10 @@ An app isn't sandboxed the way a plugin is, so only share with apps you trust. M
 
 [Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche) is a separate, free and open-source app built on [Cartouche](https://github.com/Hakimba/cartouche) by Hakimba. It turns Big Picture into a 3D home: your consoles as 3D models, your games as their discs, cartridges and UMDs with Mirmire's box art as their labels.
 
-- **Install it** from **Settings › Plugins › Mirmire Cartouche › Install**, or the **3D Big Picture** step in setup (about 225 MB; Android asks once whether Mirmire may install apps). Updates come from the same button, and **Remove** uninstalls it.
-- **Use it as Big Picture:** **Settings › Layout › Big Picture style › Cartouche 3D**, the **Use as Big Picture** switch in Settings › Plugins, or the same switch in setup's **3D Big Picture** step. **Big Picture style** shows once Mirmire Cartouche is installed. Turning it on in setup or Settings doesn't jump into Mirmire Cartouche: it opens once you're back on the home. From then on Big Picture's ⛶ button, docking and starting in Big Picture all open it.
+- **Install it** from **Settings › Plugins › Store › Mirmire Cartouche › Install**, or the **3D Big Picture** step in setup (about 225 MB; Android asks once whether Mirmire may install apps). Once installed it's under **Your plugins**, with **Open** and **Remove**.
+- **Use it as Big Picture:** **Settings › Layout › Big Picture style › Cartouche 3D**, the **Use as Big Picture** switch in Settings › Plugins, or the same switch in setup's **3D Big Picture** step. **Cartouche 3D** shows in **Big Picture style** once Mirmire Cartouche is installed. Turning it on in setup or Settings doesn't jump into Mirmire Cartouche: it opens once you're back on the home. From then on Big Picture's ⛶ button, docking and starting in Big Picture all open it.
 - **Its home** has the same cards as Big Picture: **Widgets**, **Continue**, **Consoles**, **All games**, **Recent**, **Favorites**, **Apps**, **Settings** and **Exit Big Picture**. Swipe or use left and right to move, tap or press A to open, and drag the model in the middle to turn it.
-- **Consoles** opens the 3D shelves. **Continue** and the games on the shelves play through Mirmire, with its emulators, downloads, saves and achievements, and come back to the shelves when you quit. **Widgets**, **Recent**, **Favorites**, **Apps** and **Settings** open in Mirmire, and their **Back** returns to the 3D home.
+- **Consoles** opens the 3D shelves. **Continue** and the games on the shelves play through Mirmire, with its emulators, downloads, saves and achievements, and come back to the shelves when you quit. **Widgets**, **All games**, **Recent**, **Favorites**, **Apps** and **Settings** open in Mirmire, and their **Back** returns to the 3D home.
 - **Back** from the shelves returns to the 3D home. On the home, Back moves to **Exit Big Picture** first, so a stray swipe never leaves.
 - **Exit Big Picture** goes back to Mirmire, turns Big Picture off and closes Mirmire Cartouche, so it doesn't linger in recent apps.
 - **Labels** come from Mirmire's artwork. A game with no art in Mirmire shows a plain label: scrape its artwork and open Mirmire Cartouche again.
@@ -332,7 +332,7 @@ Have a spare phone, tablet or Android TV box? Put Mirmire on it too and it can b
 2. On the other device, open Mirmire and choose **Be a second screen** in the same place. It lists the handhelds it finds on the network; pick yours. If none shows up (some networks keep devices from seeing each other), type the handheld's address instead.
 3. The other device shows a four-digit code, and the handheld asks whether to allow it, with the same code. Choose **Allow**. It's remembered, so next time it connects without asking.
 
-From then on it shows **Game details** or **Home page widgets** (as that device's own **Second screen shows** setting says) for what's selected on the handheld, in the handheld's theme and look. If it doesn't have the handheld's theme, it gets a copy. Artwork kept on the handheld or a NAS comes through the handheld. **Play** there starts the game on the handheld, and **Details** opens it there. It keeps its screen on, reconnects by itself if Wi-Fi drops, and goes back to its own Mirmire when you close Mirmire on the handheld. Manuals and maps open only on the handheld. **Forget paired devices** in the same settings makes them ask again.
+From then on it shows **Game details** for what's selected on the handheld, in the handheld's theme and look. If it doesn't have the handheld's theme, it gets a copy. Artwork kept on the handheld or a NAS comes through the handheld. **Play** there starts the game on the handheld, and **Details** opens it there. It keeps its screen on, reconnects by itself if Wi-Fi drops, and goes back to its own Mirmire when you close Mirmire on the handheld. Manuals and maps open only on the handheld. **Forget paired devices** in the same settings makes them ask again.
 
 **Themes** can dress the second screen too: its own wallpaper, what goes behind a game's details (the game's art, the console's backdrop, or just the wallpaper), how dark it is, and whether the clock shows when nothing is selected. Theme Studio has a dual-screen preview for this.
 
@@ -483,13 +483,14 @@ More and more games are rebuilt as Android apps of their own (recompilations, de
 
 ![A game's page offering its native port](../screenshots/76-native-ports.jpg)
 
-- **Play native** starts the game with the port, through the same boot sequence, performance mode, refresh rate and second screen as an emulator. A port that isn't installed shows **Get native port** instead: Mirmire downloads it from the port's GitHub release and Android asks you to confirm, as with emulators. Mirmire checks first that the port suits your device's processor and Android version.
-- **Your copy.** The first time, Mirmire can put a copy of your game where the port looks for it: in **Download/Mirmire/Ports** for a port that asks you to pick the file (pick it there when the port asks), or straight into the port's own folder (this needs **All files access**). A zipped game is unzipped. When the port wants a particular release, the page says which, and whether your copy is that release: Mirmire knows the right release of many ports by its checksum, and others by name.
+- **Play native** starts the game with the port, through the same boot sequence, performance mode, refresh rate and second screen as an emulator. A port that isn't installed shows **Get native port** instead: Mirmire downloads it from the port's GitHub release and Android asks you to confirm, as with emulators. Mirmire checks first that the port suits your device's processor and Android version. When more than one port plays the game, **Get native port** asks **Which port?**: each is listed with the releases it takes, the best for your copy first, and one that can't take your copy last.
+- **Your copy.** The first time, Mirmire can put a copy of your game where the port looks for it: for a port that asks you to pick the file, Mirmire shows where your game already is, or puts a copy in **Download/Mirmire/Ports** (in the port's file picker, open the menu ☰, choose this device and follow that path); or it puts it straight into the port's own folder (this needs **All files access**). A zipped game is unzipped. When the port wants a particular release, the page says which, and whether your copy is that release: Mirmire knows the right release of many ports by its checksum, and others by the region in your file's name, such as (USA). It says when your copy is one the port won't take, for example another region, or a 3DS game that's still encrypted.
+- **Set up from a computer.** A few ports need a step on a computer first. Before the first play, Mirmire shows the steps and where your game file is. For some of them, [Mirmire Dock](#mirmire-dock) does it for you: choose the game in Dock and **Set up** the port, and Dock builds what the port needs from your copy and sends it to the device. Mirmire then says where it put the files and what to choose in the port.
 - **After the first play**, Play on that game uses the port from then on, and **Play with emulator** sits beside it. **Settings › Emulators › Native ports › After you play a game with its port** can instead ask each time, or keep the emulator. The emulator button on the game's page switches back at any time: **Default emulator**, any emulator, or **Native:** a port.
 - **Updates** for ports you have show with the emulator updates in Settings › Emulators.
 - **Texture packs.** For ports that take them, **More › Texture packs for** *the port* lists packs players have shared (on Thunderstore), with each one's size. **Get** downloads one and puts it where the port takes it: in **Download/Mirmire/Packs** for a port that imports packs itself (then import it there), or straight into the port's own folder (this needs **All files access**). Big packs run to several GB, so Mirmire warns on mobile data, and a download carries on if you leave the page. **Find more** opens the full list.
 
-Turn the whole feature off with **Offer native ports** in the same place. The list of ports comes from the [DroidRecomp](https://github.com/MooPuu/droid-recomp) and [Recompa](https://recompa.app/) catalogs and is refreshed daily. Before installing a port, Mirmire checks the download against the catalog's checksum and the developer's signature. The **Native ports** plugin browses the list, with the ports for your games first.
+Turn the whole feature off with **Offer native ports** in the same place. The list of ports comes from the [DroidRecomp](https://github.com/MooPuu/droid-recomp) and [Recompa](https://recompa.app/) catalogs and is refreshed daily, with each port's newest release from GitHub. Before installing a port, Mirmire checks the download against the catalog's checksum and the developer's signature. The **Native ports** plugin browses the list, with the ports for your games first.
 
 ### Texture packs
 
@@ -618,7 +619,7 @@ Widget plugins can show the same readings, such as **Vitals** from the [plugin c
 
 ## Device report
 
-**Settings › Device** starts with a **Device report**: the device's name and maker, Android version, chip (SoC), memory, graphics, screen and its performance tier. Under it, **Recommended settings** lists the RetroArch settings that suit this device, each with the reason, and **Apply** sets them all. They're worked out from the chip, memory and screen. With a Gemini key in [Settings › AI](#ai), **Refresh from the web** asks Gemini (with Google Search) for advice on this device and shows its sources; **Use built-in** goes back to Mirmire's own. **Open RetroArch settings** goes to [Emulators and RetroArch](#emulators-and-retroarch).
+**Settings › Device** starts with a **Device report**: the device's name and maker, Android version, chip (SoC), memory, graphics, screen and its performance tier. Under it, **Recommended settings** lists the RetroArch settings that suit this device, each with the reason, and **Apply** sets them all. They're worked out from the chip, memory and screen. With a Gemini key in [Settings › AI](#ai), **Refresh from web** asks Gemini (with Google Search) for advice on this device and shows its sources (without a key, **Set up Gemini** opens Settings › AI); **Use built-in** goes back to Mirmire's own. **Open RetroArch settings** goes to [Emulators and RetroArch](#emulators-and-retroarch).
 
 ## Library cleanup
 
@@ -690,7 +691,7 @@ Uploads in the background, such as when the screen turns off, never ask: they ke
 
 ### Syncthing
 
-If you already use [Syncthing](https://syncthing.net) (Syncthing-Fork, BasicSync or the original app), your saves can sync through it, straight between your devices with no NAS. Open **Settings › Sync & backup › Syncthing**, turn on **Sync saves through Syncthing** and choose the **Syncthing folder** your saves should go to. Paste Syncthing's API key, found in its settings, to pick from its shared folders and see whether the folder is up to date. Without a key, you can pick the folder yourself.
+If you already use [Syncthing](https://syncthing.net) (Syncthing-Fork, BasicSync or the original app), your saves can sync through it, straight between your devices with no NAS. Open **Settings › Sync & backup**, turn on **Sync saves with your remote storage**, then under **Syncthing** turn on **Sync saves through Syncthing** and choose the **Syncthing folder** your saves should go to. Paste Syncthing's API key, found in its settings, to pick from its shared folders and see whether the folder is up to date. Without a key, you can pick the folder yourself.
 
 ![Syncthing](../screenshots/71-syncthing.jpg)
 
@@ -722,7 +723,8 @@ When another of your devices played a game more recently, the home screen offers
 - copy your saves and screenshots, sync saves and BIOS files, and choose which save to keep when two differ;
 - change some of Mirmire's and RetroArch's settings;
 - see how busy the handheld is, clear caches and close apps;
-- back up the handheld's settings.
+- back up the handheld's settings;
+- build a native port that needs a computer, such as A Link Between Screens, from your own copy, and send it with the game to the handheld (Mirmire 1.6.17 or later).
 
 Anything that replaces what's on the handheld asks there first: restoring a backup, and installing a newer Mirmire or an emulator from EmuHub, which Android asks you to confirm with **Update**. The computer is listed under **Settings › Sync & backup › Continue on another device** as a computer with Mirmire Dock; **Forget** unpairs it.
 
@@ -742,7 +744,7 @@ Anything that replaces what's on the handheld asks there first: restoring a back
 ![Backups](../screenshots/52-backups.jpg)
 
 - **Back up automatically:** once a day; the newest 10 backups of each device are kept.
-- **Restore a backup:** from this device or any other. Play history, players and collections are added to what the device has, never swapped for it. When it finishes, Mirmire lists what to enter again, because those are never in a backup: library passwords, the RetroAchievements and ScreenScraper sign-ins, AI keys, the Home Assistant token, players' PINs and plugin sign-ins. Setup shows the same list under **Restore a backup**.
+- **Restore a backup:** from this device or any other. Play history, players and collections are added to what the device has, never swapped for it. When it finishes, Mirmire lists what to enter again, because those are never in a backup: library passwords, the RetroAchievements and ScreenScraper sign-ins, AI keys, the Syncthing API key, the Home Assistant token, the Discord webhook, the parent PIN and players' PINs, and plugin sign-ins. Setup shows the same list under **Restore a backup**.
 - **Games that aren't listed yet:** on a new device, or while a library still waits for its password, favorites, history and choices for those games are kept and put back after the next library scan.
 - **Older versions:** a device on an older Mirmire restores the parts it knows and ignores the rest, so update both devices for a full restore.
 - **Include RetroArch's own settings** (on by default): also backs up `retroarch.cfg` and the core options, overrides and remaps in RetroArch's config folder. Anything tied to one device is left out: folder paths, video and audio drivers, controller button numbers and screen size. RetroArch's sign-in isn't included either. Restoring merges these into the device's own RetroArch setup. Settings sync doesn't change RetroArch's files; they only come back when you restore a backup.
@@ -787,7 +789,7 @@ RetroAchievements uses one account for every player.
 - **Allowed** and blocked games override the rating, and **Set a game's age rating** fixes a rating that's missing or wrong.
 - **Play time:** no limit, the same limit every day, or different limits on some days. Mirmire warns before time runs out, and a game that's already running is never closed.
 
-A game the child can't play is hidden. If they reach it anyway, Mirmire explains why and a parent can allow it, or add time **Just for today**, with the PIN.
+A game the child can't play is hidden. If they reach it anyway, Mirmire explains why. A parent can press **Ask a grown-up**, enter the PIN, and allow the game or add 15, 30 or 60 more minutes today.
 
 ## Home Assistant
 
@@ -849,7 +851,7 @@ This is Mirmire's widget for your phone's own home screen (for widgets inside Mi
 
 ## Updates
 
-**Settings › System › App updates** shows your version and checks this repository for a newer one. When there is one, press **Download**, then **Install**. The first time, Android asks you to allow Mirmire to install apps. Turn on **Check automatically** to check once a day; nothing downloads until you choose to.
+**Settings › System › App updates** shows your version and checks this repository for a newer one. When there is one, press **Download**, then **Install**. The first time, Android asks you to allow Mirmire to install apps. **Check automatically** (on by default) checks once a day; nothing downloads until you choose to.
 
 ## Android settings
 
