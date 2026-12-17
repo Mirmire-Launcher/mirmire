@@ -6,7 +6,7 @@ Everything Mirmire does, grouped the same way as its Settings.
 **Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
 **Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [Cheats](#cheats) · [Save states](#save-states) · [Your screenshots](#your-screenshots) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
-**Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Backups](#backups)  
+**Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Mirmire Dock](#mirmire-dock) · [Backups](#backups)  
 **Make it yours:** [Themes and layout](#themes-and-layout) · [Profiles](#profiles) · [Parental controls](#parental-controls) · [Home Assistant](#home-assistant) · [Stick lights](#stick-lights) · [Home screen widget](#home-screen-widget)  
 **Help:** [Updates](#updates) · [Android settings](#android-settings) · [Troubleshooting](#troubleshooting)
 
@@ -709,6 +709,24 @@ When another of your devices played a game more recently, the home screen offers
 **Upload when the screen turns off** (on by default): press power in the middle of a game and its saves and save states upload a few seconds later, and your other devices are told what you were playing so they offer **Continue**. RetroArch writes in-game saves when it pauses. To pick up at the exact moment, save a state first with the hotkey + R1.
 
 **Play together:** with a paired device on the same Wi-Fi, a downloaded game's page shows **Play together**. The other device gets an invite. When it's accepted, the game starts on your device and RetroArch begins hosting by itself. The other device opens the same game with your address filled in; there, open RetroArch's menu (hotkey + X) and choose **Netplay › Connect to Netplay Host**. RetroArch doesn't let other apps make it join a game, so that last step stays manual. Both devices need the same game from the same library.
+
+## Mirmire Dock
+
+[Mirmire Dock](https://github.com/Mirmire-Launcher/mirmire-dock) is Mirmire's companion for macOS, Windows and Linux, free and in beta. It shows your library on your computer and looks after your handhelds from there. It needs Mirmire 1.6.15 or later on the handheld; with 1.6.13 or 1.6.14 it pairs but can do less.
+
+![Mirmire Dock's library on a computer](../screenshots/120-dock-library.jpg)
+
+**Pairing:** keep Mirmire open on the handheld, on the same Wi-Fi as the computer. In Dock, choose **Pair a Device…** and pick the handheld. Mirmire asks **Pair with** the computer, shows a six-digit code and lists what Dock will be able to do there. Accept only if Dock shows the same code. Dock can then, while Mirmire is open:
+
+- see your games, copy more onto the handheld, and remove the ones it copied;
+- copy your saves and screenshots, sync saves and BIOS files, and choose which save to keep when two differ;
+- change some of Mirmire's and RetroArch's settings;
+- see how busy the handheld is, clear caches and close apps;
+- back up the handheld's settings.
+
+Anything that replaces what's on the handheld asks there first: restoring a backup, and installing a newer Mirmire or an emulator from EmuHub, which Android asks you to confirm with **Update**. The computer is listed under **Settings › Sync & backup › Continue on another device** as a computer with Mirmire Dock; **Forget** unpairs it.
+
+**A new handheld:** in Dock, **Pair a Device…** › **Set Up a New Device…** shows a code to scan for Mirmire's download, or installs Mirmire over a USB cable, with USB debugging turned on in Android's developer options.
 
 ## Backups
 

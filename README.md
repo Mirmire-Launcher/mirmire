@@ -20,6 +20,8 @@
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html"><b>🧩 Plugins</b></a>
   &nbsp;·&nbsp;
   <a href="https://mirmire-launcher.github.io/mirmire/theme-maker/"><b>🎨 Theme Studio</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Mirmire-Launcher/mirmire-dock"><b>🖥️ Mirmire Dock</b></a>
 </p>
 
 <p align="center"><img src="screenshots/01-consoles.jpg" alt="Mirmire's consoles: Atari 2600 selected, with its games and a strip of 25 consoles" width="900"></p>
@@ -31,6 +33,8 @@
 </p>
 
 Most launchers expect your games on the device and leave the emulators, saves and BIOS files to you. Mirmire is built around a library that lives on your own storage, and takes care of the rest: it downloads a game when you press Play, sets up the emulator, syncs your saves and frees the space again later.
+
+> **New: [Mirmire Dock](#️-mirmire-dock-your-library-on-your-computer)**, Mirmire's companion for macOS, Windows and Linux, is in beta. Choose what goes on each handheld, sync its saves and change its settings from your desk. [Download it](https://github.com/Mirmire-Launcher/mirmire-dock/releases).
 
 ## At a glance
 
@@ -295,6 +299,27 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 | **Connecting a screen** | **Widgets on the second screen** |
 | ![Mirmire asking what a connected screen is: TV, TV as main, or Second screen](screenshots/78-screen-question.jpg) | ![Widgets on the second screen](screenshots/59-second-screen-widgets.jpg) |
 
+## 🖥️ Mirmire Dock: your library on your computer
+
+**[Mirmire Dock](https://github.com/Mirmire-Launcher/mirmire-dock)** is Mirmire's companion for macOS, Windows and Linux, free and in beta. Point it at the same game folders, on your computer or a server, and pair a handheld over Wi-Fi with a six-digit code. Then, from your desk:
+
+- **Choose what goes on each handheld:** switch on the consoles and collections it should have and press Sync. Dock asks before anything is removed.
+- **Saves and BIOS files:** back up a device's saves, sync saves and BIOS files with your storage, and choose which save to keep when two differ.
+- **Settings and backups:** change Mirmire's settings, its emulators' and RetroArch's, and back up a device's setup to put it on another.
+- **Updates:** update Mirmire, and the emulators on a device from EmuHub. The device asks before anything is installed.
+- **A new device:** scan a code to get Mirmire on it, or install it over a USB cable.
+- **Live from the handheld:** its processor, memory, storage, temperature and battery, with ways to free up space.
+
+It needs Mirmire 1.6.15 or later on the handheld. On the handheld, a paired computer is listed in **Settings › Sync & backup › Continue on another device**, where it can be forgotten. [More in the guide](docs/GUIDE.md#mirmire-dock).
+
+![Mirmire Dock's library: the best-rated games with their art, each tagged with the handhelds it is on](screenshots/120-dock-library.jpg)
+
+| A handheld at a glance | Live from the handheld |
+|---|---|
+| ![A Retroid Pocket 5's page in Dock: its photo, battery, hardware and what fills its storage](screenshots/121-dock-device.jpg) | ![The handheld's processor, graphics, memory, storage, temperature and battery](screenshots/122-dock-tools.jpg) |
+| **Its settings, from your desk** | **Backups of each handheld's setup** |
+| ![Mirmire's settings on the handheld, changed from Dock](screenshots/123-dock-settings.jpg) | ![Backups of Mirmire's settings, grouped by handheld](screenshots/124-dock-backups.jpg) |
+
 ## Profiles and parental controls
 
 - **👥 Profiles:** each player has their own saves, favorites and play time, with a PIN and an avatar if you like.
@@ -484,6 +509,7 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | **[mirmire](https://github.com/Mirmire-Launcher/mirmire)** | The launcher: releases, the user guide and the website. You are here. |
 | **[mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins)** | The plugin catalog: 22 widgets and Big Picture styles, open to pull requests |
 | **[mirmire-themes](https://github.com/Mirmire-Launcher/mirmire-themes)** | The catalog of themes and console icon packs |
+| **[mirmire-dock](https://github.com/Mirmire-Launcher/mirmire-dock)** | Mirmire Dock, the companion for macOS, Windows and Linux: your library and your handhelds from your computer |
 | **[mirmire-dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard)** | The Home page and its plugins as a light dashboard app, without the games |
 | **[mirmire-cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche)** | The 3D Big Picture, an open-source fork of Cartouche |
 
