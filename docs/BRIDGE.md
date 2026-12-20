@@ -95,8 +95,17 @@ Unknown fields will be added over time: ignore the ones you don't know, and don'
 ```kotlin
 startActivity(Intent("com.mirmire.action.PLAY_GAME")
     .setPackage("com.mirmire")
-    .putExtra("com.mirmire.extra.GAME_ID", game.id))      // a Long
+    .putExtra("com.mirmire.extra.GAME_ID", game.id)       // a Long
+    .putExtra("com.mirmire.extra.SENDER", sender))
 ```
+
+**Say who asks.** Mirmire does what it's asked only by a Big Picture app the player agreed to share the library with, so every request carries `com.mirmire.extra.SENDER`: a `PendingIntent` your app made. Android records which app made it, and that is all Mirmire reads; it is never sent.
+
+```kotlin
+val sender = PendingIntent.getBroadcast(this, 0, Intent().setPackage(packageName), PendingIntent.FLAG_IMMUTABLE)
+```
+
+A request without it is heard only while your app is open as Big Picture, opened by Mirmire. Don't count on that: add it.
 
 Mirmire comes to the front on the game's page and starts it. If the game needs downloading, a save is newer elsewhere, or a parent's limit applies, the player deals with it there. When the game ends, Mirmire opens your app again.
 
@@ -105,7 +114,8 @@ Mirmire comes to the front on the game's page and starts it. If the game needs d
 ```kotlin
 startActivity(Intent("com.mirmire.action.OPEN")
     .setPackage("com.mirmire")
-    .putExtra("com.mirmire.extra.SCREEN", "settings"))
+    .putExtra("com.mirmire.extra.SCREEN", "settings")
+    .putExtra("com.mirmire.extra.SENDER", sender))
 ```
 
 The screens are `settings`, `achievements`, `widgets`, `all`, `recent`, `favorites` and `apps`. When the player leaves the screen, Mirmire opens your app again.

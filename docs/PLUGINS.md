@@ -475,6 +475,8 @@ On a phone, Big Picture is played by touch, and in landscape the camera cutout s
 - **Keep it light.** Several widgets can be on screen at once, often on a handheld. Avoid heavy animation loops; pause them when `document.hidden` is true.
 - **Don't expect a mouse.** Players select your widget with a controller. React to `mirmire:select` rather than to clicks on small buttons.
 - **No links.** Navigation away from the plugin's page is blocked. Use `mirmire.games.open(id)` to open a game, and `mirmire.openSite()` to show a website named in `sites`.
+- **No websites in frames.** An `<iframe>`, `<object>` or `<embed>` can show your plugin's own pages, not a page from the web: `window.mirmire` reaches every frame, so a framed website would get your plugin's permissions. Show a site with `mirmire.openSite()`, or read what you need from it with `fetch()` or `mirmire.http()`.
+- **Each plugin is its own website.** Cookies and anything else the browser keeps for your pages aren't shared with other plugins. The address your pages load from isn't fixed, so use relative paths.
 - **Store little.** `mirmire.storage` holds up to 64 KB per plugin, and stays on the device.
 - **Only share what you're allowed to.** Credit art, fonts and sounds in `author` or a README in the ZIP.
 

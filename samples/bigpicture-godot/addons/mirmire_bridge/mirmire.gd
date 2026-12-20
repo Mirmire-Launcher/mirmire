@@ -151,6 +151,11 @@ func _send(action: String, fill: Callable) -> void:
 	intent.setPackage(PACKAGE)
 	# Extras go in through a Bundle, where a number's type is named: Mirmire reads the game's id as a long.
 	var extras = JavaClassWrapper.wrap("android.os.Bundle").Bundle()
+	# Mirmire checks who asks: Android records which app made a PendingIntent. It is never sent anywhere.
+	var own = JavaClassWrapper.wrap("android.content.Intent").Intent()
+	own.setPackage(_activity.getPackageName())
+	var sender = JavaClassWrapper.wrap("android.app.PendingIntent").getBroadcast(_activity, 0, own, 67108864)  # FLAG_IMMUTABLE
+	extras.putParcelable("com.mirmire.extra.SENDER", sender)
 	fill.call(extras)
 	intent.putExtras(extras)
 	_activity.startActivity(intent)

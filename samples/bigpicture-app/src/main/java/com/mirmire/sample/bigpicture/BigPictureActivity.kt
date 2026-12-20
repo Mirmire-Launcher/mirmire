@@ -103,7 +103,9 @@ class BigPictureActivity : Activity() {
     private fun play(game: Game) = send(Intent(ACTION_PLAY).putExtra(EXTRA_GAME_ID, game.id))
 
     private fun send(intent: Intent) {
-        runCatching { startActivity(intent.setPackage(MIRMIRE)) }.onFailure { status.text = "Mirmire didn't answer: ${it.message}" }
+        // Mirmire checks who asks: Android records which app made a PendingIntent. It is never sent anywhere.
+        val sender = android.app.PendingIntent.getBroadcast(this, 0, Intent().setPackage(packageName), android.app.PendingIntent.FLAG_IMMUTABLE)
+        runCatching { startActivity(intent.setPackage(MIRMIRE).putExtra(EXTRA_SENDER, sender)) }.onFailure { status.text = "Mirmire didn't answer: ${it.message}" }
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean = when (keyCode) {
@@ -135,5 +137,6 @@ class BigPictureActivity : Activity() {
         const val EXTRA_GAME_ID = "com.mirmire.extra.GAME_ID"
         const val ACTION_OPEN = "com.mirmire.action.OPEN"
         const val EXTRA_SCREEN = "com.mirmire.extra.SCREEN"
+        const val EXTRA_SENDER = "com.mirmire.extra.SENDER"
     }
 }
