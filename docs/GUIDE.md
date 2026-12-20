@@ -6,7 +6,7 @@ Everything Mirmire does, grouped the same way as its Settings.
 **Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
 **Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [Cheats](#cheats) · [Save states](#save-states) · [Your screenshots](#your-screenshots) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
-**Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Copy to another device](#copy-to-another-device) · [Syncthing](#syncthing) · [Mirmire Dock](#mirmire-dock) · [Backups](#backups)  
+**Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Copy to another device](#copy-to-another-device) · [Play on another device](#play-on-another-device) · [Syncthing](#syncthing) · [Mirmire Dock](#mirmire-dock) · [Backups](#backups)  
 **Make it yours:** [Themes and layout](#themes-and-layout) · [Profiles](#profiles) · [Parental controls](#parental-controls) · [Home Assistant](#home-assistant) · [Stick lights](#stick-lights) · [Home screen widget](#home-screen-widget)  
 **Help:** [Updates](#updates) · [Android settings](#android-settings) · [Troubleshooting](#troubleshooting)
 
@@ -441,6 +441,8 @@ Press **Test** to check it works. Only a game's title and console are sent for h
 
 **Xbox and Xbox 360** play in **hakuX** (Xbox) and **Xendroid Plus** (Xbox 360), both from GitHub. hakuX starts a game only once a games folder is set up inside hakuX itself; until then it opens its own setup. On Snapdragon devices both run better with a custom GPU driver (see [GPU drivers](#gpu-drivers)).
 
+**Java phone games (J2ME)**, the games of 2000s keypad phones, go in a **Java** (or **J2ME**) folder as `.jar` files and play in **AbyssME**, **AbyssME Phone** or **J2ME Loader**. There is no RetroArch core for them on Android.
+
 **Steam** games play in **DroidDeck**, which Mirmire can install for you: Mirmire opens each game in it by its Steam app id. Sign in to Steam inside DroidDeck first. Steam stays in the Emulators list even before you have Steam games, so you can install DroidDeck first.
 
 **PlayStation 2 and 3** play in **ARMSX2** (PS2) and **ARMSX3** or **aPS3e** (PS3). Mirmire installs ARMSX2 and ARMSX3 from GitHub; aPS3e is on Google Play. Each needs its own one-time setup first: a PS2 BIOS for ARMSX2, the PS3 firmware for ARMSX3 and aPS3e. Mirmire then starts disc images directly. These emulators run on 64-bit Android only, and they don't start on an Android emulator (AVD).
@@ -732,6 +734,24 @@ A new handheld can start as a twin of the one you already use. A copy takes ever
 
 Everything sent is encrypted with a key the two devices agree on for that copy, which is what the code confirms. Passwords and keys are stored on the receiving device under its own key.
 
+## Play on another device
+
+A game a small handheld can't run can still be played on it, from a stronger device that runs it. The stronger device shows its screen and plays its sound on the other, which is its controller. Both need Mirmire 1.6.20 or later and the same Wi-Fi.
+
+1. On the device with the games, open **Settings › Sync & backup › Let another device play this one's games** and press **Offer**. Android asks for the microphone permission, which is how the games' sound is sent (the microphone itself isn't used), and then whether Mirmire may share the screen. Without the permission the picture still goes, without sound.
+2. On the device to play on, open **Settings › Sync & backup › Play another device's games here**, press **Find**, and choose the other device.
+3. The first time, both screens show a six-digit code. Go on only if they are the same: **They match** on the device you play on, **They match, allow** on the other. After that the two connect without asking.
+
+You then see the other device's screen and use it as if you held it: start a game from its Mirmire and play. One device can play at a time.
+
+**The controller needs shell access on the device with the games** (Wireless debugging or Shizuku, set up in **Settings › Performance**). With it, your buttons, sticks and triggers arrive there as a controller of its own, which emulators see like any other. Without it the picture and sound still come across, and both screens say the controller isn't reaching it.
+
+**Stopping.** Every button goes to the other device, so to leave, hold **Start** and **Select** together for a second, or touch the screen and press **Stop**, or use Android's back. On the device with the games, **Stop** in the same Settings row or in its notification ends the offer.
+
+**Keeping the delay low.** The picture is sent the moment it is drawn and is dropped rather than shown late, so the delay is mostly the network's. 5 GHz Wi-Fi with both devices near the router is best. Touch the screen while playing to see how far behind the picture is and how many frames a second arrive.
+
+Everything sent is encrypted with a key the two devices agreed on when the codes matched. **Forget** in Settings on the device with the games takes that back, and devices then have to be allowed again.
+
 ## Mirmire Dock
 
 [Mirmire Dock](https://github.com/Mirmire-Launcher/mirmire-dock) is Mirmire's companion for macOS, Windows and Linux, free and in beta. It shows your library on your computer and looks after your handhelds from there. It needs Mirmire 1.6.15 or later on the handheld; with 1.6.13 or 1.6.14 it pairs but can do less.
@@ -749,6 +769,8 @@ Everything sent is encrypted with a key the two devices agree on for that copy, 
 - keep a full copy of the handheld and put it on that handheld or another (Mirmire 1.6.19 or later, Dock 0.9.0-beta3 or later).
 
 Anything that replaces what's on the handheld asks there first: restoring a backup, and installing a newer Mirmire or an emulator from EmuHub, which Android asks you to confirm with **Update**. The computer is listed under **Settings › Sync & backup › Continue on another device** as a computer with Mirmire Dock; **Forget** unpairs it.
+
+**On the handheld**, what Dock sends (games copied over, a backup restored, a port's files) shows as a copy between devices does: the computer and the handheld with the files crossing, and how much is done. **Hide** puts it away while it carries on.
 
 **Full copies:** Dock's **Full Copies** page keeps a whole device on the computer: everything [Copy to another device](#copy-to-another-device) takes, passwords and keys included. **Copy a Device** makes one, and Mirmire asks on the handheld first, as the copy hands over every password and key. Copying the same device again only fetches what changed. **Put on a Device…** puts a kept copy on that device or another paired one; it replaces Mirmire there, which Dock warns about and Mirmire asks about on the handheld before anything changes. Keep Mirmire open on the handheld until it is done.
 
