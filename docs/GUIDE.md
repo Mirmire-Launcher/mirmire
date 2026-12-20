@@ -6,7 +6,7 @@ Everything Mirmire does, grouped the same way as its Settings.
 **Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
 **Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [Cheats](#cheats) · [Save states](#save-states) · [Your screenshots](#your-screenshots) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
-**Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Syncthing](#syncthing) · [Mirmire Dock](#mirmire-dock) · [Backups](#backups)  
+**Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Copy to another device](#copy-to-another-device) · [Syncthing](#syncthing) · [Mirmire Dock](#mirmire-dock) · [Backups](#backups)  
 **Make it yours:** [Themes and layout](#themes-and-layout) · [Profiles](#profiles) · [Parental controls](#parental-controls) · [Home Assistant](#home-assistant) · [Stick lights](#stick-lights) · [Home screen widget](#home-screen-widget)  
 **Help:** [Updates](#updates) · [Android settings](#android-settings) · [Troubleshooting](#troubleshooting)
 
@@ -23,7 +23,7 @@ The guided setup walks through everything in about two minutes. **Next** moves o
 
 ![Welcome](../screenshots/31-setup-welcome.jpg)
 
-1. **Your controller:** Xbox, PlayStation or Nintendo labels, and whether A/B are swapped. **Map buttons** shows your controller and lets you change any button (see [Controls](#controls)).
+1. **Your controller:** Xbox, PlayStation or Nintendo labels, and whether A/B are swapped. If Mirmire is already set up on another device, **Copy from another device** on this screen brings everything across instead (see [Copy to another device](#copy-to-another-device)). **Map buttons** shows your controller and lets you change any button (see [Controls](#controls)).
 2. **Make it yours:** a theme and an accent color.
 3. **Your layout:** how consoles and games are shown, and whether to start in Big Picture. Turning Big Picture on here only saves the choice: it opens when setup finishes.
 4. **Who's playing?** Your name, color, avatar and an optional PIN; **Set up parental controls** for a parent PIN and children's profiles; and anyone else who plays.
@@ -711,6 +711,27 @@ When another of your devices played a game more recently, the home screen offers
 
 **Play together:** with a paired device on the same Wi-Fi, a downloaded game's page shows **Play together**. The other device gets an invite. When it's accepted, the game starts on your device and RetroArch begins hosting by itself. The other device opens the same game with your address filled in; there, open RetroArch's menu (hotkey + X) and choose **Netplay › Connect to Netplay Host**. RetroArch doesn't let other apps make it join a game, so that last step stays manual. Both devices need the same game from the same library.
 
+## Copy to another device
+
+A new handheld can start as a twin of the one you already use. A copy takes everything Mirmire has on one device to another: your library, settings, themes, play history, artwork, saves, the games in Mirmire's folders, the files set out for native ports, and the passwords and keys you've entered for your libraries, RetroAchievements and other services. When it's done, Mirmire restarts on the receiving device, ready to play. It needs Mirmire 1.6.19 or later on both.
+
+1. On the device to copy **from**, open **Settings › Sync & backup › Copy this device to another** and press **Send**.
+2. On the device to copy **to**, open **Settings › Sync & backup › Make this device a copy of another** and press **Receive**. On a device that is new, the same thing is **Copy from another device** on the first setup screen.
+3. On the sending device, press **Copy to it** next to the other device.
+4. Both screens show a six-digit code. Go on only if they are the same: **They match: copy** on the sender, **They match: replace this device** on the receiver.
+
+**Wi-Fi or a cable.** Over Wi-Fi, put both devices on the same network. Or join the two with a USB-C cable that carries data: Android asks on each device whether Mirmire may use it, so say yes on both, and the other device is then listed **By cable**. A cable needs no network. When both are there, the cable is used. If a device is never listed by cable, the cable may only charge, or one phone's USB mode may need setting to **File transfer** in Android's USB notification. Over a cable, one device charges the other, so start with both well charged.
+
+**Checked before it starts.** The receiving device checks that its Mirmire is new enough for the copy, that it has **All files access**, that there is room for everything on each storage, and that its battery is above 20% or charging. What isn't right is listed first, and the button reads **Can't copy yet** until it is.
+
+**While it runs**, both screens show the copy moving from one device to the other, with how much is done, the speed and the time left. The screen stays on. A tune plays; press **Music on** to turn it off. **Stop** ends the copy. A copy that was stopped or cut off carries on where it left off the next time: games and saves already across aren't sent again.
+
+**What it replaces.** On the receiving device, Mirmire's library, settings, themes, play history and sign-ins are replaced with the other device's and can't be brought back. Games and saves there with the same name as one in the copy are replaced too; other files stay. Nothing changes on the sending device. If you might want the receiving device's setup again, make a [backup](#backups) of it first.
+
+**Afterwards.** The emulators are apps of their own, which Android doesn't let Mirmire copy: install them on the new device as you did on the other. Android also gives access to a games folder on each device separately, so Mirmire may ask you to choose each folder once; the picker opens on it, so it is only **Use this folder**.
+
+Everything sent is encrypted with a key the two devices agree on for that copy, which is what the code confirms. Passwords and keys are stored on the receiving device under its own key.
+
 ## Mirmire Dock
 
 [Mirmire Dock](https://github.com/Mirmire-Launcher/mirmire-dock) is Mirmire's companion for macOS, Windows and Linux, free and in beta. It shows your library on your computer and looks after your handhelds from there. It needs Mirmire 1.6.15 or later on the handheld; with 1.6.13 or 1.6.14 it pairs but can do less.
@@ -724,9 +745,12 @@ When another of your devices played a game more recently, the home screen offers
 - change some of Mirmire's and RetroArch's settings;
 - see how busy the handheld is, clear caches and close apps;
 - back up the handheld's settings;
-- build a native port that needs a computer, such as A Link Between Screens, from your own copy, and send it with the game to the handheld (Mirmire 1.6.17 or later).
+- build a native port that needs a computer, such as A Link Between Screens, from your own copy, and send it with the game to the handheld (Mirmire 1.6.17 or later);
+- keep a full copy of the handheld and put it on that handheld or another (Mirmire 1.6.19 or later, Dock 0.9.0-beta3 or later).
 
 Anything that replaces what's on the handheld asks there first: restoring a backup, and installing a newer Mirmire or an emulator from EmuHub, which Android asks you to confirm with **Update**. The computer is listed under **Settings › Sync & backup › Continue on another device** as a computer with Mirmire Dock; **Forget** unpairs it.
+
+**Full copies:** Dock's **Full Copies** page keeps a whole device on the computer: everything [Copy to another device](#copy-to-another-device) takes, passwords and keys included. **Copy a Device** makes one, and Mirmire asks on the handheld first, as the copy hands over every password and key. Copying the same device again only fetches what changed. **Put on a Device…** puts a kept copy on that device or another paired one; it replaces Mirmire there, which Dock warns about and Mirmire asks about on the handheld before anything changes. Keep Mirmire open on the handheld until it is done.
 
 **A new handheld:** in Dock, **Pair a Device…** › **Set Up a New Device…** shows a code to scan for Mirmire's download, or installs Mirmire over a USB cable, with USB debugging turned on in Android's developer options.
 
