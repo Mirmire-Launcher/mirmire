@@ -441,6 +441,10 @@
     .dock-points b { display: block; color: var(--ink); font-family: Oxanium, sans-serif; font-size: 17px; margin-bottom: 2px; }
     .dock-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .dock-ctas small { color: var(--ink-3); font-size: 14px; }
+    .sp-head { display: flex; align-items: center; gap: 20px; margin: 0 0 14px; }
+    .sp-head img { width: 116px; height: auto; flex: none; }
+    .sp-head h2 { margin: 0; }
+    @media (max-width: 600px) { .sp-head { flex-direction: column; align-items: flex-start; gap: 10px; } }
     .dock-side.two { grid-template-columns: repeat(2, 1fr); width: min(100%, 980px); margin: 0 auto; }
     .skies { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .skies button { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink-2); background: var(--ghost); border: 1px solid var(--ghost-line); border-radius: 999px; padding: 9px 17px; cursor: pointer; transition: color .15s, background .15s; }
@@ -736,7 +740,7 @@
   <section id="specials">
     <div class="wrap">
       <p class="kicker">Mirmire Specials</p>
-      <h2>Homestead, a farm that keeps your time</h2>
+      <div class="sp-head"><img src="images/plugins/homestead/icon.webp" alt="Homestead's logo: a cottage with a purple roof" width="920" height="680"><h2>Homestead, a farm that keeps your time</h2></div>
       <p class="sub">Specials are themes and Big Pictures we make to go together. The first is a living pixel-art farm: it follows your season, your clock and your weather, and your games grow on it. Pick a sky.</p>
       <div class="dock reveal">
         <figure class="scr"><div class="bezel"><img class="shot" id="sky" src="images/site/homestead-snow.jpg" alt="Homestead in winter: snow on the cottage, the trees and the fences" loading="lazy" width="1280" height="576"></div></figure>
