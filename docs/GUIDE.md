@@ -160,7 +160,7 @@ Press Play and the game opens straight in Moonlight. If a streamed game is also 
 - **Consoles view** (Settings › Layout): **Featured** shows the selected console with a row of its games, over a strip of every console; or **Grid** or **Carousel**. **Console tiles** off shows just the icons, at the size you pick.
 - **Ports** (Settings › Layout › **Ports as a console**): games rebuilt as Android apps of their own (recompilations, decompilations and source ports) show as a **Ports** console, with the original game's cover when it came from a console Mirmire has. Mirmire recognises many by itself; **Choose the ports** adds an app it didn't recognise, or takes one out. Play opens the app, and the original console's game links to it (see [Native ports](#native-ports)). **Android games as a console** does the same for the Android games on the device.
 - **Artwork type:** box art, 3D box, screenshot, title screen, cartridge, fan art and more. Switch with the artwork button or **L2**.
-- **Sort:** by name, last played, recently added or most played. Use the sort button or **Select**.
+- **Sort:** by name, last played, recently added or most played. Use the sort button or **Select**. A new order starts at its first game.
 - **Search:** the magnifier, or **Y**.
 
 Open a game for its details. **Download & play** downloads it to the device, then starts it. Games already on the device just say **Play**. **Offload** removes a game from the device: its saves and states sync to your storage first, and copies that are safely there are removed too. Artwork and play time stay, and downloading it again brings everything back. From the details page you can also:
@@ -168,10 +168,13 @@ Open a game for its details. **Download & play** downloads it to the device, the
 - favorite (**X**) and **Keep on device** (**Y**); games kept on the device are never removed to free space;
 - put it on [your list](#your-list-and-the-quick-menu): **Want to play**, **Playing** or **Completed**;
 - refresh the game's information;
+- [use a picture of your own](#artwork) for its cover or any other artwork (**More › Change artwork**);
 - pick a different emulator for just this game;
 - change its RetroArch settings;
 - choose a performance mode;
 - read the game's **manual** or look at its **map**, when it has one (see below).
+
+**A download that isn't the game is refused.** When another server answers at a library's address, what it sends may be a web page instead of your game. Mirmire turns that away, along with an archive that isn't one or a file of the wrong size, and tells you to check the library's address in **Settings › Library**. If such a file is already on the device, **Play** says so instead of starting the emulator: download the game again.
 
 **Manuals and maps.** A book or map button appears on a game's page when one is found. Manuals open page by page, maps as one big image; zoom with the buttons or by pinching, and **Close** when done. They come from ScreenScraper, your `gamelist.xml` (`<manual>` and `<map>`), your artwork folder (`<console>/media/manuals/` and `media/maps/`), or ES-DE and LaunchBox on the device. A manual is kept on the device after the first time you open it. On a dual-screen handheld they open on the second screen too, so you can read while you play.
 
@@ -558,7 +561,7 @@ Pictures you take in RetroArch (its menu › **Take Screenshot**) show on the ga
 ![Your screenshots](../screenshots/99-your-screenshots.jpg)
 
 - **Share** opens Android's share sheet with that picture. The other app gets a copy of that one picture and nothing else.
-- **Use as artwork** makes it the game's screenshot artwork, shown wherever the **Screenshot** artwork type is. Mirmire keeps its own copy, so it stays if you delete the picture. Scraping the game again can replace it.
+- **Use as artwork** makes it the game's screenshot artwork, shown wherever the **Screenshot** artwork type is. Mirmire keeps its own copy, so it stays if you delete the picture, and refreshing the game's info keeps it. **More › Change artwork › Use the original** goes back to the one before.
 - **Delete** removes the picture from the device, after asking.
 - **All of them:** the [quick menu](#your-list-and-the-quick-menu) has **Screenshots**, which lists every game with pictures, the most recent first. A game's name opens its page.
 - The pictures are kept in `Mirmire/retroarch/screenshots` on the device and aren't synced to your storage. Games in standalone emulators keep their screenshots in the emulator.
@@ -652,6 +655,8 @@ The filter button above the games list switches between **Cleaned up**, **Everyt
 | RetroAchievements | Uses RetroAchievements images |
 
 Artwork already on your storage, in an ES-DE `downloaded_media` or `media` folder, is used first and kept on the device once loaded. Next, Mirmire uses artwork other frontends downloaded on this device: ES-DE's `downloaded_media` and gamelists, RetroArch's thumbnails and LaunchBox's images (when LaunchBox's folder is on normal storage, not inside the app). Nothing is copied or changed. Daijishō keeps its artwork inside the app, where Mirmire can't read it. Online lookups only run when you press **Find missing artwork online**.
+
+**Your own pictures.** On a game's page, **More › Change artwork** shows its box art, 3D box, mix image, screenshot, title screen, cartridge and fan art. **Choose a picture** takes one from the device, and **Use the original** puts back what was there. Your picture stays when the game's info is refreshed or the library is scanned, and it's in your backups. When you have an artwork folder it's saved there too, and the picture it replaces is set aside.
 
 ## Storage
 

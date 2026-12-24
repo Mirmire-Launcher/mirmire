@@ -1061,6 +1061,7 @@
         ["Everything about one game", "Box art, description, achievements, play time and where the game lives, with Play always under your thumb.", "80-game-page"],
         ["The details, too", "Genre, developer, publisher, when you last played and for how long.", "109-game-details"],
         ["The game in its case", "Turn the game's box around in 3D to see its spine and back cover. Mirmire fetches the back and spine from ScreenScraper when a game only has a front.", "81-game-case"],
+        ["Your own artwork", "Use a picture of your own as a game's box art, screenshot or any other artwork. It stays when the game's info is refreshed, and your backups carry it."],
         ["Manuals and maps", "A game's manual and map open from its page, as found by the scraper or on your storage."],
         ["Patches", "Apply a translation, ROM hack or fix (IPS, UPS or BPS) from the game's page. It becomes a game of its own and the original stays as it is.", "82-game-more"],
         ["Cheats", "Switch on codes from libretro's cheat database on the game's page, such as infinite lives or level select. They apply from the game's next start in RetroArch.", "111-cheats"],
@@ -1162,7 +1163,7 @@
         ["Play Calendar", "A heatmap of the days you played, with your streaks.", "plugins/play-calendar/play-calendar"],
         ["Speedrun clock", "The world record for the game you played last, from speedrun.com.", "plugins/speedrun-clock/speedrun-clock"],
         ["Sky Clock", "A clock over the sky outside, with the forecast for up to three cities.", "plugins/sky-clock/sky-clock"],
-        ["All 26, in the catalog", "Install any of them in a few presses in Settings › Plugins › Store. Plugins for other services are unofficial. <a href=\"catalog.html\">Browse the plugin catalog</a>"],
+        ["All 27, in the catalog", "Install any of them in a few presses in Settings › Plugins › Store. Plugins for other services are unofficial. <a href=\"catalog.html\">Browse the plugin catalog</a>"],
       ] },
       { name: "Theme Studio", icon: "i-palette", shot: "theme-studio", items: [
         ["Live preview", "Home, the games list, a game's page, Spotlight and Settings update as you edit. Move around with the arrow keys and hear your sounds.", "theme-studio"],
@@ -1174,12 +1175,14 @@
         ["RetroAchievements", "Progress on every game card, the weekly challenge, games close to mastery, and your points and streak at a glance.", "40-spotlight"],
         ["Home Assistant", "Dim the lights when a game starts on the TV, or run any scene or script when you play, stop or step away.", "69-home-assistant"],
         ["Themes", "Built-in themes and a <a href=\"https://github.com/Mirmire-Launcher/mirmire-themes\">catalog</a> of ones other players share, with console icon packs.", "95-themes"],
+        ["Homestead", "A theme that is a living pixel-art farm. Trees turn with your seasons, lanterns light at dusk, and when it rains outside, it rains on the farm. It has its own music, and a Big Picture to match.", "85g-theme-homestead"],
+        ["See it before you install it", "Install on a theme, icon pack or plugin shows its screenshots, its size and what it can do. Nothing is downloaded until you say so.", "95-themes"],
       ] },
     ];
     const HEADLINES = { "Library": "Every game, wherever it lives", "Game page": "One page for each game", "Emulators": "Emulators, set up for you",
       "Saves and devices": "Your progress follows you", "Home and widgets": "A home screen you build", "Dual screen": "Two screens, both put to work", "TV": "Made for the TV", "Theme Studio": "Design your own look, in your browser",
-      "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, seven more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
-    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 26 plugins. Keep scrolling.`;
+      "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, eight more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
+    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 27 plugins. Keep scrolling.`;
     const fxGroups = document.getElementById("fx-groups");
     FEATURES.forEach((g, gi) => {
       const shown = g.items.filter((it) => it[2]), rest = g.items.filter((it) => !it[2]);
@@ -1194,7 +1197,7 @@
           <div class="fxg-dots" aria-hidden="true">${shown.map(() => "<i></i>").join("")}${rest.length ? "<i></i>" : ""}</div>
         </div>
         <div class="fxg-beats">
-          ${shown.map(([t, d, sh, logo]) => { const id = logo || (g.plugins && sh.split("/")[1]); return `<article class="fxb" data-shot="${sh}">${id ? `<img class="fxb-logo" src="images/plugins/${id}/icon.png" alt="" width="48" height="48" loading="lazy">` : ""}<h4>${t}</h4><p>${d}</p></article>`; }).join("")}
+          ${shown.map(([t, d, sh, logo]) => { const id = logo || (g.plugins && sh.split("/")[1]); return `<article class="fxb" data-shot="${sh}">${id ? `<img class="fxb-logo" src="${id === "pixel-pal" ? "images/site/pixel-pal-icon.png" : `images/plugins/${id}/icon.${id === "homestead" ? "webp" : "png"}`}" alt="" width="48" height="48" loading="lazy">` : ""}<h4>${t}</h4><p>${d}</p></article>`; }).join("")}
           ${rest.length ? `<article class="fxb" data-shot="${g.shot}"><h4>And more</h4><ul>${rest.map(([t, d]) => `<li><b>${t}</b>${d}</li>`).join("")}</ul></article>` : ""}
         </div>`;
       fxGroups.append(el);
