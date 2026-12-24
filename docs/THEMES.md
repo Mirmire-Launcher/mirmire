@@ -45,7 +45,9 @@ Paths must stay inside the pack (no `..`, no absolute paths). You can omit the m
 
 ### A matching Big Picture
 
-`"bigPicture": "frost"` names a Big Picture plugin from the plugin catalog that the theme was made to go with. When a player chooses the theme, Mirmire asks whether to use that Big Picture too, and installs it from the catalog if they say yes. Saying no keeps their Big Picture as it is; nothing changes until they answer. The Frost theme offers the Frost Big Picture this way.
+`"bigPicture": "frost"` names a Big Picture plugin from the plugin catalog that the theme was made to go with. When a player chooses the theme, Mirmire asks whether to use that Big Picture too, and installs it from the catalog if they say yes. Saying no keeps their Big Picture as it is; nothing changes until they answer. The Frost theme offers the Frost Big Picture this way. In the theme catalog, a theme that names none is still matched with a Big Picture that has the same id or name, and the question comes before anything is downloaded.
+
+`"onInstall": ["music", "weather"]` sets things up the first time a player installs the theme, and never when they update it. `"music"` turns theme music on (Settings › Look turns it off again). `"weather"` is for a theme that shows the weather: it asks for the player's city, unless a Weather widget already has one.
 
 ## Colors
 
@@ -172,6 +174,8 @@ Types: WAV, OGG, Opus, MP3, M4A, AAC, FLAC. Prefer short WAV or OGG. Under 200 K
 A theme with no sounds uses Mirmire’s. Look has an on/off and a volume. Touch Play / Favorite still use `launch` / `favorite`.
 
 ## Music
+
+`assets.soundtrack` plays a track for the season, the hour or the date: `{ "winter-night": "music/winter-night.ogg", "12-25": "music/christmas.ogg", "2026-10-20": "music/dashain.ogg" }`. Mirmire looks for today's date, then the day of any year, then the season and time of day (`spring`, `summer`, `autumn` or `winter`, with `day` from 6:00, `dusk` from 17:00 or `night` from 20:00), and plays the theme's other music when none fits.
 
 Audio files in `music/`, or `assets.music` as a list of paths. Several tracks shuffle and loop while the app is in front. Pauses for a game, a video preview with sound, or when the app is backgrounded.
 

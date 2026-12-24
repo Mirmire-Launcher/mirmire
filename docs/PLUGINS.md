@@ -47,15 +47,15 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `entry` | The page to open. Usually `index.html`. |
 | `sizes` | The sizes your widget can be: `small` (1×1), `wide` (2×1), `medium` (2×2), `large` (4×2), and `tall` (2 wide) and `full` (4 wide), which take every row of their page. See [Tall and Full](#tall-and-full). |
 | `defaultSize` | The size it starts at. One of `sizes`. |
-| `permissions` | What else it may do: `internet`, `library`, `achievements`, `ai`, `emulators`, `system`, `romm` and `homeassistant`. Leave it empty if it needs none. |
-| `sounds`, `music` | Optional, for a Big Picture: menu sounds and background music of its own. See [Sounds and music](#sounds-and-music). |
+| `permissions` | What else it may do: `internet`, `library`, `achievements`, `ai`, `emulators`, `system`, `romm`, `homeassistant` and `homecontext`. Leave it empty if it needs none. |
+| `sounds`, `music`, `soundtrack` | Optional, for a Big Picture: menu sounds and background music of its own. See [Sounds and music](#sounds-and-music). |
 | `kind` | Optional. `"widget"` (the default) or `"bigpicture"` for a [Big Picture](#make-a-big-picture). A Big Picture has no `sizes` or `defaultSize`, and needs `"api": 4`. |
 | `category` | Optional, for a widget: what it's about in a word or two, such as `"Emulators"`, `"Play stats"`, `"Clock and weather"` or `"Device"`. **Settings › Plugins** lists plugins under these headings; use one that's already there if it fits. Without it, a widget is under **Other widgets**. A Big Picture is always under **Big Picture**. |
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `dialogs` | Optional, for a Big Picture. `"glass"` makes Mirmire's own popups over your page, such as Quick settings, search and a parent's PIN, see-through frosted glass with a bright rim instead of solid, to suit a Big Picture drawn as glass. The glass blurs what's behind it on Android 12 and later; elsewhere, and while Battery Saver turns blur off, it is more solid so text stays readable. An older Mirmire ignores it. |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`; `homecontext`, `mirmire.bigPicture.home()` and the `opening` sound need `11`; `soundtrack` needs `12`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Tall and Full
@@ -99,6 +99,7 @@ Players see a plugin's permissions before they install it, so ask only for what 
 | `homeassistant` | `mirmire.servers`: the Home Assistant the player connected in **Settings › Home Assistant**, to read states and run actions. The plugin never sees the token. |
 | `emulators` | `mirmire.emulators.updates()`: the installed emulators that EmuHub lists a newer version of, as `[{ name, package, installed, latest, page, icon }]`. |
 | `system` | `mirmire.system.stats()`: how busy the device is (processor, graphics, memory, storage, temperature and battery), and `mirmire.system.tools()` to open **Settings › Tools**. See [The device](#the-device). |
+| `homecontext` | For a Big Picture: `mirmire.bigPicture.home()`, the active player's name and picture and the weather from the Home page's Weather widget. The city and its coordinates stay in Mirmire. |
 
 ## The `window.mirmire` API
 
@@ -411,6 +412,11 @@ mirmire.bigPicture.select(id)  // tells Mirmire which game the player is on (nul
                                // second screen shows it
 mirmire.bigPicture.screenEffect("crt")  // games started while yours is the Big Picture in use get CRT scanlines in
                                // RetroArch; null puts that back (API 10). See below
+mirmire.bigPicture.switchPlayer()  // opens the choice of player, or the menu when there's only one (API 11)
+
+// With the "homecontext" permission (API 11); a mirmire:home event says when any of it changed:
+mirmire.bigPicture.home()      // { name, avatar?, animations, opening, configured, unit?, tempC?, code? }
+                               // configured: a Weather widget has a city. unit is "c" or "f"; code is a WMO weather code
 
 // With the "library" permission, as well as everything a widget gets:
 mirmire.games.favorite(id, true)   // marks a game as a favorite, or not (false)
@@ -441,10 +447,12 @@ A Big Picture gets the player's theme sounds and music without doing anything: M
 | `favorite` | A game is marked a favorite |
 | `launch` | A game starts |
 | `edge` | A press that nothing used, which is rare in a Big Picture |
+| `opening` | Your Big Picture opens, once each time the player enters Big Picture (API 11) |
 
 - **Anything you leave out stays the theme's.** Supply only `move` and `select` and the rest of the sounds, and the music, are the player's theme's. With no `music`, the theme's music plays.
 - **Mirmire plays them,** so they follow the player's **Menu sounds** and **Background music** switches and volumes, and stop when a game starts. Your page doesn't play audio itself.
 - **Files** are WAV, OGG or MP3, inside the ZIP. Keep menu sounds short (under a second) and as WAV or OGG. Music tracks play in order and repeat; one track that loops cleanly is enough. Up to 8 tracks.
+- **Music for the season, the hour and the date (API 12):** `soundtrack` maps a scene or a date to a file. Mirmire looks for today's date (`"2026-10-20"`), then the day of any year (`"12-25"`), then the season and time of day (`"winter-night"`: `spring`, `summer`, `autumn` or `winter`, with `day` from 6:00, `dusk` from 17:00 or `night` from 20:00), and plays `music` when none fits. If your page has its own season or time setting, `mirmire.bigPicture.musicScene("summer-dusk")` picks that scene's track; a date still comes first. These files get up to 20 MB of their own on top of the 20 MB a plugin may have.
 - **They play only while your Big Picture is on screen.** On a game's page or in Settings, the theme's are back.
 - Theme Studio doesn't add these fields: put the files in the ZIP and the two fields in `plugin.json` by hand, as with an options page.
 

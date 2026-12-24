@@ -198,7 +198,7 @@ A whole catalog, one press to install from **Settings › Plugins › Store**. E
 
 | | Plugins |
 |---|---|
-| **Big Picture styles** | Game Wall · Crossbar · Ledger · Timeline · Shelves · Channel 3 · Frost |
+| **Big Picture styles** | Game Wall · Crossbar · Ledger · Timeline · Shelves · Channel 3 · Frost · Homestead |
 | **Home servers** | RomM · Pi-hole and AdGuard Home · Home Assistant · Jellyfin · Plex · Synology and TrueNAS · Tailscale and Headscale · OpenWrt · Uptime Kuma · Proxmox · Sonarr and Radarr |
 | **How you play** | Play Calendar · Speedrun clock · Steam |
 | **Emulators** | EmuHub catalog · Native ports |
@@ -213,6 +213,7 @@ A whole catalog, one press to install from **Settings › Plugins › Store**. E
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#shelves"><img src="docs/images/plugins/shelves/icon.png" width="48" height="48" alt="shelves"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#channel-3"><img src="docs/images/plugins/channel-3/icon.png" width="48" height="48" alt="channel 3"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#frost"><img src="docs/images/plugins/frost/icon.png" width="48" height="48" alt="frost"></a>
+  <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#homestead"><img src="docs/images/plugins/homestead/icon.webp" width="48" alt="homestead"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#romm"><img src="docs/images/plugins/romm/icon.png" width="48" height="48" alt="romm"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#ad-blocker"><img src="docs/images/plugins/ad-blocker/icon.png" width="48" height="48" alt="ad blocker"></a>
   <a href="https://mirmire-launcher.github.io/mirmire/catalog.html#home-assistant"><img src="docs/images/plugins/home-assistant/icon.png" width="48" height="48" alt="home assistant"></a>
@@ -264,6 +265,7 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 | **Shelves** | A 3D room of shelves with your games in their boxes |
 | **Channel 3** | An old television: a pixel menu on a tube with scanlines, a channel for each console, and RetroArch games can start with the CRT effect |
 | **Frost** | Panes of clear glass over the game's artwork, and Mirmire's popups turn to glass too. The Frost theme matches it |
+| **Homestead** | A pixel-art farm with your consoles and games as garden plots, in your own season, light and weather, with its own music. The Homestead theme matches it |
 | **[Cover Row](samples/bigpicture-godot)** and **[Plain List](samples/bigpicture-app)** | Two sample Big Picture apps to build your own from: a row of covers in 3D, made in Godot, and a plain list in one Kotlin file. They show up here once you build and install them |
 | **[Mirmire Cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche)** | A 3D home: consoles as 3D models, games as their real discs and cartridges |
 
@@ -276,6 +278,8 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 | ![Timeline: games along a line by release year](screenshots/84-big-picture-timeline.jpg) | ![Ledger: plain rows with a cover beside them](screenshots/85-big-picture-ledger.jpg) |
 | **Frost** | **Channel 3** |
 | ![Frost: games in rounded tiles on panes of clear glass over the selected game's artwork](screenshots/85b-big-picture-frost.jpg) | ![Channel 3: a pixel menu of games on an old television, with the channel number beside it](screenshots/85c-big-picture-channel-3.jpg) |
+| **Homestead** | **Homestead theme** |
+| ![Homestead: consoles as garden plots around a snowy cottage, with a farmer on the path](screenshots/85f-big-picture-homestead.jpg) | ![The Homestead theme on the Home page: the snowy farm behind wooden panels](screenshots/85g-theme-homestead.jpg) |
 | **Cover Row** (sample app) | **Plain List** (sample app) |
 | ![Cover Row: a row of game covers standing in 3D, from the Godot sample](screenshots/85d-big-picture-cover-row.jpg) | ![Plain List: a list of games with the selected one's cover, from the Kotlin sample](screenshots/85e-big-picture-plain-list.jpg) |
 
@@ -516,6 +520,7 @@ Get the latest APK from [Releases](https://github.com/Mirmire-Launcher/mirmire/r
 | **[mirmire](https://github.com/Mirmire-Launcher/mirmire)** | The launcher: releases, the user guide and the website. You are here. |
 | **[mirmire-plugins](https://github.com/Mirmire-Launcher/mirmire-plugins)** | The plugin catalog: 26 widgets and Big Picture styles, open to pull requests |
 | **[mirmire-themes](https://github.com/Mirmire-Launcher/mirmire-themes)** | The catalog of themes and console icon packs |
+| **[mirmire-specials](https://github.com/Mirmire-Launcher/mirmire-specials)** | Downloads of Mirmire's own special themes and plugins, such as Homestead, whose sources aren't public |
 | **[mirmire-dock](https://github.com/Mirmire-Launcher/mirmire-dock)** | Mirmire Dock, the companion for macOS, Windows and Linux: your library and your handhelds from your computer |
 | **[mirmire-dashboard](https://github.com/Mirmire-Launcher/mirmire-dashboard)** | The Home page and its plugins as a light dashboard app, without the games |
 | **[mirmire-cartouche](https://github.com/Mirmire-Launcher/mirmire-cartouche)** | The 3D Big Picture, an open-source fork of Cartouche |

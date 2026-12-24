@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Builds docs/catalog.html, the site's plugin catalog, from the mirmire-plugins repository.
 
-    python3 tools/plugin-catalog.py ../mirmire-plugins
+    python3 tools/plugin-catalog.py ../mirmire-plugins ../special-theme-plugins
 
+The second one holds Mirmire's own plugins whose sources aren't public: they're listed the same, without links to files.
 Each plugin's name, category, what it does and what it can do come from that repository's README (its catalog tables
-and each plugin's section), its icon from plugins/<id>/icon.png and its screenshots from the section. Icons and
+and each plugin's section), its icon from its plugin.json and its screenshots from the section. Icons and
 screenshots are copied to docs/images/plugins/<id>/. The page borrows the landing page's look: its <style>, icons,
 navigation bar and footer are taken from docs/index.html, so the two stay alike. Run it again after a plugin changes.
 """
@@ -17,7 +18,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
-SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "mirmire-plugins"))
+SOURCES = [os.path.abspath(a) for a in sys.argv[1:]] or [os.path.join(os.path.dirname(ROOT), r) for r in ("mirmire-plugins", "special-theme-plugins")]
 REPO = "https://github.com/Mirmire-Launcher/mirmire-plugins"
 
 
@@ -35,24 +36,24 @@ def text(md):
     return re.sub(r"<[^>]+>", "", inline(md)).replace("&amp;", "&")
 
 
-readme = open(os.path.join(SRC, "README.md")).read()
 plugins, order = [], []
-for block in re.split(r"(?m)^## ", readme)[1:]:
+for SRC, block in [(src, b) for src in SOURCES for b in re.split(r"(?m)^## ", open(os.path.join(src, "README.md")).read())[1:]]:
     cat, body = block.split("\n", 1)
     cat = cat.strip()
-    rows = re.findall(r'(?m)^\| <img src="plugins/([a-z0-9-]+)/icon\.png"[^|]*?\*\*\[(.+?)\]\(#([a-z0-9-]+)\)\*\* \| (.+) \| (.+?) \|$', body)
+    rows = re.findall(r'(?m)^\| <img src="plugins/([a-z0-9-]+)/[^"]+"[^|]*?\*\*\[(.+?)\]\(#([a-z0-9-]+)\)\*\* \| (.+) \| (.+?) \|$', body)
     if not rows:
         continue
-    order.append(cat)
+    if cat not in order:
+        order.append(cat)
     blurb = body.strip().split("\n\n")[0]
     for pid, name, anchor, what, can in rows:
-        m = re.search(r'(?ms)^<a id="%s"></a>\n\n### [^\n]*\n\n([^\n]*)\n\n(.*?)\n\n<sub>\[Back to the top\]' % re.escape(anchor), body)
+        m = re.search(r'(?ms)^<a id="%s"></a>\n+### [^\n]*\n\n([^\n]*)\n\n(.*?)\n\n<sub>\[Back to the top\]' % re.escape(anchor), body)
         section = m[2] if m else ""
         shots = re.findall(r"!\[([^\]]*)\]\((screenshots/[^)]+)\)", section)
         paras = [p for p in section.split("\n\n") if p.strip() and not p.lstrip().startswith(("!", "|", "<", "-", "#"))]
         manifest = json.load(open(os.path.join(SRC, "plugins", pid, "plugin.json")))
-        plugins.append(dict(id=pid, name=name, anchor=anchor, cat=cat, blurb=blurb, what=what, can=can, shots=shots,
-                            intro=paras[0] if paras else what, api=manifest.get("api", 1), author=manifest.get("author", "")))
+        plugins.append(dict(src=SRC, open=SRC == SOURCES[0], id=pid, name=name, anchor=anchor, cat=cat, blurb=blurb, what=what, can=can, shots=shots,
+                            intro=paras[0] if paras else what, api=manifest.get("api", 1), author=manifest.get("author", ""), icon=manifest.get("icon", "icon.png")))
 
 # Pictures, next to the site's own.
 out_img = os.path.join(DOCS, "images", "plugins")
@@ -60,9 +61,11 @@ shutil.rmtree(out_img, ignore_errors=True)
 for p in plugins:
     d = os.path.join(out_img, p["id"])
     os.makedirs(d)
-    shutil.copy(os.path.join(SRC, "plugins", p["id"], "icon.png"), os.path.join(d, "icon.png"))
+    icon = "icon" + os.path.splitext(p["icon"])[1]
+    shutil.copy(os.path.join(p["src"], "plugins", p["id"], p["icon"]), os.path.join(d, icon))
+    p["icon"] = icon
     for _, path in p["shots"]:
-        shutil.copy(os.path.join(SRC, path), os.path.join(d, os.path.basename(path)))
+        shutil.copy(os.path.join(p["src"], path), os.path.join(d, os.path.basename(path)))
 
 # The landing page's look.
 index = open(os.path.join(DOCS, "index.html")).read()
@@ -82,7 +85,7 @@ def card(p):
         '<article class="pc-card" data-cat="%s" data-q="%s" data-id="%s">' % (slug(p["cat"]), html.escape((p["name"] + " " + text(p["what"]) + " " + p["cat"]).lower()), p["id"]) +
         '<button class="open" aria-label="%s: more">' % html.escape(p["name"]) +
         ('<div class="thumb"><img src="images/plugins/%s/%s" alt="" loading="lazy"></div>' % (p["id"], os.path.basename(shot[1])) if shot else '<div class="thumb none"></div>') +
-        '<div class="body"><div class="title"><img class="logo" src="images/plugins/%s/icon.png" alt="" width="48" height="48">' % p["id"] +
+        '<div class="body"><div class="title"><img class="logo" src="images/plugins/%s/%s" alt="" width="48" height="48">' % (p["id"], p["icon"]) +
         "<div><h3>%s</h3><span class=\"tag\">%s%s</span></div></div>" % (html.escape(p["name"]), icon_use(CAT_ICON.get(p["cat"], "i-plug")), html.escape(p["cat"])) +
         "<p>%s</p>" % text(p["what"]) +
         '<ul class="caps">%s</ul>' % "".join("<li>%s</li>" % html.escape(c) for c in caps) +
@@ -93,15 +96,15 @@ def detail(p):
     caps = [c.strip() for c in text(p["can"]).split("·")]
     gallery = "".join('<img src="images/plugins/%s/%s" alt="%s" loading="lazy">' % (p["id"], os.path.basename(path), html.escape(alt)) for alt, path in p["shots"])
     return (
-        '<template id="t-%s"><div class="d-head"><img class="logo" src="images/plugins/%s/icon.png" alt="" width="72" height="72"><div>' % (p["id"], p["id"]) +
+        '<template id="t-%s"><div class="d-head"><img class="logo" src="images/plugins/%s/%s" alt="" width="72" height="72"><div>' % (p["id"], p["id"], p["icon"]) +
         '<h2>%s</h2><p class="d-meta"><span class="tag">%s%s</span>%s<span>%s</span></p></div></div>' % (
             html.escape(p["name"]), icon_use(CAT_ICON.get(p["cat"], "i-plug")), html.escape(p["cat"]),
-            '<span class="tag soft">Needs Mirmire 1.3.8</span>' if p["api"] >= 6 else "", html.escape(p["author"])) +
+            '<span class="tag soft">Needs Mirmire %s</span>' % ("1.6.24" if p["api"] >= 12 else "1.3.8") if p["api"] >= 6 else "", html.escape(p["author"])) +
         "<p class=\"d-intro\">%s</p>" % inline(p["intro"]) +
         '<ul class="caps">%s</ul>' % "".join("<li>%s%s</li>" % (icon_use("i-check"), html.escape(c)) for c in caps) +
         ('<div class="d-gallery">%s</div>' % gallery if gallery else "") +
-        '<div class="d-actions"><a class="btn primary small" href="%s#%s">%sRead all about it</a><a class="btn ghost small" href="%s/tree/main/plugins/%s">%sIts files</a></div>' % (
-            REPO, p["anchor"], icon_use("i-book"), REPO, p["id"], icon_use("i-code")) +
+        ('<div class="d-actions"><a class="btn primary small" href="%s#%s">%sRead all about it</a><a class="btn ghost small" href="%s/tree/main/plugins/%s">%sIts files</a></div>' % (
+            REPO, p["anchor"], icon_use("i-book"), REPO, p["id"], icon_use("i-code")) if p["open"] else "") +
         "</template>")
 
 
@@ -112,7 +115,7 @@ groups = "".join(
     '<section class="pc-group" data-cat="%s"><div class="g-head"><h2>%s%s</h2><p>%s</p></div><div class="pc-grid">%s</div></section>' % (
         slug(c), icon_use(CAT_ICON.get(c, "i-plug")), html.escape(c), inline(next(p["blurb"] for p in plugins if p["cat"] == c)),
         "".join(card(p) for p in plugins if p["cat"] == c)) for c in order)
-strip = "".join('<img src="images/plugins/%s/icon.png" alt="" width="56" height="56" style="--n:%d">' % (p["id"], i) for i, p in enumerate(plugins))
+strip = "".join('<img src="images/plugins/%s/%s" alt="" width="56" height="56" style="--n:%d">' % (p["id"], p["icon"], i) for i, p in enumerate(plugins))
 
 page = """<!doctype html>
 <html lang="en">
@@ -136,7 +139,7 @@ page = """<!doctype html>
     .cat-hero p.lead { font-size: 19px; color: var(--ink-2); margin: 0 auto 26px; max-width: 640px; }
     .cat-hero .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .logos { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 34px auto 0; max-width: 760px; }
-    .logos img { width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 10px 24px var(--shadow); animation: pc-rise .6s backwards; animation-delay: calc(var(--n) * 35ms); }
+    .logos img { object-fit: contain; width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 10px 24px var(--shadow); animation: pc-rise .6s backwards; animation-delay: calc(var(--n) * 35ms); }
     @keyframes pc-rise { from { opacity: 0; transform: translateY(10px) scale(.92); } }
     @media (prefers-reduced-motion: reduce) { .logos img { animation: none; } }
 
@@ -169,7 +172,7 @@ page = """<!doctype html>
     .thumb img { max-width: 100%%; max-height: 100%%; object-fit: contain; border-radius: 10px; box-shadow: 0 8px 22px var(--shadow); }
     .pc-card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .title { display: flex; align-items: center; gap: 12px; }
-    .logo { width: 48px; height: 48px; border-radius: 13px; flex: none; box-shadow: 0 6px 16px var(--shadow); }
+    .logo { object-fit: contain; width: 48px; height: 48px; border-radius: 13px; flex: none; box-shadow: 0 6px 16px var(--shadow); }
     .title h3 { margin: 0; font-size: 20px; line-height: 1.15; }
     .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; letter-spacing: .3px; color: var(--accent-text); }
     .tag .i { font-size: 13px; }
