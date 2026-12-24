@@ -45,9 +45,9 @@ Paths must stay inside the pack (no `..`, no absolute paths). You can omit the m
 
 ### A matching Big Picture
 
-`"bigPicture": "frost"` names a Big Picture plugin from the plugin catalog that the theme was made to go with. When a player chooses the theme, Mirmire asks whether to use that Big Picture too, and installs it from the catalog if they say yes. Saying no keeps their Big Picture as it is; nothing changes until they answer. The Frost theme offers the Frost Big Picture this way. In the theme catalog, a theme that names none is still matched with a Big Picture that has the same id or name, and the question comes before anything is downloaded.
+`"bigPicture": "frost"` names a Big Picture plugin from the plugin catalog that the theme was made to go with. When a player chooses the theme, Mirmire asks whether to use that Big Picture too, and installs it from the catalog if they say yes. Saying no keeps their Big Picture as it is; nothing changes until they answer. The Frost theme offers the Frost Big Picture this way, and [Homestead](https://github.com/Mirmire-Launcher/mirmire-specials), one of Mirmire's own special themes, offers the Homestead one. In the theme catalog, a theme that names none is still matched with a Big Picture that has the same id or name, and the question comes before anything is downloaded. It works the other way around too: installing the Big Picture from the plugin store offers the theme, and removing one of the two asks whether the other should go as well (Mirmire 1.6.25 and later).
 
-`"onInstall": ["music", "weather"]` sets things up the first time a player installs the theme, and never when they update it. `"music"` turns theme music on (Settings › Look turns it off again). `"weather"` is for a theme that shows the weather: it asks for the player's city, unless a Weather widget already has one.
+`"onInstall": ["music", "weather"]` sets things up the first time a player installs the theme, and never when they update it. `"music"` turns theme music on (Settings › Look turns it off again). `"weather"` is for a theme that shows the weather: it asks for the player's city, unless a Weather widget already has one. Homestead uses both: its music starts with it, and its farm has the player's weather.
 
 ## Colors
 
