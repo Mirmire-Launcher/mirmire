@@ -270,12 +270,16 @@
       .btn, .card, .pillar, .ic, .shot, .gallery img { transition: none; }
     }
 
+    @media (max-width: 1180px) {
+      nav .links a:not(.btn) { white-space: nowrap; }
+      nav .links a.hide-sm .i, nav .links a.gh span { display: none; }
+    }
     @media (max-width: 1100px) {
       .studio .grid { grid-template-columns: 1fr 1fr; }
       nav .links a:not(.btn) { padding: 8px 8px; }
     }
+    @media (max-width: 1000px) { nav .links a.hide-sm { display: none; } }
     @media (max-width: 900px) {
-      nav .links a.hide-sm { display: none; }
       .hero { padding-top: 44px; }
       .hero .wrap.main, .row, .row.flip { grid-template-columns: 1fr; gap: 32px; }
       .hero .wrap.main { gap: 90px; }
@@ -437,8 +441,13 @@
     .dock-points b { display: block; color: var(--ink); font-family: Oxanium, sans-serif; font-size: 17px; margin-bottom: 2px; }
     .dock-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .dock-ctas small { color: var(--ink-3); font-size: 14px; }
+    .dock-side.two { grid-template-columns: repeat(2, 1fr); width: min(100%, 980px); margin: 0 auto; }
+    .skies { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .skies button { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink-2); background: var(--ghost); border: 1px solid var(--ghost-line); border-radius: 999px; padding: 9px 17px; cursor: pointer; transition: color .15s, background .15s; }
+    .skies button:hover { color: var(--ink); }
+    .skies button[aria-pressed="true"] { color: #241A11; background: linear-gradient(135deg, var(--pale), var(--gold)); border-color: transparent; }
     @media (max-width: 900px) { .dock-points { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .dock-side, .dock-points { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .dock-side, .dock-side.two, .dock-points { grid-template-columns: 1fr; } }
     .bezel.tv::after { content: ""; position: absolute; left: 36%; right: 36%; bottom: -22px; height: 22px; background: linear-gradient(180deg, #262B36, #181B23); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
 
     /* controller band */
@@ -618,6 +627,7 @@
       <div class="links">
         <a href="#story" class="hide-sm"><svg class="i"><use href="#i-sparkles"/></svg>How it works</a>
         <a href="#themes" class="hide-sm"><svg class="i"><use href="#i-palette"/></svg>Themes</a>
+        <a href="#specials" class="hide-sm"><svg class="i"><use href="#i-sun"/></svg>Specials</a>
         <a href="#features" class="hide-sm"><svg class="i"><use href="#i-image"/></svg>Features</a>
         <a href="#dock" class="hide-sm"><svg class="i"><use href="#i-tv"/></svg>Dock</a>
         <a href="catalog.html"><svg class="i"><use href="#i-plug"/></svg>Plugins</a>
@@ -723,6 +733,40 @@
     </div></div>
   </section>
 
+  <section id="specials">
+    <div class="wrap">
+      <p class="kicker">Mirmire Specials</p>
+      <h2>Homestead, a farm that keeps your time</h2>
+      <p class="sub">Specials are themes and Big Pictures we make to go together. The first is a living pixel-art farm: it follows your season, your clock and your weather, and your games grow on it. Pick a sky.</p>
+      <div class="dock reveal">
+        <figure class="scr"><div class="bezel"><img class="shot" id="sky" src="images/site/homestead-snow.jpg" alt="Homestead in winter: snow on the cottage, the trees and the fences" loading="lazy" width="1280" height="576"></div></figure>
+        <div class="skies" role="group" aria-label="Homestead's seasons and weather">
+          <button type="button" data-sky="spring" data-alt="Homestead in spring: blossom, willows and green grass" aria-pressed="false">Spring</button>
+          <button type="button" data-sky="summer" data-alt="Homestead in summer: apple trees and full hedges" aria-pressed="false">Summer</button>
+          <button type="button" data-sky="autumn" data-alt="Homestead in autumn: red and gold leaves" aria-pressed="false">Autumn</button>
+          <button type="button" data-sky="snow" data-alt="Homestead in winter: snow on the cottage, the trees and the fences" aria-pressed="true">Winter</button>
+          <button type="button" data-sky="rain" data-alt="Homestead in the rain" aria-pressed="false">Rain</button>
+          <button type="button" data-sky="storm" data-alt="Homestead in a storm at night" aria-pressed="false">Storm</button>
+          <button type="button" data-sky="fog" data-alt="Homestead in the fog" aria-pressed="false">Fog</button>
+          <button type="button" data-sky="night" data-alt="Homestead in the dark, with lanterns and lit windows" aria-pressed="false">Night</button>
+        </div>
+        <div class="dock-side two">
+          <figure class="scr"><div class="bezel"><img class="shot" src="images/site/homestead-theme-home.jpg" alt="The Homestead theme on Mirmire's Home page: wooden panels over the snowy farm" loading="lazy"></div><figcaption>The theme<small>Carved wooden menus over the farm, on every page of Mirmire.</small></figcaption></figure>
+          <figure class="scr"><div class="bezel"><img class="shot" src="images/site/homestead-theme-consoles.jpg" alt="The Homestead theme's console list, with a drawn icon for each console" loading="lazy"></div><figcaption>Its own console art<small>An icon drawn for each console.</small></figcaption></figure>
+        </div>
+      </div>
+      <ul class="dock-points reveal">
+        <li><b>A Big Picture to match</b>Consoles and games are garden plots, and a farmer walks to the one you choose. Install the theme and Mirmire offers it too.</li>
+        <li><b>Your weather</b>Choose your city once. When it rains outside, it rains on the farm.</li>
+        <li><b>Its own music</b>An 18-track score follows the season, the hour and holidays such as Dashain and Tihar.</li>
+      </ul>
+      <div class="dock-ctas reveal">
+        <a class="btn primary" href="https://github.com/Mirmire-Launcher/mirmire-specials"><svg class="i"><use href="#i-sparkles"/></svg>See Mirmire Specials</a>
+        <small>Free, in Settings › Themes and Settings › Plugins › Store. Needs Mirmire 1.6.24 or later. The theme is 95 MB and the Big Picture 36 MB.</small>
+      </div>
+    </div>
+  </section>
+
   <section id="screens">
     <div class="wrap">
       <p class="kicker">Every screen</p>
@@ -816,6 +860,7 @@
         <a href="GUIDE.html"><svg class="i"><use href="#i-book"/></svg>User guide</a>
         <a href="theme-maker/"><svg class="i"><use href="#i-palette"/></svg>Theme Studio</a>
         <a href="catalog.html"><svg class="i"><use href="#i-plug"/></svg>Plugin catalog</a>
+        <a href="https://github.com/Mirmire-Launcher/mirmire-specials"><svg class="i"><use href="#i-sun"/></svg>Mirmire Specials</a>
         <a href="https://mirmire-launcher.github.io/mirmire-dock/"><svg class="i"><use href="#i-tv"/></svg>Mirmire Dock</a>
         <a href="CREATING.html"><svg class="i"><use href="#i-pen"/></svg>Make themes</a>
         <a href="THEMES.html"><svg class="i"><use href="#i-code"/></svg>Theme format</a>
@@ -834,6 +879,12 @@
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem("mirmire-site-theme", next); } catch {}
     });
+    const sky = document.getElementById("sky"), skies = [...document.querySelectorAll("[data-sky]")];
+    skies.forEach((b) => b.addEventListener("click", () => {
+      sky.src = `images/site/homestead-${b.dataset.sky}.jpg`;
+      sky.alt = b.dataset.alt;
+      skies.forEach((o) => o.setAttribute("aria-pressed", o === b));
+    }));
     const dlg = document.getElementById("zoom");
     document.querySelectorAll(".gallery img, .shot").forEach((img) => img.addEventListener("click", () => {
       dlg.querySelector("img").src = img.src; dlg.querySelector("img").alt = img.alt; dlg.showModal();
