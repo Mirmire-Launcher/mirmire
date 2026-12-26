@@ -444,6 +444,8 @@
     .sp-head { display: flex; align-items: center; gap: 20px; margin: 0 0 14px; }
     .sp-head img { width: 116px; height: auto; flex: none; }
     .sp-head h2 { margin: 0; }
+    .sp-head.next { margin-top: clamp(72px, 10vw, 120px); }
+    .sp-head.next img { width: 88px; border-radius: 20px; }
     @media (max-width: 600px) { .sp-head { flex-direction: column; align-items: flex-start; gap: 10px; } }
     .dock-side.two { grid-template-columns: repeat(2, 1fr); width: min(100%, 980px); margin: 0 auto; }
     .skies { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -741,7 +743,7 @@
     <div class="wrap">
       <p class="kicker">Mirmire Specials</p>
       <div class="sp-head"><img src="images/plugins/homestead/icon.webp" alt="Homestead's logo: a cottage with a purple roof" width="920" height="680"><h2>Homestead, a farm that keeps your time</h2></div>
-      <p class="sub">Specials are themes and Big Pictures we make to go together. The first is a living pixel-art farm: it follows your season, your clock and your weather, and your games grow on it. Pick a sky.</p>
+      <p class="sub">Specials are themes and Big Pictures we make to go together. This one is a living pixel-art farm: it follows your season, your clock and your weather, and your games grow on it. Pick a sky.</p>
       <div class="dock reveal">
         <figure class="scr"><div class="bezel"><img class="shot" id="sky" src="images/site/homestead-snow.jpg" alt="Homestead in winter: snow on the cottage, the trees and the fences" loading="lazy" width="1280" height="576"></div></figure>
         <div class="skies" role="group" aria-label="Homestead's seasons and weather">
@@ -767,6 +769,32 @@
       <div class="dock-ctas reveal">
         <a class="btn primary" href="https://github.com/Mirmire-Launcher/mirmire-specials"><svg class="i"><use href="#i-sparkles"/></svg>See Mirmire Specials</a>
         <small>Free, in Settings › Themes and Settings › Plugins › Store. Needs Mirmire 1.6.24 or later. The theme is 95 MB and the Big Picture 36 MB.</small>
+      </div>
+      <div class="sp-head next" id="paper-tiger"><img src="images/plugins/paper-tiger/icon.png" alt="Paper Tiger's logo" width="192" height="192"><h2>Paper Tiger, a street to fight your way down</h2></div>
+      <p class="sub">A side-scrolling fighter for a game library. Every console is a shop on a neon street, there's trouble on every corner, and starting a game takes one good strike. Look around.</p>
+      <div class="dock reveal">
+        <figure class="scr"><div class="bezel"><img class="shot" id="street" src="images/site/paper-tiger-rain.jpg" alt="Paper Tiger in the rain: console shops on a wet neon street, with a kung fu fighter outside" loading="lazy" width="1280" height="576"></div></figure>
+        <div class="skies" role="group" aria-label="Paper Tiger's street">
+          <button type="button" data-street="entrance" data-alt="The way in: the fighter kicking through a brick wall with Mirmire's neon sign on it" aria-pressed="false">The way in</button>
+          <button type="button" data-street="rain" data-alt="Paper Tiger in the rain: console shops on a wet neon street, with a kung fu fighter outside" aria-pressed="true">Rain</button>
+          <button type="button" data-street="snow" data-alt="Paper Tiger in the snow: the fighter outside the Genesis shop, with a thug on each side" aria-pressed="false">Snow</button>
+          <button type="button" data-street="clear" data-alt="Paper Tiger under a clear sky" aria-pressed="false">Clear</button>
+          <button type="button" data-street="landmarks" data-alt="All games is a cinema under a full moon, beside a shrine for favorites" aria-pressed="false">Cinema and shrine</button>
+          <button type="button" data-street="wall" data-alt="Genesis games as posters on a brick wall" aria-pressed="false">Your games</button>
+        </div>
+        <div class="dock-side two">
+          <figure class="scr"><div class="bezel"><img class="shot" src="images/site/paper-tiger-theme-home.jpg" alt="The Paper Tiger theme's Home: a ticket machine with the last games played, and a ticket for the selected one" loading="lazy"></div><figcaption>The theme<small>A Japanese ticket machine: pick a game and its ticket comes out.</small></figcaption></figure>
+          <figure class="scr"><div class="bezel"><img class="shot" src="images/site/paper-tiger-theme-consoles.jpg" alt="The Paper Tiger theme's consoles, each with a lit icon, and a ticket for the Nintendo 64" loading="lazy"></div><figcaption>A ticket for every console<small>Your games, what you played last and for how long.</small></figcaption></figure>
+        </div>
+      </div>
+      <ul class="dock-points reveal">
+        <li><b>One strike to play</b>He goes through the wall and runs until your game opens. A game on your storage downloads first.</li>
+        <li><b>Your weather</b>Rain, snow or a clear sky from your Weather widget, or the one you choose.</li>
+        <li><b>It sounds the part</b>Its own music, shouts and punches. When a wall comes down, the music stops for it.</li>
+      </ul>
+      <div class="dock-ctas reveal">
+        <a class="btn primary" href="https://github.com/Mirmire-Launcher/mirmire-specials#paper-tiger"><svg class="i"><use href="#i-sparkles"/></svg>See Paper Tiger</a>
+        <small>Free, in Settings › Themes and Settings › Plugins › Store. Needs Mirmire 1.6.27 or later. The theme is 11 MB and the Big Picture 16 MB.</small>
       </div>
     </div>
   </section>
@@ -883,12 +911,15 @@
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem("mirmire-site-theme", next); } catch {}
     });
-    const sky = document.getElementById("sky"), skies = [...document.querySelectorAll("[data-sky]")];
-    skies.forEach((b) => b.addEventListener("click", () => {
-      sky.src = `images/site/homestead-${b.dataset.sky}.jpg`;
-      sky.alt = b.dataset.alt;
-      skies.forEach((o) => o.setAttribute("aria-pressed", o === b));
-    }));
+    // Each special has a large picture, with buttons for what it shows.
+    [["sky", "homestead"], ["street", "paper-tiger"]].forEach(([key, name]) => {
+      const pic = document.getElementById(key), views = [...document.querySelectorAll(`[data-${key}]`)];
+      views.forEach((b) => b.addEventListener("click", () => {
+        pic.src = `images/site/${name}-${b.dataset[key]}.jpg`;
+        pic.alt = b.dataset.alt;
+        views.forEach((o) => o.setAttribute("aria-pressed", o === b));
+      }));
+    });
     const dlg = document.getElementById("zoom");
     document.querySelectorAll(".gallery img, .shot").forEach((img) => img.addEventListener("click", () => {
       dlg.querySelector("img").src = img.src; dlg.querySelector("img").alt = img.alt; dlg.showModal();
@@ -1196,6 +1227,7 @@
         ["Channel 3", "An old television: a pixel menu on a tube with scanlines, each console on its own channel, snow between channels and its own chip sounds."],
         ["Frost", "Frosted glass over the selected game's artwork: your games in a row of rounded tiles, with the time and a dock of shortcuts on panes of glass tinted by the art.", "plugins/frost/frost"],
         ["Homestead", "A pixel-art farm: consoles and games are garden plots, a farmer walks to the one you choose, and the season, light, weather and music follow yours.", "plugins/homestead/homestead-consoles"],
+        ["Paper Tiger", "A side-scrolling fighter: every console is a shop on a neon street, its games are posters on the wall, and a game starts with a strike that brings the wall down.", "plugins/paper-tiger/paper-tiger-street"],
       ] },
       { name: "Homelab", plugins: true, icon: "i-server", shot: "plugins/home-assistant/home-assistant-page", items: [
         ["Home Assistant", "The lights, sensors, locks, doors, climate and media you pick, with what each is doing, and a press to switch them.", "plugins/home-assistant/home-assistant-page"],
@@ -1218,7 +1250,7 @@
         ["Play Calendar", "A heatmap of the days you played, with your streaks.", "plugins/play-calendar/play-calendar"],
         ["Speedrun clock", "The world record for the game you played last, from speedrun.com.", "plugins/speedrun-clock/speedrun-clock"],
         ["Sky Clock", "A clock over the sky outside, with the forecast for up to three cities.", "plugins/sky-clock/sky-clock"],
-        ["All 27, in the catalog", "Install any of them in a few presses in Settings › Plugins › Store. Plugins for other services are unofficial. <a href=\"catalog.html\">Browse the plugin catalog</a>"],
+        ["All 28, in the catalog", "Install any of them in a few presses in Settings › Plugins › Store. Plugins for other services are unofficial. <a href=\"catalog.html\">Browse the plugin catalog</a>"],
       ] },
       { name: "Theme Studio", icon: "i-palette", shot: "theme-studio", items: [
         ["Live preview", "Home, the games list, a game's page, Spotlight and Settings update as you edit. Move around with the arrow keys and hear your sounds.", "theme-studio"],
@@ -1231,13 +1263,14 @@
         ["Home Assistant", "Dim the lights when a game starts on the TV, or run any scene or script when you play, stop or step away.", "69-home-assistant"],
         ["Themes", "Built-in themes and a <a href=\"https://github.com/Mirmire-Launcher/mirmire-themes\">catalog</a> of ones other players share, with console icon packs.", "95-themes"],
         ["Homestead", "A theme that is a living pixel-art farm. Trees turn with your seasons, lanterns light at dusk, and when it rains outside, it rains on the farm. It has its own music, and a Big Picture to match.", "85g-theme-homestead"],
+        ["Paper Tiger", "A theme set on a neon backstreet, with a Japanese ticket machine for a menu. Pick a game and its ticket comes out. It has your weather, its own music, and a Big Picture you fight your way through.", "85i-theme-paper-tiger"],
         ["See it before you install it", "Install on a theme, icon pack or plugin shows its screenshots, its size and what it can do. Nothing is downloaded until you say so.", "95-themes"],
       ] },
     ];
     const HEADLINES = { "Library": "Every game, wherever it lives", "Game page": "One page for each game", "Emulators": "Emulators, set up for you",
       "Saves and devices": "Your progress follows you", "Home and widgets": "A home screen you build", "Dual screen": "Two screens, both put to work", "TV": "Made for the TV", "Theme Studio": "Design your own look, in your browser",
-      "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, eight more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
-    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 27 plugins. Keep scrolling.`;
+      "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, nine more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
+    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 28 plugins. Keep scrolling.`;
     const fxGroups = document.getElementById("fx-groups");
     FEATURES.forEach((g, gi) => {
       const shown = g.items.filter((it) => it[2]), rest = g.items.filter((it) => !it[2]);

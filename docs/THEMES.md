@@ -45,7 +45,7 @@ Paths must stay inside the pack (no `..`, no absolute paths). You can omit the m
 
 ### A matching Big Picture
 
-`"bigPicture": "frost"` names a Big Picture plugin from the plugin catalog that the theme was made to go with. When a player chooses the theme, Mirmire asks whether to use that Big Picture too, and installs it from the catalog if they say yes. Saying no keeps their Big Picture as it is; nothing changes until they answer. The Frost theme offers the Frost Big Picture this way, and [Homestead](https://github.com/Mirmire-Launcher/mirmire-specials), one of Mirmire's own special themes, offers the Homestead one. In the theme catalog, a theme that names none is still matched with a Big Picture that has the same id or name, and the question comes before anything is downloaded. It works the other way around too: installing the Big Picture from the plugin store offers the theme, and removing one of the two asks whether the other should go as well (Mirmire 1.6.25 and later).
+`"bigPicture": "frost"` names a Big Picture plugin from the plugin catalog that the theme was made to go with. When a player chooses the theme, Mirmire asks whether to use that Big Picture too, and installs it from the catalog if they say yes. Saying no keeps their Big Picture as it is; nothing changes until they answer. The Frost theme offers the Frost Big Picture this way, and [Homestead](https://github.com/Mirmire-Launcher/mirmire-specials), one of Mirmire's own special themes, offers the Homestead one; so does Paper Tiger. In the theme catalog, a theme that names none is still matched with a Big Picture that has the same id or name, and the question comes before anything is downloaded. It works the other way around too: installing the Big Picture from the plugin store offers the theme, and removing one of the two asks whether the other should go as well (Mirmire 1.6.25 and later).
 
 `"onInstall": ["music", "weather"]` sets things up the first time a player installs the theme, and never when they update it. `"music"` turns theme music on (Settings › Look turns it off again). `"weather"` is for a theme that shows the weather: it asks for the player's city, unless a Weather widget already has one. Homestead uses both: its music starts with it, and its farm has the player's weather.
 
@@ -77,13 +77,28 @@ Paths must stay inside the pack (no `..`, no absolute paths). You can omit the m
 | `focusedBorderWidth` | 1–8 | Controller / keyboard outline. Default 3. |
 | `font` | `monospace`, `sans`, `serif`, `cursive`, `file:fonts/Custom.ttf` | TTF or OTF, licensed for distribution. Prefer under 2 MB. |
 | `headerStyle` | `PLAIN`, `BOLD_CAPS`, `UNDERLINED` | Section titles. |
-| `navigation` | `rail` / `side` or `top` | Home menu this theme is designed for. Users can override it in Layout. |
+| `navigation` | `rail` / `side`, `top` or `machine` | Home menu this theme is designed for. Users can override `rail` and `top` in Layout. `machine` (Mirmire 1.6.27) draws Home as a ticket machine; see [Ticket machine](#ticket-machine). |
 | `tiles` | object, see below | A soft repeating pattern behind everything, used when the theme has no wallpaper. |
 | `focus` | `outline`, `corners` or `frame` | How the selected tile is marked: the usual outline, corner brackets, or a thick frame. Default `outline`. |
 | `focusColor` | color | Color of that mark. Defaults to `primary`. |
 | `bezel` | `true` / `false` | Plain cards in the surface color with a soft shadow; console icons fill the card and game art sits inset, like apps on a handheld's home menu. |
 | `glass` | `true` / `false` | See-through cards, tiles, Home panels and popups with a bright rim, so the wallpaper shows through them. Popups also blur the screen behind them on Android 12 and later. Suits a soft wallpaper such as blurred glows. |
 | `stockWallpaper` | `true` / `false` | `false` shows a gradient from `primary` to `background` when the theme has no wallpaper or `tiles`, like the built-in Mirmire theme. By default Mirmire's own wallpaper is used. |
+
+### Ticket machine
+
+`"navigation": "machine"` replaces the home menu with a ticket machine, as Mirmire's Paper Tiger theme has: buttons for every page on its front, and a ticket beside it for the selected game or console. It needs a logo in `assets.dashboardLogo`, and takes its pictures from `assets.machine`, all of them optional:
+
+| Name | Picture |
+| --- | --- |
+| `roof`, `marquee`, `panel`, `body` | The machine's roof, the lit sign with the logo, its front, and the case around it |
+| `lantern` | Hangs at each end of the roof and sways |
+| `wall`, `street` | What it stands against, and the ground |
+| `hero` | A character beside it: four frames side by side |
+| `hero-jump`, `hero-palm`, `hero-kick`, `hero-punch`, `hero-run`, `hero-air-palm` | The character's moves when the page changes. `hero-run` has eight frames and `hero-air-palm` one |
+| `pet` | A small companion |
+
+An older Mirmire shows the side menu instead. With Mirmire's animations off, everything holds still.
 
 ### Tiles
 

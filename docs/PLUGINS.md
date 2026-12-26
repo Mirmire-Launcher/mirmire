@@ -55,7 +55,7 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `dialogs` | Optional, for a Big Picture. `"glass"` makes Mirmire's own popups over your page, such as Quick settings, search and a parent's PIN, see-through frosted glass with a bright rim instead of solid, to suit a Big Picture drawn as glass. The glass blurs what's behind it on Android 12 and later; elsewhere, and while Battery Saver turns blur off, it is more solid so text stays readable. An older Mirmire ignores it. |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`; `homecontext`, `mirmire.bigPicture.home()` and the `opening` sound need `11`; `soundtrack` needs `12`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`; `homecontext`, `mirmire.bigPicture.home()` and the `opening` sound need `11`; `soundtrack` needs `12`; `mirmire.bigPicture.sound()` and `pauseMusic()`, and `mirmire.games.download()`, `downloading()` and `cancelDownload()`, need `13`. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Tall and Full
@@ -420,6 +420,10 @@ mirmire.bigPicture.home()      // { name, avatar?, animations, opening, configur
 
 // With the "library" permission, as well as everything a widget gets:
 mirmire.games.favorite(id, true)   // marks a game as a favorite, or not (false)
+mirmire.games.download(id)     // downloads a game that's only on the player's storage (API 13)
+mirmire.games.downloading(id)  // how that's going: { state: "waiting" | "running" | "done" | "failed", done: 0 to 1, error },
+                               // or null when you asked for none. Ask again every half second or so (API 13)
+mirmire.games.cancelDownload(id)   // calls it off (API 13)
 ```
 
 `mirmire.openSettings()`, `openPage()` and `openSite()` work as in a widget, and open over your Big Picture. `mirmire.bubble()` does nothing here: draw your own.
@@ -448,11 +452,13 @@ A Big Picture gets the player's theme sounds and music without doing anything: M
 | `launch` | A game starts |
 | `edge` | A press that nothing used, which is rare in a Big Picture |
 | `opening` | Your Big Picture opens, once each time the player enters Big Picture (API 11) |
+| Any other name, such as `crash` | You call `mirmire.bigPicture.sound("crash")` (API 13). Up to 8 of your own, in lowercase letters, numbers and dashes |
 
 - **Anything you leave out stays the theme's.** Supply only `move` and `select` and the rest of the sounds, and the music, are the player's theme's. With no `music`, the theme's music plays.
 - **Mirmire plays them,** so they follow the player's **Menu sounds** and **Background music** switches and volumes, and stop when a game starts. Your page doesn't play audio itself.
 - **Files** are WAV, OGG or MP3, inside the ZIP. Keep menu sounds short (under a second) and as WAV or OGG. Music tracks play in order and repeat; one track that loops cleanly is enough. Up to 8 tracks.
 - **Music for the season, the hour and the date (API 12):** `soundtrack` maps a scene or a date to a file. Mirmire looks for today's date (`"2026-10-20"`), then the day of any year (`"12-25"`), then the season and time of day (`"winter-night"`: `spring`, `summer`, `autumn` or `winter`, with `day` from 6:00, `dusk` from 17:00 or `night` from 20:00), and plays `music` when none fits. If your page has its own season or time setting, `mirmire.bigPicture.musicScene("summer-dusk")` picks that scene's track; a date still comes first. These files get up to 20 MB of their own on top of the 20 MB a plugin may have.
+- **A moment of silence (API 13):** `mirmire.bigPicture.pauseMusic(true)` holds the music, for an effect that should be heard alone, and `pauseMusic(false)` lets it go on.
 - **They play only while your Big Picture is on screen.** On a game's page or in Settings, the theme's are back.
 - Theme Studio doesn't add these fields: put the files in the ZIP and the two fields in `plugin.json` by hand, as with an options page.
 
