@@ -39,7 +39,7 @@ The guided setup walks through everything in about two minutes. **Next** moves o
 14. **Performance modes** (optional): a one-time setup, also used for stick lights on Retroid and AYN handhelds.
 15. **Stream from your PC** (only when Moonlight, Artemis or Steam Link is installed): turn on **Add Moonlight games** or **Add Steam Link** to set up the ones you use (see [Game streaming](#game-streaming-moonlight-and-steam-link)).
 16. **Trophies:** your RetroAchievements account (optional).
-17. **AI helper** (optional): Pixel Pal's hints and chat (see [AI](#ai)).
+17. **AI helper** (optional): Ask Mirmire's answers, and Pixel Pal's hints and chat (see [AI](#ai)).
 18. **Home Assistant** (optional): turn on **I use Home Assistant** to connect it (see [Home Assistant](#home-assistant)).
 19. **Plugins** (optional): turn plugins on or off, or add one from a ZIP (see [Plugins](#plugins)).
 20. **3D Big Picture** (optional): install Mirmire Cartouche, open or remove it, and turn on **Use as Big Picture** to make it your Big Picture (see [Big Picture in 3D](#big-picture-in-3d-mirmire-cartouche)). Skip it and Big Picture stays Mirmire's own.
@@ -397,13 +397,23 @@ To unlock achievements while you play, sign RetroArch in too, under **Unlock ach
 
 ## AI
 
-**Settings › AI** sets up the AI that Pixel Pal (and other plugins you allow) use for game hints and chat. Choose where it runs:
+**Settings › AI** has **Ask Mirmire** at the top, and under it sets up the AI that Ask Mirmire, Pixel Pal and other plugins you allow use. Choose where it runs:
 
 ![Settings › AI](../screenshots/63-settings-ai.jpg)
 
 - **Google Gemini**, **Groq** or **OpenRouter**: free tiers with your own API key. Press the "Get a free key" button to open the provider's page, paste the key and press **Save**.
 - **Other OpenAI-compatible server**: LM Studio or Ollama on your PC; enter its address.
 - **On this device**: downloads a model once, then works offline and nothing leaves the device. Small (344 MB), Medium (977 MB), Better (2.6 GB, about 6 GB of memory) or Best (3.7 GB, for devices with 8 GB of memory). Bigger models know more about games but take longer to answer.
+
+### Ask Mirmire
+
+Type a question about setting up or playing, such as "Why won't my PlayStation games start?" or "Where do BIOS files go?", or press one of the suggested ones, then **Ask** (Mirmire 1.6.28 and later).
+
+- **The answer comes from Mirmire's own notes:** this guide, its troubleshooting notes, each console's facts, the setup steps and what each Settings section holds. Under the answer, **From** lists the notes it used. An answer that isn't from the notes says **Not from Mirmire's notes: it may be wrong.**
+- **It knows this device:** its model and memory, your consoles and how many games each has, which emulator plays each, BIOS files that are missing, and the types of your libraries. So it can say that your PlayStation games don't start because the BIOS isn't there.
+- **A button takes you there:** when a Settings section fixes it, **Open Settings › …** under the answer opens that section.
+- **Without an AI set up,** it shows the notes that match your question instead, up to three, with the same button.
+- **What is sent:** with a model on this device, nothing leaves it. With a cloud AI or your own server, Ask Mirmire sends your question, the notes that match and that short list about the device; never the addresses of your libraries, accounts, passwords, keys or file paths.
 
 **While you play** (one screen): turn on **Pal over your games** and allow "Display over other apps" when Android asks. While a game runs, a small 💬 button sits in a corner: drag it wherever it's out of the way (it stays there), and tap it to chat with your pal without leaving the game. Its tips show beside the button for a few seconds without blocking touches. Press **B** or ✕ to close the chat; the pal goes away when you return to Mirmire, and its notification has a **Hide** button. To open the chat from a controller, turn on **Press both sticks to open the chat**: Android only lets apps see controller buttons in another app through Accessibility, so it sends you there to switch on "Mirmire: open Pixel Pal's chat in games". It watches only the two stick clicks, only while the pal is over a game, and can't read the screen or what you type.
 
