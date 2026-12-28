@@ -796,6 +796,31 @@
         <a class="btn primary" href="https://github.com/Mirmire-Launcher/mirmire-specials#paper-tiger"><svg class="i"><use href="#i-sparkles"/></svg>See Paper Tiger</a>
         <small>Free, in Settings › Themes and Settings › Plugins › Store. Needs Mirmire 1.6.27 or later. The theme is 11 MB and the Big Picture 16 MB.</small>
       </div>
+      <div class="sp-head next" id="seaglass"><img src="images/plugins/seaglass/icon.png" alt="Seaglass's logo: a beach house under a blue roof" width="192" height="192"><h2>Seaglass, a village by the sea</h2></div>
+      <p class="sub">Your library in 3D. Every console is a beach house on a boardwalk, the neighbours have opinions about your games, and the cove keeps your time of day. Take a walk.</p>
+      <div class="dock reveal">
+        <figure class="scr"><div class="bezel"><img class="shot" id="cove" src="images/site/seaglass-day.jpg" alt="Seaglass by day: a bear in a straw hat outside a beach house, with a rabbit neighbour and a crab on the boardwalk" loading="lazy" width="1280" height="720"></div></figure>
+        <div class="skies" role="group" aria-label="Seaglass's village">
+          <button type="button" data-cove="welcome" data-alt="Welcome to Seaglass Cove: the ferry sets out while the village loads" aria-pressed="false">The way in</button>
+          <button type="button" data-cove="day" data-alt="Seaglass by day: a bear in a straw hat outside a beach house, with a rabbit neighbour and a crab on the boardwalk" aria-pressed="true">Day</button>
+          <button type="button" data-cove="dusk" data-alt="Seaglass at dusk: the same boardwalk under an orange sky" aria-pressed="false">Dusk</button>
+          <button type="button" data-cove="night" data-alt="Seaglass at night: lit windows, lanterns and the moon on the water" aria-pressed="false">Night</button>
+          <button type="button" data-cove="inside" data-alt="Inside the NES house: covers on wooden shelves, and the selected game's details below" aria-pressed="false">Your games</button>
+        </div>
+        <div class="dock-side two">
+          <figure class="scr"><div class="bezel"><img class="shot" src="images/site/seaglass-theme-home.jpg" alt="The Seaglass theme's Home: the game to continue on a card, and the boardwalk's houses below" loading="lazy"></div><figcaption>The theme<small>Home is a boardwalk, with a house for every console.</small></figcaption></figure>
+          <figure class="scr"><div class="bezel"><img class="shot" src="images/site/seaglass-theme-consoles.jpg" alt="The Seaglass theme's consoles, each with its controller on a cream tile" loading="lazy"></div><figcaption>Your consoles<small>Cream tiles and sea-green buttons over the village.</small></figcaption></figure>
+        </div>
+      </div>
+      <ul class="dock-points reveal">
+        <li><b>Different each visit</b>The houses, their colors and who lives where are dealt again every time.</li>
+        <li><b>Your clock and weather</b>Daylight, dusk at 17:00 and night at 20:00, with rain from your Weather widget.</li>
+        <li><b>It sounds the part</b>Music for the morning, the day, dusk and the night, over the sound of the shore.</li>
+      </ul>
+      <div class="dock-ctas reveal">
+        <a class="btn primary" href="https://github.com/Mirmire-Launcher/mirmire-specials#seaglass"><svg class="i"><use href="#i-sparkles"/></svg>See Seaglass</a>
+        <small>Free, in Settings › Themes and Settings › Plugins › Store. Needs Mirmire 1.6.28 or later. The theme is 10 MB and the Big Picture 10 MB.</small>
+      </div>
     </div>
   </section>
 
@@ -912,7 +937,7 @@
       try { localStorage.setItem("mirmire-site-theme", next); } catch {}
     });
     // Each special has a large picture, with buttons for what it shows.
-    [["sky", "homestead"], ["street", "paper-tiger"]].forEach(([key, name]) => {
+    [["sky", "homestead"], ["street", "paper-tiger"], ["cove", "seaglass"]].forEach(([key, name]) => {
       const pic = document.getElementById(key), views = [...document.querySelectorAll(`[data-${key}]`)];
       views.forEach((b) => b.addEventListener("click", () => {
         pic.src = `images/site/${name}-${b.dataset[key]}.jpg`;
@@ -1228,6 +1253,7 @@
         ["Frost", "Frosted glass over the selected game's artwork: your games in a row of rounded tiles, with the time and a dock of shortcuts on panes of glass tinted by the art.", "plugins/frost/frost"],
         ["Homestead", "A pixel-art farm: consoles and games are garden plots, a farmer walks to the one you choose, and the season, light, weather and music follow yours.", "plugins/homestead/homestead-consoles"],
         ["Paper Tiger", "A side-scrolling fighter: every console is a shop on a neon street, its games are posters on the wall, and a game starts with a strike that brings the wall down.", "plugins/paper-tiger/paper-tiger-street"],
+        ["Seaglass", "A village by the sea in 3D: every console is a beach house on a boardwalk, your games stand on the shelves inside, and daylight, dusk and night follow your clock.", "plugins/seaglass/seaglass-village"],
       ] },
       { name: "Homelab", plugins: true, icon: "i-server", shot: "plugins/home-assistant/home-assistant-page", items: [
         ["Home Assistant", "The lights, sensors, locks, doors, climate and media you pick, with what each is doing, and a press to switch them.", "plugins/home-assistant/home-assistant-page"],
@@ -1264,13 +1290,14 @@
         ["Themes", "Built-in themes and a <a href=\"https://github.com/Mirmire-Launcher/mirmire-themes\">catalog</a> of ones other players share, with console icon packs.", "95-themes"],
         ["Homestead", "A theme that is a living pixel-art farm. Trees turn with your seasons, lanterns light at dusk, and when it rains outside, it rains on the farm. It has its own music, and a Big Picture to match.", "85g-theme-homestead"],
         ["Paper Tiger", "A theme set on a neon backstreet, with a Japanese ticket machine for a menu. Pick a game and its ticket comes out. It has your weather, its own music, and a Big Picture you fight your way through.", "85i-theme-paper-tiger"],
+        ["Seaglass", "A theme set in a beach village. Home is a boardwalk with a house for every console, a ferry carries you into a game, and the shore plays under its own music. It has a 3D Big Picture to match.", "85k-theme-seaglass"],
         ["See it before you install it", "Install on a theme, icon pack or plugin shows its screenshots, its size and what it can do. Nothing is downloaded until you say so.", "95-themes"],
       ] },
     ];
     const HEADLINES = { "Library": "Every game, wherever it lives", "Game page": "One page for each game", "Emulators": "Emulators, set up for you",
       "Saves and devices": "Your progress follows you", "Home and widgets": "A home screen you build", "Dual screen": "Two screens, both put to work", "TV": "Made for the TV", "Theme Studio": "Design your own look, in your browser",
       "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, nine more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
-    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 28 plugins. Keep scrolling.`;
+    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 29 plugins. Keep scrolling.`;
     const fxGroups = document.getElementById("fx-groups");
     FEATURES.forEach((g, gi) => {
       const shown = g.items.filter((it) => it[2]), rest = g.items.filter((it) => !it[2]);

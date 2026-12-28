@@ -53,9 +53,10 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `category` | Optional, for a widget: what it's about in a word or two, such as `"Emulators"`, `"Play stats"`, `"Clock and weather"` or `"Device"`. **Settings › Plugins** lists plugins under these headings; use one that's already there if it fits. Without it, a widget is under **Other widgets**. A Big Picture is always under **Big Picture**. |
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `dialogs` | Optional, for a Big Picture. `"glass"` makes Mirmire's own popups over your page, such as Quick settings, search and a parent's PIN, see-through frosted glass with a bright rim instead of solid, to suit a Big Picture drawn as glass. The glass blurs what's behind it on Android 12 and later; elsewhere, and while Battery Saver turns blur off, it is more solid so text stays readable. An older Mirmire ignores it. |
+| `secondScreen` | Optional, for a Big Picture. A page of its own for a handheld's second screen, such as `"companion.html"`. See [A second screen of your own](#a-second-screen-of-your-own). An older Mirmire ignores it. |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`; `homecontext`, `mirmire.bigPicture.home()` and the `opening` sound need `11`; `soundtrack` needs `12`; `mirmire.bigPicture.sound()` and `pauseMusic()`, and `mirmire.games.download()`, `downloading()` and `cancelDownload()`, need `13`. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`; `homecontext`, `mirmire.bigPicture.home()` and the `opening` sound need `11`; `soundtrack` needs `12`; `mirmire.bigPicture.sound()` and `pauseMusic()`, and `mirmire.games.download()`, `downloading()` and `cancelDownload()`, need `13`; `secondScreen` and `mirmire.bigPicture.post()` come with `14`, and need no `api` when you check for them. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Tall and Full
@@ -128,7 +129,9 @@ mirmire.games.art(id, "box", 300)
                          // "box3d", "screenshot", "title", "mix", "cart", "fanart" and "marquee" (its logo). The last
                          // argument is the largest side in pixels (48 to 1920; 480 when left out). Mirmire answers it
                          // from wherever the artwork is kept, so it needs no "internet" permission. Each kind but
-                         // "marquee" falls back to another picture of the game; a game with none answers 404
+                         // "marquee" falls back to another picture of the game. A game with no picture at all gets
+                         // a stand-in cover from Mirmire for "box", "box3d", "mix" and "cart" (a plain case with its
+                         // console's icon and its title); "screenshot", "title" and "fanart" answer 404
                          // From API 8 also "spine" and "back": scans of the box's spine and back. Like "marquee" they have no
                          // stand-in, so most games answer 404; draw your own when the picture fails to load
 mirmire.games.video(id)  // an address for the game's video, to use as a <video> src (API 8). See below
@@ -457,10 +460,36 @@ A Big Picture gets the player's theme sounds and music without doing anything: M
 - **Anything you leave out stays the theme's.** Supply only `move` and `select` and the rest of the sounds, and the music, are the player's theme's. With no `music`, the theme's music plays.
 - **Mirmire plays them,** so they follow the player's **Menu sounds** and **Background music** switches and volumes, and stop when a game starts. Your page doesn't play audio itself.
 - **Files** are WAV, OGG or MP3, inside the ZIP. Keep menu sounds short (under a second) and as WAV or OGG. Music tracks play in order and repeat; one track that loops cleanly is enough. Up to 8 tracks.
-- **Music for the season, the hour and the date (API 12):** `soundtrack` maps a scene or a date to a file. Mirmire looks for today's date (`"2026-10-20"`), then the day of any year (`"12-25"`), then the season and time of day (`"winter-night"`: `spring`, `summer`, `autumn` or `winter`, with `day` from 6:00, `dusk` from 17:00 or `night` from 20:00), and plays `music` when none fits. If your page has its own season or time setting, `mirmire.bigPicture.musicScene("summer-dusk")` picks that scene's track; a date still comes first. These files get up to 20 MB of their own on top of the 20 MB a plugin may have.
+- **Music for the season, the hour and the date (API 12):** `soundtrack` maps a scene or a date to a file. Mirmire looks for today's date (`"2026-10-20"`), then the day of any year (`"12-25"`), then `"morning"` (from 6:00 until noon, Mirmire 1.6.28), then the season and time of day (`"winter-night"`: `spring`, `summer`, `autumn` or `winter`, with `day` from 6:00, `dusk` from 17:00 or `night` from 20:00), and plays `music` when none fits. If your page has its own season or time setting, `mirmire.bigPicture.musicScene("summer-dusk")` picks that scene's track; a date still comes first. These files get up to 20 MB of their own on top of the 20 MB a plugin may have.
 - **A moment of silence (API 13):** `mirmire.bigPicture.pauseMusic(true)` holds the music, for an effect that should be heard alone, and `pauseMusic(false)` lets it go on.
 - **They play only while your Big Picture is on screen.** On a game's page or in Settings, the theme's are back.
 - Theme Studio doesn't add these fields: put the files in the ZIP and the two fields in `plugin.json` by hand, as with an options page.
+
+### A second screen of your own
+
+On a handheld with two screens, Mirmire shows the selected game's details, or the player's widgets, on the second one. From API 14 a Big Picture can draw that screen too: name a page in `plugin.json`, and Mirmire shows it there while your Big Picture is on the main screen.
+
+```json
+"secondScreen": "companion.html"
+```
+
+- **It is another page of the same plugin,** with the same `window.mirmire`, permissions and storage. `mirmire.size` is `"secondscreen"`. It is played by touch: it gets no `mirmire:button` events, and the controller stays with your main page.
+- **The two pages talk with `mirmire.bigPicture.post(message)`.** The other page gets a `mirmire:message` event whose `detail` is what you posted (anything JSON can hold, up to 16 KB). Post what's selected from the main page, and what was tapped from the second:
+
+```js
+// index.html
+mirmire.bigPicture.post({ type: "state", game: selected.id });
+window.addEventListener("mirmire:message", (e) => { if (e.detail.type === "play") start(e.detail.game); });
+
+// companion.html
+window.addEventListener("mirmire:message", (e) => { if (e.detail.type === "state") show(e.detail.game); });
+startButton.onclick = () => mirmire.bigPicture.post({ type: "play", game: shown });
+mirmire.bigPicture.post({ type: "hello" });   // it loads after the main page: ask for what's selected
+```
+
+- **A message to a page that isn't there is dropped,** as on a device with one screen. Keep the main page whole without it.
+- **Keep calling `mirmire.bigPicture.select(id)`** all the same: an older Mirmire, and one where the player turned the second screen off, use it.
+- Launching a DS, 3DS or Wii U game hands the second screen to the emulator, as always.
 
 ### Phones: the camera cutout and touch
 
