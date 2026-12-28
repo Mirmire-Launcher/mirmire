@@ -409,6 +409,8 @@ To unlock achievements while you play, sign RetroArch in too, under **Unlock ach
 
 Type a question about setting up or playing, such as "Why won't my PlayStation games start?" or "Where do BIOS files go?", or press one of the suggested ones, then **Ask** (Mirmire 1.6.28 and later).
 
+![Ask Mirmire answering "Where do BIOS files go?", with the note it used and a button to Settings › RetroArch](../screenshots/63b-ask-mirmire.jpg)
+
 - **The answer comes from Mirmire's own notes:** this guide, its troubleshooting notes, each console's facts, the setup steps and what each Settings section holds. Under the answer, **From** lists the notes it used. An answer that isn't from the notes says **Not from Mirmire's notes: it may be wrong.**
 - **It knows this device:** its model and memory, your consoles and how many games each has, which emulator plays each, BIOS files that are missing, and the types of your libraries. So it can say that your PlayStation games don't start because the BIOS isn't there.
 - **A button takes you there:** when a Settings section fixes it, **Open Settings › …** under the answer opens that section.

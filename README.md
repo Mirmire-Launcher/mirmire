@@ -187,6 +187,8 @@ On Retroid and AYN handhelds, the stick lights follow the theme, the battery lev
 - **AI, if you want it:** turn it on in **Settings › AI** and Pixel Pal shares tips about the game you just played, chats when you're stuck and can float over the game. Use a free cloud AI (Gemini, Groq or OpenRouter) with your own key, your own server, or a model that runs offline on the device. Only game titles, consoles and what you type are sent.
 - **Ask Mirmire:** in **Settings › AI**, ask why a game won't start or where BIOS files go. The answer comes from Mirmire's own notes and what's on your device (your consoles, emulators and missing BIOS files), lists the notes it used, and has a button to the Settings section that fixes it. Without an AI it shows the matching notes. With a cloud AI it sends your question, those notes and that short list about the device, never addresses, accounts or keys.
 
+<p align="center"><img src="screenshots/63b-ask-mirmire.jpg" alt="Ask Mirmire answering &quot;Where do BIOS files go?&quot;, with the note it used and a button to Settings › RetroArch" width="900"></p>
+
 | A page for how you play | A page for your home servers |
 |---|---|
 | ![Recently played, the EmuHub catalog, the play calendar, a speedrun record, Sky Clock and Vitals](screenshots/80-home-play-stats.jpg) | ![Uptime Kuma with eight monitors up, a Synology NAS and Proxmox](screenshots/88-home-servers.jpg) |
