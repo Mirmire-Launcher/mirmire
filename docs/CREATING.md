@@ -82,6 +82,8 @@ Tips:
 
 On dual-screen handhelds like the AYN Thor, the second screen shows the selected game's details. In the **Second screen** section you can give it its own wallpaper (1240×1080, or a looping video), choose what goes behind a game's details (the game's blurred art, your console backdrop, or just the wallpaper), how dark it is, and whether the clock shows when nothing is selected. A picture drawn for the small screen, like the art under a DS game, works well with **Just the wallpaper**.
 
+While a game runs on the other screen, the second one can show **Now playing**. Under **While a game runs** you can give it a wallpaper of its own, choose the game's picture, and leave out parts of it. Pick **Dual screen** and then **In a game** to see it.
+
 ### Console icons
 
 Icons work the same way in themes and icon packs. See [Making an icon pack](#making-an-icon-pack).

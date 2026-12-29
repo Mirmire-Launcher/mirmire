@@ -54,9 +54,10 @@ Put `plugin.json` at the top of the ZIP. A ZIP holding one folder with `plugin.j
 | `edgeToEdge` | Optional, for a Big Picture. `true` draws your page under a phone's camera cutout and the system bars too, so its background reaches every edge. See [Phones: the camera cutout and touch](#phones-the-camera-cutout-and-touch). |
 | `dialogs` | Optional, for a Big Picture. `"glass"` makes Mirmire's own popups over your page, such as Quick settings, search and a parent's PIN, see-through frosted glass with a bright rim instead of solid, to suit a Big Picture drawn as glass. The glass blurs what's behind it on Android 12 and later; elsewhere, and while Battery Saver turns blur off, it is more solid so text stays readable. An older Mirmire ignores it. |
 | `secondScreen` | Optional, for a Big Picture. A page of its own for a handheld's second screen, such as `"companion.html"`. See [A second screen of your own](#a-second-screen-of-your-own). An older Mirmire ignores it. |
+| `nowPlaying` | Optional, for a Big Picture. A page of its own for the second screen while a game runs on the other one. It may be the same file as `secondScreen`. See [A page beside the game](#a-page-beside-the-game). An older Mirmire ignores it. |
 | `icon` | Optional. A square picture of the plugin, shown beside its name in **Settings › Plugins**: a PNG, JPEG or WebP in the ZIP, 192×192 pixels is plenty. |
 | `sites` | Optional. Websites the plugin may open full screen inside Mirmire with `mirmire.openSite()`, as host names: `["example.com"]`. Needs the `internet` permission, and players see each one before they install. |
-| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`; `homecontext`, `mirmire.bigPicture.home()` and the `opening` sound need `11`; `soundtrack` needs `12`; `mirmire.bigPicture.sound()` and `pauseMusic()`, and `mirmire.games.download()`, `downloading()` and `cancelDownload()`, need `13`; `secondScreen` and `mirmire.bigPicture.post()` come with `14`, and need no `api` when you check for them. An older Mirmire then says the plugin needs a newer one. |
+| `api` | Optional. The `window.mirmire` version the plugin needs. Leave it out unless you use something new: `mirmire.openSite()` needs `2`; a Big Picture, `mirmire.games.art()`, `get()`, `play()` and `mirmire.systems` need `4`; `mirmire.system` needs `5`; `mirmire.http()` and `mirmire.servers` need `6`; `mirmire.socket()` and `selfSigned` need `7`; `mirmire.games.video()` and the `"spine"` and `"back"` artwork need `8`; `mirmire.games.manual()` needs `9`; `mirmire.bigPicture.screenEffect()` needs `10`; `homecontext`, `mirmire.bigPicture.home()` and the `opening` sound need `11`; `soundtrack` needs `12`; `mirmire.bigPicture.sound()` and `pauseMusic()`, and `mirmire.games.download()`, `downloading()` and `cancelDownload()`, need `13`; `secondScreen` and `mirmire.bigPicture.post()` come with `14`, and `nowPlaying` and `mirmire.nowPlaying()` with `15`; these need no `api` when you check for them. An older Mirmire then says the plugin needs a newer one. |
 | `settings` | Optional. A page for the widget's own options, such as choosing a pet. Players open it from **Widget options** in the widget's edit menu. |
 
 ### Tall and Full
@@ -490,6 +491,49 @@ mirmire.bigPicture.post({ type: "hello" });   // it loads after the main page: a
 - **A message to a page that isn't there is dropped,** as on a device with one screen. Keep the main page whole without it.
 - **Keep calling `mirmire.bigPicture.select(id)`** all the same: an older Mirmire, and one where the player turned the second screen off, use it.
 - Launching a DS, 3DS or Wii U game hands the second screen to the emulator, as always.
+
+### A page beside the game
+
+While a game runs on one screen, Mirmire's **Now playing** page shows on the other: the session, the achievements, the manual and the player's notes. From API 15 a Big Picture can draw that page too:
+
+```json
+"nowPlaying": "beside.html"
+```
+
+- **It shows when the player has During a game set to Now playing,** which is how game details start out. It takes the place of Mirmire's page, and of your `secondScreen` page until the game ends. Name the same file for both and it stays loaded: tell the two apart by whether `mirmire.nowPlaying()` is `null`.
+- **`mirmire.nowPlaying()`** is the play as it is now, or `null`. It needs the `library` permission, and `achievements` for the achievements. A `mirmire:nowplaying` event on `window` says something in it changed:
+
+```js
+{
+  game: { id, title, system, … },   // as from mirmire.games.recent()
+  startedAt: 1798578869000,         // when this play began, in milliseconds
+  playTimeMs: 5400000,              // played before this session
+  battery: "82% ⚡",                 // text to show, or null; ⚡ while charging
+  achievements: {                   // null without any, until they're known, or without the permission
+    total: 42, earned: 17,
+    where: "World 3-2, 5 lives",    // what RetroAchievements says the player is doing, or null
+    unlocked: [{ id, title, description, points, badge }],    // this session's, newest first
+    remaining: [{ id, title, description, points, badge }]    // badge is a picture's address
+  }
+}
+```
+
+```js
+function draw() {
+  const now = window.mirmire.nowPlaying?.();
+  if (!now) return;
+  title.textContent = now.game.title;
+  session.textContent = Math.floor((Date.now() - now.startedAt) / 60000) + " min";
+}
+window.addEventListener("mirmire:nowplaying", draw);
+setInterval(draw, 60000);
+draw();
+```
+
+- **Go easy on the processor.** The game needs it: no animation that never stops, and nothing drawn more often than it changes. Achievements are looked at about once a minute.
+- **It is played by touch,** and the controller stays with the game. `mirmire.games.manual()` opens the manual over your page.
+- **The player's notes are never given to plugins,** and a hidden game isn't named: `mirmire.nowPlaying()` is `null` for it.
+- A phone or tablet used as the second screen shows Mirmire's own page.
 
 ### Phones: the camera cutout and touch
 

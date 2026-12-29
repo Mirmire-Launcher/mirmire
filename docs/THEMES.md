@@ -142,7 +142,20 @@ For handhelds with two screens (AYN Thor, AYANEO Pocket DS, a Retroid with the D
 | `secondScreen.dim` | How much the wallpaper is darkened, `0` to `0.9` | `0.45` |
 | `secondScreen.idle` | When nothing is selected: `clock` (the clock and the Continue card) or `art` (just the wallpaper, for a picture made for the second screen) | `clock` |
 
-The second-screen wallpaper is used when the player has their background set to the theme's. Theme Studio's **Dual screen** preview shows both screens.
+While a game runs on the other screen, the second one can show **Now playing**. It follows the settings above, and can have a look of its own. An older Mirmire ignores these:
+
+| Key | Values | Default |
+| --- | --- | --- |
+| `assets.nowPlayingWallpaper` | An image behind Now playing, darkened by `secondScreen.dim`. Under 4 MB. | The second screen's wallpaper |
+| `secondScreen.nowPlaying.background` | `art`, `console` or `wallpaper`, as above | `wallpaper` with a Now playing wallpaper, otherwise `secondScreen.background` |
+| `secondScreen.nowPlaying.art` | The game's picture: `box`, `box3d`, `mix`, `screenshot`, `title`, `cart` or `fanart` | `box` |
+| `secondScreen.nowPlaying.hide` | A list of parts to leave out: `session` (time played), `where` (what RetroAchievements says the player is doing), `achievements` | Nothing |
+
+```json
+"secondScreen": { "nowPlaying": { "art": "cart", "hide": ["where"] } }
+```
+
+These wallpapers are used when the player has their background set to the theme's. Theme Studio's **Dual screen** preview shows both screens, with **In a game** for Now playing.
 
 ## Console icons
 
@@ -215,6 +228,7 @@ sounds/select.wav
 sounds/back.wav
 music/loop.ogg
 second-screen/wallpaper.png
+second-screen/now-playing.png
 ```
 
 ZIP the **contents** of the folder, not the folder itself, so `theme.json` is at the archive root. 

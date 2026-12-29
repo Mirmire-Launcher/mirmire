@@ -172,11 +172,14 @@ Open a game for its details. **Download & play** downloads it to the device, the
 - pick a different emulator for just this game;
 - change its RetroArch settings;
 - choose a performance mode;
-- read the game's **manual** or look at its **map**, when it has one (see below).
+- read the game's **manual** or look at its **map**, when it has one (see below);
+- keep **notes** (see below).
 
 **A download that isn't the game is refused.** When another server answers at a library's address, what it sends may be a web page instead of your game. Mirmire turns that away, along with an archive that isn't one or a file of the wrong size, and tells you to check the library's address in **Settings › Library**. If such a file is already on the device, **Play** says so instead of starting the emulator: download the game again.
 
 **Manuals and maps.** A book or map button appears on a game's page when one is found. Manuals open page by page, maps as one big image; zoom with the buttons or by pinching, and **Close** when done. They come from ScreenScraper, your `gamelist.xml` (`<manual>` and `<map>`), your artwork folder (`<console>/media/manuals/` and `media/maps/`), or ES-DE and LaunchBox on the device. A manual is kept on the device after the first time you open it. On a dual-screen handheld they open on the second screen too, so you can read while you play.
+
+**Notes.** **More › Notes** on a game's page keeps a note of your own for each game: a code, where you left off, what to try next. It's saved as you type, up to 4,000 characters, and included in [backups](#backups). With a second screen, your note is also one tap away while you play (see [While a game runs](#while-a-game-runs)).
 
 
 ![Offload on a game's page](../screenshots/44-game-offload.jpg)
@@ -305,7 +308,20 @@ Your controller always works the menu, never the second screen, even right after
 
 **Screen arrangement** tells Mirmire where the second screen is (below on the AYN Thor, AYANEO Pocket DS and Retroid Dual Screen add-on). Drag the second screen on the little map to its side of the main screen, or select the map, press **A** and use the D-pad. Moving between screens follows it, and **Swap screens** is taken into account.
 
-**DS, 3DS and Wii U games** need the second screen for themselves, so Mirmire leaves it free while you play them and comes back when you return. Set your emulator's dual-screen layout in the emulator itself (WatermelonDS, melonDS, Azahar, Cemu and DraStic have it). Other games leave the details up while you play.
+**DS, 3DS and Wii U games** need the second screen for themselves, so Mirmire leaves it free while you play them and comes back when you return. Set your emulator's dual-screen layout in the emulator itself (WatermelonDS, melonDS, Azahar, Cemu and DraStic have it). For other games, you choose what the second screen does (see below).
+
+### While a game runs
+
+**During a game** in **Settings › Layout › Dual screen** is what the second screen does while you play on the other one:
+
+- **Now playing**: how long you've played this time and in all, the clock and battery, and the achievements you've earned and have left, with this session's on top. RetroAchievements' own line about what you're doing shows too. Buttons open the game's manual, its map and your notes.
+- **Same as the menu**: game details or your widgets, as when no game runs.
+- **Leave it free**: Mirmire stays off it, for an emulator's own panel or another app.
+
+Until you choose, game details become **Now playing** and widgets stay. A game can have its own choice, under **More** on its page. DS, 3DS and Wii U games always get both screens. With **Swap screens** on, the game covers this view, so there is nothing to choose, unless you play on a TV.
+
+Tapping **Now playing** leaves the controller with the game, and so does reading your notes. **Typing** a note on the handheld's own second screen takes the controller with it: touch the game's screen once to have it back.
+
 
 **A clip-on screen or a TV?** Built-in screens are recognized on their own. The first time an external screen is connected, Mirmire asks what it is, and remembers the answer:
 
@@ -337,7 +353,9 @@ Have a spare phone, tablet or Android TV box? Put Mirmire on it too and it can b
 
 From then on it shows **Game details** for what's selected on the handheld, in the handheld's theme and look. If it doesn't have the handheld's theme, it gets a copy. Artwork kept on the handheld or a NAS comes through the handheld. **Play** there starts the game on the handheld, and **Details** opens it there. It keeps its screen on, reconnects by itself if Wi-Fi drops, and goes back to its own Mirmire when you close Mirmire on the handheld. Manuals and maps open only on the handheld. **Forget paired devices** in the same settings makes them ask again.
 
-**Themes** can dress the second screen too: its own wallpaper, what goes behind a game's details (the game's art, the console's backdrop, or just the wallpaper), how dark it is, and whether the clock shows when nothing is selected. Theme Studio has a dual-screen preview for this.
+**While you play,** it shows **Now playing** too, with the handheld's battery, and you can read and write the game's notes there. Typing on it leaves the handheld's controller with the game. If you set it to widgets, it keeps them. Connect it before you start the game: Mirmire then stays running behind the game to keep it up to date, and a **Second screen connected** notification shows on the handheld until you're back in Mirmire. One that connects during a game may lose the handheld.
+
+**Themes** can dress the second screen too: its own wallpaper, what goes behind a game's details (the game's art, the console's backdrop, or just the wallpaper), how dark it is, and whether the clock shows when nothing is selected. **Now playing** can have a wallpaper and a look of its own. Theme Studio has a dual-screen preview for this.
 
 | Both screens | A console | Widgets |
 |---|---|---|
@@ -798,7 +816,7 @@ Anything that replaces what's on the handheld asks there first: restoring a back
 **Settings › Sync & backup › Backups** saves Mirmire's setup, and what you've built up in it, to your storage:
 
 - **Setup:** settings, libraries (without passwords), emulator choices and emulators you added by hand, RetroArch settings, stick-light colors, imported themes, icon packs and widget plugins, your Home page widgets (widgets from other apps are left out), and switches such as Syncthing, the second screen, refresh rates and boot sequences.
-- **Your play:** favorites, play history and play sessions, play status, collections and which cheats are on.
+- **Your play:** favorites, play history and play sessions, play status, collections, your notes for each game and which cheats are on.
 - **Players:** each player with their own history and limits, and the parental rules.
 - **Plugins and AI:** plugin settings and the AI setup, and Home Assistant's address and actions.
 - **Big themes and icon packs** (over 40 MB, such as Homestead) are kept once in a `packs` folder beside the backups instead of in every one, and restored from there. If one can't be brought back, the restore says which, so you can get it from the store again.

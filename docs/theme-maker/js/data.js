@@ -143,6 +143,7 @@ export const LIMITS = {
   sound: { kind: "audio", maxBytes: 200 << 10 },
   music: { kind: "audio", maxBytes: 8 << 20, maxSec: 120 },
   secondWallpaper: { kind: "image", maxBytes: 4 << 20, minW: 720, minH: 540 },
+  nowWallpaper: { kind: "image", maxBytes: 4 << 20, minW: 720, minH: 540 },
   secondWallpaperVideo: { kind: "video", maxBytes: 30 << 20, minSec: 8, maxSec: 30 },
 };
 
