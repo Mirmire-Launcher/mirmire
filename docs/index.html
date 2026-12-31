@@ -1301,7 +1301,7 @@
     const HEADLINES = { "Library": "Every game, wherever it lives", "Game page": "One page for each game", "Emulators": "Emulators, set up for you",
       "Saves and devices": "Your progress follows you", "Home and widgets": "A home screen you build", "Dual screen": "Two screens, both put to work", "TV": "Made for the TV", "Theme Studio": "Design your own look, in your browser",
       "Family": "Right for the whole family", "Big Picture styles": "Plugins: Big Picture, nine more ways", "Homelab": "Plugins: your homelab, from the couch", "More plugins": "Plugins: widgets for how you play", "Controls and device": "Fits the device in your hands", "Achievements and extras": "And a few extras" };
-    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 29 plugins. Keep scrolling.`;
+    document.getElementById("fx-count").textContent = `${FEATURES.filter((g) => !g.plugins).reduce((n, g) => n + g.items.length, 0)} features in ${FEATURES.filter((g) => !g.plugins).length} groups, plus 30 plugins. Keep scrolling.`;
     const fxGroups = document.getElementById("fx-groups");
     FEATURES.forEach((g, gi) => {
       const shown = g.items.filter((it) => it[2]), rest = g.items.filter((it) => !it[2]);

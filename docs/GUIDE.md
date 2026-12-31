@@ -324,6 +324,8 @@ Your controller always works the menu, never the second screen, even right after
 - **Same as the menu**: game details or your widgets, as when no game runs.
 - **Leave it free**: Mirmire stays off it, for an emulator's own panel or another app.
 
+That's for games you start from Mirmire. Beside an app or game you open any other way, the second screen shows your widgets.
+
 Until you choose, game details become **Now playing** and widgets stay. A game can have its own choice, under **More** on its page. DS, 3DS and Wii U games always get both screens. With **Swap screens** on, the game covers this view, so there is nothing to choose, unless you play on a TV.
 
 Tapping **Now playing** leaves the controller with the game, and so does reading your notes or a guide. **Typing** a note, or a search in a guide, on the handheld's own second screen takes the controller with it: touch the game's screen once to have it back.

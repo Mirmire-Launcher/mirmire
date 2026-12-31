@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 SOURCES = [os.path.abspath(a) for a in sys.argv[1:]] or [os.path.join(os.path.dirname(ROOT), r) for r in ("mirmire-plugins", "special-theme-plugins")]
 REPO = "https://github.com/Mirmire-Launcher/mirmire-plugins"
+# The first Mirmire release with each plugin API, newest first.
+NEEDS = [(15, "1.6.30"), (14, "1.6.28"), (13, "1.6.27"), (11, "1.6.24"), (10, "1.6.5"), (9, "1.6.3"), (8, "1.3.9"), (6, "1.3.8")]
 
 
 def inline(md):
@@ -99,7 +101,7 @@ def detail(p):
         '<template id="t-%s"><div class="d-head"><img class="logo" src="images/plugins/%s/%s" alt="" width="72" height="72"><div>' % (p["id"], p["id"], p["icon"]) +
         '<h2>%s</h2><p class="d-meta"><span class="tag">%s%s</span>%s<span>%s</span></p></div></div>' % (
             html.escape(p["name"]), icon_use(CAT_ICON.get(p["cat"], "i-plug")), html.escape(p["cat"]),
-            '<span class="tag soft">Needs Mirmire %s</span>' % ("1.6.24" if p["api"] >= 12 else "1.3.8") if p["api"] >= 6 else "", html.escape(p["author"])) +
+            '<span class="tag soft">Needs Mirmire %s</span>' % next(v for a, v in NEEDS if p["api"] >= a) if p["api"] >= 6 else "", html.escape(p["author"])) +
         "<p class=\"d-intro\">%s</p>" % inline(p["intro"]) +
         '<ul class="caps">%s</ul>' % "".join("<li>%s%s</li>" % (icon_use("i-check"), html.escape(c)) for c in caps) +
         ('<div class="d-gallery">%s</div>' % gallery if gallery else "") +
