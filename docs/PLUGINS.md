@@ -505,6 +505,7 @@ While a game runs on one screen, Mirmire's **Now playing** page shows on the oth
 ```
 
 - **It shows when the player has During a game set to Now playing,** which is how game details start out. It takes the place of Mirmire's page, and of your `secondScreen` page until the game ends. Name the same file for both and it stays loaded: tell the two apart by whether `mirmire.nowPlaying()` is `null`.
+- **With only a `secondScreen` page,** that page stays up while a game runs, in place of Mirmire's Now playing.
 - **`mirmire.nowPlaying()`** is the play as it is now, or `null`. It needs the `library` permission, and `achievements` for the achievements. A `mirmire:nowplaying` event on `window` says something in it changed:
 
 ```js
