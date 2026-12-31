@@ -185,6 +185,7 @@ On Retroid and AYN handhelds, the stick lights follow the theme, the battery lev
 - **Arrange it your way:** drag and resize widgets by touch, or arrange them with a controller. Widgets sit on pages that fit the screen, side by side or stacked, and can turn by themselves. **Tall** and **Full** widgets fill a page from top to bottom.
 - **Pixel Pal** lives on your Home page, with hundreds of characters from OpenPets. It gets hungry, bored and sleepy, and cheers when you earn achievements.
 - **AI, if you want it:** turn it on in **Settings › AI** and Pixel Pal shares tips about the game you just played, chats when you're stuck and can float over the game. Use a free cloud AI (Gemini, Groq or OpenRouter) with your own key, your own server, or a model that runs offline on the device. Only game titles, consoles and what you type are sent.
+- **Live translation for Japanese games:** in a RetroArch game, hold **Select** and press **Y** to see what the screen says in one of 13 languages. The screen is read on the device, and only its text goes to your AI.
 - **Ask Mirmire:** in **Settings › AI**, ask why a game won't start or where BIOS files go. The answer comes from Mirmire's own notes and what's on your device (your consoles, emulators and missing BIOS files), lists the notes it used, and has a button to the Settings section that fixes it. Without an AI it shows the matching notes. With a cloud AI it sends your question, those notes and that short list about the device, never addresses, accounts or keys.
 
 <p align="center"><img src="screenshots/63b-ask-mirmire.jpg" alt="Ask Mirmire answering &quot;Where do BIOS files go?&quot;, with the note it used and a button to Settings › RetroArch" width="900"></p>
@@ -201,7 +202,7 @@ A whole catalog, one press to install from **Settings › Plugins › Store**. E
 
 | | Plugins |
 |---|---|
-| **Big Picture styles** | Game Wall · Crossbar · Ledger · Timeline · Shelves · Channel 3 · Frost · Homestead · Paper Tiger · Seaglass |
+| **Big Picture styles** | Game Wall · Crossbar · Ledger · Timeline · Shelves · Channel 3 · Frost · Porcelain · Homestead · Paper Tiger · Seaglass |
 | **Home servers** | RomM · Pi-hole and AdGuard Home · Home Assistant · Jellyfin · Plex · Synology and TrueNAS · Tailscale and Headscale · OpenWrt · Uptime Kuma · Proxmox · Sonarr and Radarr |
 | **How you play** | Play Calendar · Speedrun clock · Steam |
 | **Emulators** | EmuHub catalog · Native ports |
@@ -270,6 +271,7 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 | **Shelves** | A 3D room of shelves with your games in their boxes |
 | **Channel 3** | An old television: a pixel menu on a tube with scanlines, a channel for each console, and RetroArch games can start with the CRT effect |
 | **Frost** | Panes of clear glass over the game's artwork, and Mirmire's popups turn to glass too. The Frost theme matches it |
+| **[Porcelain](https://github.com/Mirmire-Launcher/mirmire-plugins#porcelain)** | A console's home menu: pages of glossy square tiles, your consoles as 3D models, and every game loaded into its console before it starts. The [Porcelain theme](https://github.com/Mirmire-Launcher/mirmire-themes#porcelain) matches it |
 | **Homestead** | A pixel-art farm with your consoles and games as garden plots, in your own season, light and weather, with its own music. The Homestead theme matches it |
 | **Paper Tiger** | A side-scrolling fighter down a neon street: consoles are shops, games are posters on the wall, and one strike starts a game. The Paper Tiger theme matches it |
 | **Seaglass** | A village by the sea in 3D: every console is a beach house on a boardwalk, and inside each your games stand on the shelves. Daylight, dusk and night follow your clock. The Seaglass theme matches it |
@@ -309,6 +311,7 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 ### 🪟 Two screens
 
 - **Dual-screen handhelds:** on the AYN Thor, AYANEO Pocket DS or a Retroid Dual Screen add-on, the second screen shows the selected game's art, description, achievements, manual and map, or your widgets.
+- **While you play,** the second screen shows **Now playing**: your session, the achievements you've earned and have left, the manual, the map, your own guides and notes for the game, and, for RetroArch games, buttons to save, load, pause, fast-forward, take a screenshot and quit. Or keep it the same as the menu, or leave it free for the emulator. A few games get a live page read from the game itself, first Harvest Moon (USA) on the Super Nintendo.
 - **A TV as the main screen:** plug your phone or handheld into a TV or monitor, and the menu and your games go to the TV while the handheld shows the selected game's details or your widgets. Mirmire asks the first time you connect a screen, and remembers.
 - **A spare phone, tablet or TV box as the second screen,** over Wi-Fi: with Mirmire on it, choose **Be a second screen**, allow it once on the handheld with the code it shows, and it follows what you select there, in the handheld's theme.
 - **Desktop modes:** on phones that open a desktop on the monitor (Motorola's Experience Hub, Samsung DeX), Mirmire and its games take the whole screen instead of a small window.

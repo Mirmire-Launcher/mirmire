@@ -3,7 +3,7 @@
 Everything Mirmire does, grouped the same way as its Settings.
 
 **Getting started:** [Install](#install) · [First-time setup](#first-time-setup) · [Adding your games](#adding-your-games) · [rclone (Google Drive, Dropbox, OneDrive)](#rclone-google-drive-dropbox-onedrive) · [RomM](#romm) · [Game streaming](#game-streaming-moonlight-and-steam-link)  
-**Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai)  
+**Playing:** [Browsing and playing](#browsing-and-playing) · [Home page and widgets](#home-page-and-widgets) · [Big Picture](#big-picture) · [Dual screen](#dual-screen) · [While a game runs](#while-a-game-runs) · [A TV as the main screen](#a-tv-as-the-main-screen) · [A phone or tablet as the second screen](#a-phone-or-tablet-as-the-second-screen) · [Controls](#controls) · [Your list and the quick menu](#your-list-and-the-quick-menu) · [Spotlight and play time](#spotlight-and-play-time) · [RetroAchievements](#retroachievements) · [AI](#ai) · [Live translation](#live-translation)  
 **Emulators:** [Emulators and RetroArch](#emulators-and-retroarch) · [Texture packs](#texture-packs) · [Patches: translations and romhacks](#patches-translations-and-romhacks) · [Cheats](#cheats) · [Save states](#save-states) · [Your screenshots](#your-screenshots) · [BIOS files](#bios-files) · [GPU drivers](#gpu-drivers) · [Performance modes and stick lights: one-time setup](#performance-modes-and-stick-lights-one-time-setup) · [Tools](#tools) · [Device report](#device-report)  
 **Your library:** [Library cleanup](#library-cleanup) · [Artwork](#artwork) · [Storage](#storage) · [Pack for a trip](#pack-for-a-trip)  
 **Sync and backup:** [Save sync](#save-sync) · [Continue on another device](#continue-on-another-device) · [Copy to another device](#copy-to-another-device) · [Play on another device](#play-on-another-device) · [Syncthing](#syncthing) · [Mirmire Dock](#mirmire-dock) · [Backups](#backups)  
@@ -172,11 +172,20 @@ Open a game for its details. **Download & play** downloads it to the device, the
 - pick a different emulator for just this game;
 - change its RetroArch settings;
 - choose a performance mode;
-- read the game's **manual** or look at its **map**, when it has one (see below).
+- read the game's **manual** or look at its **map**, when it has one (see below);
+- keep **notes** and add **guides** of your own (see below).
 
 **A download that isn't the game is refused.** When another server answers at a library's address, what it sends may be a web page instead of your game. Mirmire turns that away, along with an archive that isn't one or a file of the wrong size, and tells you to check the library's address in **Settings › Library**. If such a file is already on the device, **Play** says so instead of starting the emulator: download the game again.
 
 **Manuals and maps.** A book or map button appears on a game's page when one is found. Manuals open page by page, maps as one big image; zoom with the buttons or by pinching, and **Close** when done. They come from ScreenScraper, your `gamelist.xml` (`<manual>` and `<map>`), your artwork folder (`<console>/media/manuals/` and `media/maps/`), or ES-DE and LaunchBox on the device. A manual is kept on the device after the first time you open it. On a dual-screen handheld they open on the second screen too, so you can read while you play.
+
+**Notes.** **More › Notes** on a game's page keeps a note of your own for each game: a code, where you left off, what to try next. It's saved as you type, up to 4,000 characters, and included in [backups](#backups). With a second screen, your note is also one tap away while you play (see [While a game runs](#while-a-game-runs)).
+
+**Your own guides.** **More › Guides** on a game's page takes a walkthrough or FAQ you've saved: press **Add a file** and pick a text file or a PDF. Mirmire keeps its own copy (a text file up to 8 MB, a PDF up to 300 MB), so the file you added it from can go; **Remove** deletes only Mirmire's copy. A **Guide** button then shows on the game's page beside the manual and map (with more than one guide, it asks which), and Mirmire remembers how far you've read in each guide.
+
+- **Text guides** are fitted to the screen, and their tables and maps keep their shape. **Smaller letters** and **Larger letters** change the size for every guide, and **Search** finds a place, an item or a chapter, with arrows to the match before and the next one. With a controller, the D-pad scrolls and turns the page, **Y** searches, **L1** and **R1** turn the page or step through the matches, and **B** ends a search before it closes the guide.
+- **PDFs** open page by page like a manual, with **Zoom in** and **Zoom out**.
+- **On a dual-screen handheld** the guide opens on the second screen too, also while the game runs (see [While a game runs](#while-a-game-runs)). A phone or tablet used as the second screen doesn't show your guides.
 
 
 ![Offload on a game's page](../screenshots/44-game-offload.jpg)
@@ -253,7 +262,7 @@ In **Mirmire Zen**:
 
 Anyone can make a Big Picture of their own as a plugin, and you can use it in place of Mirmire's.
 
-- **Install one** from **Settings › Plugins › Store**, where Big Pictures are under the **Big Picture** heading (the first are **Game Wall**, a wall of covers; **Crossbar**, a bar of consoles crossed by a column of games over a moving wave; **Ledger**, plain rows of text; **Timeline**, your games in the order they came out; and **Shelves**, a room of wooden shelves with each console turning on its own stand and your games in their boxes, which you take down and open; **Homestead**, a farm that follows your seasons, clock and weather; **Paper Tiger**, a neon street to fight your way down, where every console is a shop and your games are posters on the wall; and **Seaglass**, a village by the sea in 3D, where every console is a beach house and your games are on the shelves inside), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
+- **Install one** from **Settings › Plugins › Store**, where Big Pictures are under the **Big Picture** heading (the first are **Game Wall**, a wall of covers; **Crossbar**, a bar of consoles crossed by a column of games over a moving wave; **Ledger**, plain rows of text; **Timeline**, your games in the order they came out; [**Porcelain**](https://github.com/Mirmire-Launcher/mirmire-plugins#porcelain), a console's home menu of glossy square tiles, with your consoles as 3D models and every game loaded into its console before it starts; and **Shelves**, a room of wooden shelves with each console turning on its own stand and your games in their boxes, which you take down and open; **Homestead**, a farm that follows your seasons, clock and weather; **Paper Tiger**, a neon street to fight your way down, where every console is a shop and your games are posters on the wall; and **Seaglass**, a village by the sea in 3D, where every console is a beach house and your games are on the shelves inside), or with **Add a plugin** for a ZIP. Mirmire shows what the plugin can do before it installs.
 - **Use it:** pick its name in **Settings › Layout › Big Picture style**, and turn on **Big Picture**.
 - **Its buttons are its own,** so look for its hints on screen. Two always belong to Mirmire: **Start** opens Mirmire's menu, with the volume, **All settings**, **Use Mirmire's Big Picture** (back to Mirmire's own style) and **Exit Big Picture**; and **L3** opens the quick menu. By touch, a **Menu** button appears in the top right corner when you touch the screen, and opens the same menu. Pressing B (or Back) three times quickly opens it too, whatever the plugin does.
 - **Sounds and music:** a plugin can bring its own menu sounds and background music. Where it doesn't, you hear your theme's. Either way, **Menu sounds** and **Background music** in Quick settings turn them on and off.
@@ -305,7 +314,37 @@ Your controller always works the menu, never the second screen, even right after
 
 **Screen arrangement** tells Mirmire where the second screen is (below on the AYN Thor, AYANEO Pocket DS and Retroid Dual Screen add-on). Drag the second screen on the little map to its side of the main screen, or select the map, press **A** and use the D-pad. Moving between screens follows it, and **Swap screens** is taken into account.
 
-**DS, 3DS and Wii U games** need the second screen for themselves, so Mirmire leaves it free while you play them and comes back when you return. Set your emulator's dual-screen layout in the emulator itself (WatermelonDS, melonDS, Azahar, Cemu and DraStic have it). Other games leave the details up while you play.
+**DS, 3DS and Wii U games** need the second screen for themselves, so Mirmire leaves it free while you play them and comes back when you return. Set your emulator's dual-screen layout in the emulator itself (WatermelonDS, melonDS, Azahar, Cemu and DraStic have it). For other games, you choose what the second screen does (see below).
+
+### While a game runs
+
+**During a game** in **Settings › Layout › Dual screen** is what the second screen does while you play on the other one:
+
+- **Now playing**: how long you've played this time and in all, the clock and battery, and the achievements you've earned and have left, with this session's on top. RetroAchievements' own line about what you're doing shows too. Buttons open the game's manual, its map, [your own guides](#browsing-and-playing) and your notes, and for a game in RetroArch, its [controls](#game-controls-on-the-second-screen). A [live translation](#live-translation) shows here as well, and a few games have a [live page](#live-game-pages).
+- **Same as the menu**: game details or your widgets, as when no game runs.
+- **Leave it free**: Mirmire stays off it, for an emulator's own panel or another app.
+
+Until you choose, game details become **Now playing** and widgets stay. A game can have its own choice, under **More** on its page. DS, 3DS and Wii U games always get both screens. With **Swap screens** on, the game covers this view, so there is nothing to choose, unless you play on a TV.
+
+Tapping **Now playing** leaves the controller with the game, and so does reading your notes or a guide. **Typing** a note, or a search in a guide, on the handheld's own second screen takes the controller with it: touch the game's screen once to have it back.
+
+#### Game controls on the second screen
+
+For a game that runs in RetroArch, **Controls** on Now playing opens six large buttons: **Save state**, **Load state**, **Pause**, **Fast-forward**, **Screenshot** and **Quit game**. They do what RetroArch's own hotkeys do, so they use its save slot, and **Quit game** brings you back to the game's page. **Load state** and **Quit game** want a second tap (**Tap again**), since what you just played would be lost. **Load state** is left out for a game with achievements while RetroArch is in [hardcore mode](#retroachievements). **Close** goes back to Now playing.
+
+The button only shows when Mirmire can reach RetroArch, one of two ways:
+
+- **RetroArch's nightly builds** (March 2026 and later) answer Mirmire's commands, and nothing else is needed. The Pause button then says **Resume** while the game is paused.
+- **The stable version** (1.22.2) doesn't answer them on Android. With [shell access](#performance-modes-and-stick-lights-one-time-setup), Mirmire presses RetroArch's keyboard shortcuts instead. That works only while RetroArch is in front on the other screen, never for DOS games (they take the keyboard themselves), and not when you've set RetroArch to take keyboard shortcuts only with a hotkey key held.
+
+Games in standalone emulators have no controls here. If a press gets no answer, Mirmire says so: use RetroArch's own menu for it.
+
+#### Live game pages
+
+For a few games, Now playing can show what's going on in the game itself, read from the game's memory about once a second while you play. Mirmire only reads; nothing in the game is changed. The first is **Harvest Moon (USA)** on the Super Nintendo: the day and season, your money, stamina, wood and cow feed, your cows and chickens, the affection of Maria, Ann, Nina, Ellen and Eve, what you've shipped, and a map of the farm that shows which crops are ready to pick, need water or are watered.
+
+The page shows by itself once you're in the game, under **In the game**; the tab beside it has the achievements, or what the game is about. It needs a nightly build of RetroArch (March 2026 or later), since the stable version doesn't answer on Android, and the game's file has to be named as that version is: `Harvest Moon (USA)`. A phone or tablet used as the second screen shows it too.
+
 
 **A clip-on screen or a TV?** Built-in screens are recognized on their own. The first time an external screen is connected, Mirmire asks what it is, and remembers the answer:
 
@@ -337,7 +376,9 @@ Have a spare phone, tablet or Android TV box? Put Mirmire on it too and it can b
 
 From then on it shows **Game details** for what's selected on the handheld, in the handheld's theme and look. If it doesn't have the handheld's theme, it gets a copy. Artwork kept on the handheld or a NAS comes through the handheld. **Play** there starts the game on the handheld, and **Details** opens it there. It keeps its screen on, reconnects by itself if Wi-Fi drops, and goes back to its own Mirmire when you close Mirmire on the handheld. Manuals and maps open only on the handheld. **Forget paired devices** in the same settings makes them ask again.
 
-**Themes** can dress the second screen too: its own wallpaper, what goes behind a game's details (the game's art, the console's backdrop, or just the wallpaper), how dark it is, and whether the clock shows when nothing is selected. Theme Studio has a dual-screen preview for this.
+**While you play,** it shows **Now playing** too, with the handheld's battery, and you can read and write the game's notes there. The game's [controls](#game-controls-on-the-second-screen), a [live translation](#live-translation) and a [live game page](#live-game-pages) work there as on a handheld's own second screen; your own guides don't show there. Typing on it leaves the handheld's controller with the game. If you set it to widgets, it keeps them. Connect it before you start the game: Mirmire then stays running behind the game to keep it up to date, and a **Second screen connected** notification shows on the handheld until you're back in Mirmire. One that connects during a game may lose the handheld.
+
+**Themes** can dress the second screen too: its own wallpaper, what goes behind a game's details (the game's art, the console's backdrop, or just the wallpaper), how dark it is, and whether the clock shows when nothing is selected. **Now playing** can have a wallpaper and a look of its own. Theme Studio has a dual-screen preview for this.
 
 | Both screens | A console | Widgets |
 |---|---|---|
@@ -397,7 +438,7 @@ To unlock achievements while you play, sign RetroArch in too, under **Unlock ach
 
 ## AI
 
-**Settings › AI** has **Ask Mirmire** at the top, and under it sets up the AI that Ask Mirmire, Pixel Pal and other plugins you allow use. Choose where it runs:
+**Settings › AI** has **Ask Mirmire** at the top, and under it sets up the AI that Ask Mirmire, Pixel Pal, [live translation](#live-translation) and other plugins you allow use. Choose where it runs:
 
 ![Settings › AI](../screenshots/63-settings-ai.jpg)
 
@@ -425,7 +466,21 @@ Type a question about setting up or playing, such as "Why won't my PlayStation g
 |---|---|
 | ![Pixel Pal welcomes you back](../screenshots/66-home-welcome.jpg) | ![Chat with Pixel Pal over a game](../screenshots/65-pal-chat.jpg) |
 
-Press **Test** to check it works. Only a game's title and console are sent for hints, plus what you type in a chat; never your files, accounts or keys. Your key stays on the device and isn't included in backups.
+Press **Test** to check it works. Only a game's title and console are sent for hints, plus what you type in a chat and, when you press live translation's button, the text on the screen (never the picture); never your files, accounts or keys. Your key stays on the device and isn't included in backups.
+
+### Live translation
+
+Playing a game that's in Japanese? Turn on **Translate Japanese games** under **Live translation** in **Settings › AI**. Then, in a game that runs in RetroArch, hold **Select** and press **Y** to see what the screen says in your language. Press it again to close.
+
+- **The screen is read on the device,** by a text reader that downloads once (31 MB) when you turn this on. Only the text it finds goes to the AI you chose above, never the picture; with a model on this device, nothing leaves it.
+- **Translate into** one of 13 languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Indonesian, Korean, Chinese (Simplified) or Chinese (Traditional). It starts as your device's language when that's on the list.
+- **Pause the game while you read** (on by default): the game waits from the press until you close the translation.
+- **Where it shows:** in a caption over the game. On a handheld with a second screen, or with a phone or tablet used as one, it goes to **Now playing** instead, with the original text beside it, and nothing covers the game. The last ten of the session stay in a list there; **Close** brings the achievements back, and a bar reopens the list. While notes, a manual or the controls cover Now playing, the caption shows over the game. Turn off **Use the second screen when there is one** to always have it over the game.
+- **The button** is Y held with RetroArch's hotkey button, which is Select unless you changed it in **Settings › RetroArch**. With no hotkey button set, Mirmire adds no shortcut: bind RetroArch's own AI service button.
+- **What it needs:** a device with a 64-bit ARM processor (nearly every handheld and phone), a controller, and an AI that's set up. The **Small** and **Medium** on-device models can't translate well enough: pick **Better** or **Best**, or a cloud AI. The row under the switch says what's missing.
+- **Limits:** translations can be wrong, most of all in games written without kanji. Upright text, as on signs and some title screens, isn't read. Games in standalone emulators aren't covered.
+- While a game runs, a **Live translation is ready** notification shows; it keeps Mirmire answering behind the game.
+- Turned off, **Delete the text reader** frees the 31 MB, and an AI service you had set up in RetroArch yourself is put back.
 
 ---
 
@@ -553,7 +608,7 @@ A game that plays in RetroArch has **More › Cheats** on its page when [libretr
 
 ### Save states
 
-A game with save states made in RetroArch shows them on its page under **Save states**: the **Resume point** first (where the game was when you last left it), then the rest, newest first. Each has RetroArch's picture of the moment and when it was made. To make one while playing, hold **Select** and press **R1**, or use RetroArch's menu › **Save State**.
+A game with save states made in RetroArch shows them on its page under **Save states**: the **Resume point** first (where the game was when you last left it), then the rest, newest first. Each has RetroArch's picture of the moment and when it was made. To make one while playing, hold **Select** and press **R1**, or use RetroArch's menu › **Save State**. On a handheld with a second screen, [the controls there](#game-controls-on-the-second-screen) save and load too.
 
 ![Save states](../screenshots/100-save-states.jpg)
 
@@ -590,6 +645,7 @@ If you played through RetroArch from another app (ES-DE, Daijishō…), **Bring 
 | Start | Quit to Mirmire |
 | R1 / L1 | Save / load state |
 | R2 | Fast-forward |
+| Y | [Live translation](#live-translation) (when on) |
 | L2 | Rewind (when on) |
 
 Holding **Start** also opens RetroArch's menu.
@@ -798,7 +854,7 @@ Anything that replaces what's on the handheld asks there first: restoring a back
 **Settings › Sync & backup › Backups** saves Mirmire's setup, and what you've built up in it, to your storage:
 
 - **Setup:** settings, libraries (without passwords), emulator choices and emulators you added by hand, RetroArch settings, stick-light colors, imported themes, icon packs and widget plugins, your Home page widgets (widgets from other apps are left out), and switches such as Syncthing, the second screen, refresh rates and boot sequences.
-- **Your play:** favorites, play history and play sessions, play status, collections and which cheats are on.
+- **Your play:** favorites, play history and play sessions, play status, collections, your notes for each game and which cheats are on.
 - **Players:** each player with their own history and limits, and the parental rules.
 - **Plugins and AI:** plugin settings and the AI setup, and Home Assistant's address and actions.
 - **Big themes and icon packs** (over 40 MB, such as Homestead) are kept once in a `packs` folder beside the backups instead of in every one, and restored from there. If one can't be brought back, the restore says which, so you can get it from the store again.
@@ -808,7 +864,7 @@ Anything that replaces what's on the handheld asks there first: restoring a back
 ![Backups](../screenshots/52-backups.jpg)
 
 - **Back up automatically:** once a day; the newest 10 backups of each device are kept.
-- **Restore a backup:** from this device or any other. Play history, players and collections are added to what the device has, never swapped for it. When it finishes, Mirmire lists what to enter again, because those are never in a backup: library passwords, the RetroAchievements and ScreenScraper sign-ins, AI keys, the Syncthing API key, the Home Assistant token, the Discord webhook, the parent PIN and players' PINs, and plugin sign-ins. Setup shows the same list under **Restore a backup**.
+- **Restore a backup:** from this device or any other. Play history, players and collections are added to what the device has, never swapped for it. When it finishes, Mirmire lists what to enter again, because those are never in a backup: library passwords, the RetroAchievements and ScreenScraper sign-ins, AI keys, the Syncthing API key, the Home Assistant token, the Discord webhook, the parent PIN and players' PINs, and plugin sign-ins. A plugin this device didn't have that uses the internet or your servers comes back switched off, and the restore says which: turn it on in **Settings › Plugins** once you've seen what it may do. Setup shows the same list under **Restore a backup**.
 - **Games that aren't listed yet:** on a new device, or while a library still waits for its password, favorites, history and choices for those games are kept and put back after the next library scan.
 - **Older versions:** a device on an older Mirmire restores the parts it knows and ignores the rest, so update both devices for a full restore.
 - **Include RetroArch's own settings** (on by default): also backs up `retroarch.cfg` and the core options, overrides and remaps in RetroArch's config folder. Anything tied to one device is left out: folder paths, video and audio drivers, controller button numbers and screen size. RetroArch's sign-in isn't included either. Restoring merges these into the device's own RetroArch setup. Settings sync doesn't change RetroArch's files; they only come back when you restore a backup.
