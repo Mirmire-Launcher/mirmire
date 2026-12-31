@@ -20,6 +20,7 @@ export const SCENES = [
   ["game", "Game page"],
   ["spotlight", "Spotlight"],
   ["settings", "Settings"],
+  ["playing", "In a game"], // dual screen only: Now playing on the second one
 ];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -321,6 +322,7 @@ export function render(theme, view, assets, fontFamily) {
   else if (scene === "games") body = gamesScene(t, view, assets);
   else if (scene === "game") body = gameScene(t, view, assets);
   else if (scene === "spotlight") body = spotlightScene(t, view, assets);
+  else if (scene === "playing") return playingScene(view);
   else body = settingsScene(t, view);
   const chrome = scene === "consoles" || scene === "games" || scene === "spotlight";
   const cut = [theme.style.cardKind === "cut" ? "cut" : "", theme.style.bezel ? "bezel" : "", theme.style.glass ? "glass" : "", theme.style.focus ? `f-${theme.style.focus}` : ""].join(" ");
@@ -336,11 +338,43 @@ export function render(theme, view, assets, fontFamily) {
   </div>`;
 }
 
+/** The game itself, which no theme touches: its screenshot, as an emulator shows it. */
+function playingScene(view) {
+  return `<div class="mock m-playing" style="width:${view.screen.w}px;height:${view.screen.h}px">${art(SAMPLE_GAMES[view.game] || SAMPLE_GAMES[0], "shot").replace(' loading="lazy"', "")}</div>`;
+}
+
+// Made-up achievements: the sample games' own aren't ours to show.
+const PLAYING = { where: "Stage 3, 2 lives left", earned: 8, total: 24,
+  unlocked: [["Third time lucky", "Finish stage 2 without losing a life", 10]],
+  remaining: [["Halfway there", "Reach stage 4", 5], ["Quick on your feet", "Finish any stage in under a minute", 10], ["Nothing missed", "Collect everything in stage 1", 25]] };
+
+/** Now playing, as in NowPlaying.kt: hidden parts leave their room to the rest. */
+function nowPlaying(g, second) {
+  const hide = second.nowHide, shot = ["mix", "screenshot", "title", "fanart"].includes(second.nowArt);
+  const row = ([title, text, points], fresh) => `<div class="s2-ach ${fresh ? "new" : ""}"><span class="s2-badge">${icon("trophy", 24)}</span><div><b>${esc(title)}</b><span class="m-muted">${esc(text)}</span></div><em>${points} pts</em></div>`;
+  const kicker = (t) => `<div class="m-kicker" style="color:var(--primary)">${t}</div>`;
+  return `<div class="s2-pad s2-now">
+    <div class="s2-now-head"><span class="s2-now-art ${shot ? "shot" : ""}">${art(g, shot ? "shot" : "box").replace(' loading="lazy"', "")}</span>
+      <div class="s2-now-name">${kicker(`NOW PLAYING · ${esc((SYSTEM[g.system]?.[1] || "").toUpperCase())}`)}<div class="s2-now-title">${esc(g.title)}</div></div>
+      <div class="s2-now-time"><b>9:41</b><span class="m-muted">82%</span></div></div>
+    ${hide.includes("session") ? "" : `<div class="s2-facts"><div><b>24 min</b><span class="m-muted">This session</span></div><div><b>3 h 10 min</b><span class="m-muted">Total</span></div></div>`}
+    <div class="s2-now-side">
+      ${hide.includes("where") ? "" : `<div class="s2-where">${PLAYING.where}</div>`}
+      ${hide.includes("achievements") ? "" : `<div class="s2-count">${PLAYING.earned} of ${PLAYING.total} achievements</div>
+      <div class="s2-bar"><span style="width:${PLAYING.earned / PLAYING.total * 100}%"></span></div>
+      ${kicker("UNLOCKED THIS SESSION")}${PLAYING.unlocked.map((a) => row(a, true)).join("")}
+      ${kicker("STILL TO EARN")}${PLAYING.remaining.map((a) => row(a, false)).join("")}`}
+    </div>
+    <div class="m-actions"><button class="m-tile m-action" data-sfx="select">${icon("note", 20)}<span>Notes</span></button></div>
+  </div>`;
+}
+
 /**
  * The second screen of a dual-screen handheld, following what's selected on the main one: a console on Consoles,
  * a game on Games and the game page, nothing (the clock) on Settings. Mirrors SecondScreenUi.kt.
- * second: { background: "art"|"console"|"wallpaper", dim: 0–90, idle: "clock"|"art" }
- * assets also needs secondWall() → {url, video} and consoleArt(id) → {url, video} | null.
+ * second: { background: "art"|"console"|"wallpaper", dim: 0–90, idle: "clock"|"art", nowBackground: ""|a background,
+ *   nowArt: a picture's name, nowHide: ["session", "where", "achievements"] }, the last three for a game running (Now playing).
+ * assets also needs nowWall() → {url} | null, secondWall() → {url, video} and consoleArt(id) → {url, video} | null.
  */
 export function renderSecond(theme, view, assets, fontFamily, second) {
   const c = resolveColors(theme);
@@ -349,7 +383,8 @@ export function renderSecond(theme, view, assets, fontFamily, second) {
   const media = (m, cls = "m-wall", extra = "") => m.video
     ? `<video class="${cls}" src="${m.url}" autoplay muted loop playsinline ${extra}></video>` : `<img class="${cls}" src="${m.url}" alt="" ${extra}>`;
   const dim = second.dim / 100;
-  const wall = assets.secondWall();
+  const ownWall = view.scene === "playing" ? assets.nowWall() : null;
+  const wall = ownWall || assets.secondWall();
   let layers = wall
     ? `${media(wall)}<div class="m-wall" style="background:linear-gradient(180deg, ${css(bg, dim * 0.6)}, ${css(bg, Math.min(dim * 0.6 + 0.25, 0.97))})"></div>`
     : `<div class="m-wall" style="background:linear-gradient(180deg, ${css(c.primary, 0.2)}, ${bg})"></div>`;
@@ -391,6 +426,13 @@ export function renderSecond(theme, view, assets, fontFamily, second) {
         <div class="m-actions" style="margin-top:10px">${playButton(true)}<button class="m-tile m-action" data-sfx="select">${icon("info", 20)}<span>Details</span></button></div>
       </div>
     </div>`;
+  } else if (scene === "playing") {
+    const g = SAMPLE_GAMES[view.game] || SAMPLE_GAMES[0];
+    // A wallpaper made for this page isn't covered by the game's, unless the theme asks for that.
+    const behind = second.nowBackground || (ownWall ? "wallpaper" : second.background);
+    if (behind === "art") layers += artLayer(g);
+    else if (behind === "console") layers += consoleLayer(g.system) || artLayer(g);
+    body = nowPlaying(g, second);
   } else if (second.idle === "clock") {
     const g = SAMPLE_GAMES[0];
     body = `<div class="s2-pad s2-idle">

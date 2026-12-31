@@ -8,7 +8,10 @@ import * as plug from "./plugin.js";
 
 /* ============================== state ============================== */
 
-const blankSecond = () => ({ background: "art", dim: 45, idle: "clock" });
+// now*: Now playing, the second screen's page while a game runs on the other one. nowBackground "" follows the rest.
+const blankSecond = () => ({ background: "art", dim: 45, idle: "clock", nowBackground: "", nowArt: "box", nowHide: [] });
+const NOW_ART = [["box", "Box"], ["box3d", "3D box"], ["cart", "Cartridge"], ["mix", "Mix"], ["screenshot", "Screenshot"], ["title", "Title screen"], ["fanart", "Fan art"]];
+const NOW_PARTS = [["session", "Time played"], ["where", "What you're doing"], ["achievements", "Achievements"]];
 const blankStyle = () => ({ cardKind: "rounded", cardRadius: 12, cardBorder: "", borderWidth: 1, focusW: 3, font: "", headerStyle: "PLAIN", navigation: "" });
 
 function blankProject(mode = "theme") {
@@ -16,7 +19,7 @@ function blankProject(mode = "theme") {
     mode, name: "", id: "", idTouched: false, author: "", dark: true, bigPicture: "",
     colors: {}, style: blankStyle(),
     fontFile: null, wallpaper: null, wallpaperVideo: null,
-    secondWallpaper: null, secondWallpaperVideo: null, second: blankSecond(),
+    secondWallpaper: null, secondWallpaperVideo: null, nowWallpaper: null, second: blankSecond(),
     icons: {}, backgrounds: {}, backgroundVideos: {}, sounds: {}, music: [],
     seed: "#FFD18A", mood: "deep", harmony: "analogous",
     plugin: plug.blankPlugin(),
@@ -149,13 +152,13 @@ async function deleteDraft() {
 }
 
 function walkRecs(fn) {
-  for (const k of ["fontFile", "wallpaper", "wallpaperVideo", "secondWallpaper", "secondWallpaperVideo"]) if (P[k]) fn(P[k], k);
+  for (const k of ["fontFile", "wallpaper", "wallpaperVideo", "secondWallpaper", "secondWallpaperVideo", "nowWallpaper"]) if (P[k]) fn(P[k], k);
   for (const bag of ["icons", "backgrounds", "backgroundVideos", "sounds"]) for (const [id, r] of Object.entries(P[bag])) if (r) fn(r, `${bag}.${id}`);
   P.music.forEach((r, i) => r && fn(r, `music.${i}`));
   for (const [name, r] of Object.entries(P.plugin?.files || {})) if (r) fn(r, `pfile.${name}`);
 }
 function pruneMissing() {
-  for (const k of ["fontFile", "wallpaper", "wallpaperVideo", "secondWallpaper", "secondWallpaperVideo"]) if (P[k] && !P[k].blob) P[k] = null;
+  for (const k of ["fontFile", "wallpaper", "wallpaperVideo", "secondWallpaper", "secondWallpaperVideo", "nowWallpaper"]) if (P[k] && !P[k].blob) P[k] = null;
   for (const bag of ["icons", "backgrounds", "backgroundVideos", "sounds"]) for (const [id, r] of Object.entries(P[bag])) if (!r?.blob) delete P[bag][id];
   P.music = P.music.filter((r) => r?.blob);
   P.plugin = Object.assign(plug.blankPlugin(), P.plugin || {});
@@ -194,6 +197,7 @@ function packPaths() {
   if (P.wallpaperVideo) add("wallpaperVideo", `wallpaper.${P.wallpaperVideo.ext}`, P.wallpaperVideo);
   if (P.secondWallpaper) add("secondWallpaper", `second-screen/wallpaper.${P.secondWallpaper.ext}`, P.secondWallpaper);
   if (P.secondWallpaperVideo) add("secondWallpaperVideo", `second-screen/wallpaper.${P.secondWallpaperVideo.ext}`, P.secondWallpaperVideo);
+  if (P.nowWallpaper) add("nowWallpaper", `second-screen/now-playing.${P.nowWallpaper.ext}`, P.nowWallpaper);
   if (P.fontFile) add("font", `fonts/${safe(P.fontFile.name)}`, P.fontFile);
   for (const [id, r] of Object.entries(P.icons)) add(`icons/${id}`, `icons/${id}.${r.ext}`, r);
   for (const [id, r] of Object.entries(P.backgrounds)) add(`backgrounds/${id}`, `backgrounds/${id}.${r.ext}`, r);
@@ -238,11 +242,17 @@ function manifest() {
   if (mus.length) assets.music = mus;
   if (one("secondWallpaper")) assets.secondScreenWallpaper = one("secondWallpaper");
   if (one("secondWallpaperVideo")) assets.secondScreenWallpaperVideo = one("secondWallpaperVideo");
+  if (one("nowWallpaper")) assets.nowPlayingWallpaper = one("nowWallpaper");
   const sec = P.second, def = blankSecond();
   const secondScreen = {};
   if (sec.background !== def.background) secondScreen.background = sec.background;
   if (sec.dim !== def.dim) secondScreen.dim = sec.dim / 100;
   if (sec.idle !== def.idle) secondScreen.idle = sec.idle;
+  const now = {};
+  if (sec.nowBackground) now.background = sec.nowBackground;
+  if (sec.nowArt !== def.nowArt) now.art = sec.nowArt;
+  if (sec.nowHide.length) now.hide = sec.nowHide;
+  if (Object.keys(now).length) secondScreen.nowPlaying = now;
   const bigPicture = (P.bigPicture || "").trim();
   return { id: P.id, name: P.name, ...(P.author ? { author: P.author } : {}), version: 1, dark: P.dark,
     ...(ID_RE.test(bigPicture) ? { bigPicture } : {}), colors, style, assets,
@@ -311,6 +321,8 @@ const previewAssets = {
       : P.secondWallpaper ? { url: urlOf(P.secondWallpaper) } : P.secondWallpaperVideo ? { url: urlOf(P.secondWallpaperVideo), video: true } : null;
     return own || this.backdrop(null);
   },
+  /** Now playing's own wallpaper: null when it uses the second screen's. */
+  nowWall: () => (P.mode === "theme" && P.nowWallpaper ? { url: urlOf(P.nowWallpaper) } : null),
   /** Only the theme's own art for a console: null when it has none. */
   consoleArt(id) {
     if (P.mode !== "theme") return null;
@@ -413,6 +425,7 @@ function setFrame(frame) {
   dev.classList.toggle("flat", view.frame === "flat");
   dev.classList.toggle("dual", view.frame === "dual" && P.mode !== "plugin");
   $("#frame").value = view.frame;
+  drawScenes();
   drawPreview();
 }
 
@@ -656,7 +669,18 @@ const PANELS = {
       <div class="field"><span>Darken the wallpaper</span><div class="slider"><input type="range" min="0" max="90" value="${sec.dim}" data-second-dim><output>${sec.dim}%</output></div></div>
       <h3>When nothing is selected</h3>
       ${chips("idle", [["clock", "Clock and Continue"], ["art", "Just the wallpaper"]])}
-      <p class="hint">"Just the wallpaper" suits a picture made for the second screen, like the art under a DS game.</p>`;
+      <p class="hint">"Just the wallpaper" suits a picture made for the second screen, like the art under a DS game.</p>
+      <h3>While a game runs</h3>
+      <p class="hint">With a game on the main screen, the second one shows Now playing: the session, the achievements and the player's notes. Pick <b>In a game</b> above the preview to see it.</p>
+      <div class="stack">
+        ${dropSlot("nowWallpaper", "Now playing wallpaper", "1240×1080 PNG, WebP or JPEG, under 4 MB", P.nowWallpaper, acc(IMAGES))}
+      </div>
+      <p class="hint">Without one, it uses the second screen's wallpaper.</p>
+      <div class="field"><span>Behind it</span>${chips("nowBackground", [["", "Automatic"], ["art", "Game artwork"], ["console", "Console backdrop"], ["wallpaper", "Just the wallpaper"]])}</div>
+      <p class="hint">Automatic shows a Now playing wallpaper on its own. Without one, it does the same as behind a game's details.</p>
+      <div class="field"><span>The game's picture</span>${chips("nowArt", NOW_ART)}</div>
+      <p class="hint">The sample games here have only a box and a screenshot. A game without the picture you choose shows another of its own.</p>
+      <div class="field"><span>Show</span><div class="chips">${NOW_PARTS.map(([k, l]) => `<button class="chip ${sec.nowHide.includes(k) ? "" : "on"}" aria-pressed="${!sec.nowHide.includes(k)}" data-now-part="${k}">${l}</button>`).join("")}</div></div>`;
   },
 
   consoles() {
@@ -780,6 +804,7 @@ function limitFor(key, kind) {
   if (key === "wallpaperVideo") return "wallpaperVideo";
   if (key === "secondWallpaper") return "secondWallpaper";
   if (key === "secondWallpaperVideo") return "secondWallpaperVideo";
+  if (key === "nowWallpaper") return "nowWallpaper";
   const bag = key.split(".")[0];
   if (bag === "icons") return "icon";
   if (bag === "backgrounds") return kind === "video" ? "backgroundVideo" : "background";
@@ -912,9 +937,16 @@ async function importEntries(entries, label) {
     await take(a.wallpaperVideo, "wallpaperVideo");
     if (a.secondScreenWallpaper) await take(a.secondScreenWallpaper, kindOf(a.secondScreenWallpaper) === "video" ? "secondWallpaperVideo" : "secondWallpaper");
     await take(a.secondScreenWallpaperVideo, "secondWallpaperVideo");
-    const ss = m.secondScreen || {};
+    if (kindOf(a.nowPlayingWallpaper || "") === "image") await take(a.nowPlayingWallpaper, "nowWallpaper");
+    const ss = m.secondScreen || {}, now = ss.nowPlaying || {};
+    // As the app reads them: "box3d", "box-3d" and "BOX_3D" are the same.
+    const plain = (v) => String(v ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const hidden = (Array.isArray(now.hide) ? now.hide : []).map(plain);
     P.second = { background: ["art", "console", "wallpaper"].includes(ss.background) ? ss.background : "art",
-      dim: typeof ss.dim === "number" ? Math.round(Math.min(0.9, Math.max(0, ss.dim)) * 100) : 45, idle: ss.idle === "art" ? "art" : "clock" };
+      dim: typeof ss.dim === "number" ? Math.round(Math.min(0.9, Math.max(0, ss.dim)) * 100) : 45, idle: ss.idle === "art" ? "art" : "clock",
+      nowBackground: ["art", "console", "wallpaper"].includes(now.background) ? now.background : "",
+      nowArt: NOW_ART.some(([k]) => k === plain(now.art)) ? plain(now.art) : "box",
+      nowHide: NOW_PARTS.map(([k]) => k).filter((k) => hidden.includes(k)) };
     for (const [id, p] of Object.entries(a.systemIcons || {})) if (SYSTEM[id]) await take(p, `icons.${id}`);
     for (const [id, p] of Object.entries(a.systemBackgrounds || {})) if (SYSTEM[id]) await take(p, `backgrounds.${id}`);
     for (const [id, p] of Object.entries(a.systemBackgroundVideos || {})) if (SYSTEM[id]) await take(p, `backgrounds.${id}`);
@@ -1191,7 +1223,9 @@ function previewClick(e) {
 }
 
 function drawScenes() {
-  $("#scenes").innerHTML = SCENES.map(([id, l]) => `<button class="${view.scene === id ? "on" : ""}" data-scene="${id}">${l}</button>`).join("");
+  // A game running is only worth seeing for what the second screen does beside it.
+  if (view.scene === "playing" && view.frame !== "dual") view.scene = "game";
+  $("#scenes").innerHTML = SCENES.filter(([id]) => id !== "playing" || view.frame === "dual").map(([id, l]) => `<button class="${view.scene === id ? "on" : ""}" data-scene="${id}">${l}</button>`).join("");
 }
 
 function key(e) {
@@ -1233,7 +1267,7 @@ function key(e) {
     else if (view.scene === "game") playSound("launch");
     else playSound("select");
   } else if (k === "Escape" || k === "Backspace") {
-    const back = { games: "consoles", game: "games", settings: "consoles", spotlight: "consoles" }[view.scene];
+    const back = { games: "consoles", game: "games", settings: "consoles", spotlight: "consoles", playing: "game" }[view.scene];
     if (!back) return playSound("edge");
     view.scene = back; playSound("back");
   } else if (k === "q" || k === "e") {
@@ -1294,7 +1328,14 @@ function wire() {
       const [k, v] = d("[data-second]").dataset.second.split(":");
       P.second[k] = v;
       if (view.frame !== "dual") setFrame("dual");
-      view.scene = k === "idle" ? "settings" : "game"; drawScenes();
+      view.scene = k === "idle" ? "settings" : k.startsWith("now") ? "playing" : "game"; drawScenes();
+      return redraw();
+    }
+    if (d("[data-now-part]")) {
+      const part = d("[data-now-part]").dataset.nowPart, hide = P.second.nowHide;
+      P.second.nowHide = NOW_PARTS.map(([k]) => k).filter((k) => (k === part ? !hide.includes(k) : hide.includes(k)));
+      if (view.frame !== "dual") setFrame("dual");
+      view.scene = "playing"; drawScenes();
       return redraw();
     }
     if (d("[data-stockwall]")) {
@@ -1474,8 +1515,8 @@ async function boot() {
   if (q.get("start")) {
     const [kind, arg] = q.get("start").split(":");
     await startFrom(kind, arg);
-    if (q.get("scene")) { view.scene = q.get("scene"); drawScenes(); }
     if (q.get("frame")) setFrame(q.get("frame"));
+    if (q.get("scene")) { view.scene = q.get("scene"); drawScenes(); }
     if (q.get("glyphs") && GLYPHS[q.get("glyphs")]) { view.glyphs = q.get("glyphs"); $("#glyphs").value = view.glyphs; }
     if (q.get("screen") && SCREENS[q.get("screen")]) { view.screen = SCREENS[q.get("screen")]; $("#screenSize").value = q.get("screen"); }
     if (q.get("section")) section = q.get("section");
