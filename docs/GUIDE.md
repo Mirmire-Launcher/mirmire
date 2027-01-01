@@ -330,6 +330,10 @@ Until you choose, game details become **Now playing** and widgets stay. A game c
 
 Tapping **Now playing** leaves the controller with the game, and so does reading your notes or a guide. **Typing** a note, or a search in a guide, on the handheld's own second screen takes the controller with it: touch the game's screen once to have it back.
 
+| Now playing | Its controls |
+|---|---|
+| ![Now playing on the second screen: the game, this session's time and the total, what it's about, and buttons for its controls and notes](../screenshots/60-now-playing.jpg) | ![Controls for the game being played: save state, load state, pause, fast-forward, screenshot and quit](../screenshots/60b-game-controls.jpg) |
+
 #### Game controls on the second screen
 
 For a game that runs in RetroArch, **Controls** on Now playing opens six large buttons: **Save state**, **Load state**, **Pause**, **Fast-forward**, **Screenshot** and **Quit game**. They do what RetroArch's own hotkeys do, so they use its save slot, and **Quit game** brings you back to the game's page. **Load state** and **Quit game** want a second tap (**Tap again**), since what you just played would be lost. **Load state** is left out for a game with achievements while RetroArch is in [hardcore mode](#retroachievements). **Close** goes back to Now playing.

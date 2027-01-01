@@ -324,6 +324,8 @@ A full-screen, controller-first home that switches on by itself when you dock. P
 | ![Dual screen](screenshots/57-dual-screen.jpg) | ![The game's page on a monitor, its details on the phone](screenshots/77-tv-main-screen.jpg) |
 | **Connecting a screen** | **Widgets on the second screen** |
 | ![Mirmire asking what a connected screen is: TV, TV as main, or Second screen](screenshots/78-screen-question.jpg) | ![Widgets on the second screen](screenshots/59-second-screen-widgets.jpg) |
+| **Now playing, beside the game** | **Controls for the game** |
+| ![Now playing on the second screen: the game, this session's time and the total, what it's about, and buttons for its controls and notes](screenshots/60-now-playing.jpg) | ![Controls for the game being played: save state, load state, pause, fast-forward, screenshot and quit](screenshots/60b-game-controls.jpg) |
 
 ## 🖥️ Mirmire Dock: your library on your computer
 
