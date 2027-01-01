@@ -49,13 +49,20 @@ for SRC, block in [(src, b) for src in SOURCES for b in re.split(r"(?m)^## ", op
         order.append(cat)
     blurb = body.strip().split("\n\n")[0]
     for pid, name, anchor, what, can in rows:
-        m = re.search(r'(?ms)^<a id="%s"></a>\n+### [^\n]*\n\n([^\n]*)\n\n(.*?)\n\n<sub>\[Back to the top\]' % re.escape(anchor), body)
-        section = m[2] if m else ""
+        m = re.search(r'(?ms)^<a id="%s"></a>\n+### [^\n]*\n\n([^\n]*)\n\n(.*?)(?=\n+<sub>\[Back to the top\]|\n+<a id="|\n### |\Z)' % re.escape(anchor), body)
+        if not m:
+            sys.exit("%s: no section for %s (#%s) in the README" % (SRC, name, anchor))
+        section = m[2]
         shots = re.findall(r"!\[([^\]]*)\]\((screenshots/[^)]+)\)", section)
         paras = [p for p in section.split("\n\n") if p.strip() and not p.lstrip().startswith(("!", "|", "<", "-", "#"))]
         manifest = json.load(open(os.path.join(SRC, "plugins", pid, "plugin.json")))
         plugins.append(dict(src=SRC, open=SRC == SOURCES[0], id=pid, name=name, anchor=anchor, cat=cat, blurb=blurb, what=what, can=can, shots=shots,
                             intro=paras[0] if paras else what, api=manifest.get("api", 1), author=manifest.get("author", ""), icon=manifest.get("icon", "icon.png")))
+
+# Nothing is replaced unless every picture is there.
+missing = [f for p in plugins for f in [os.path.join(p["src"], "plugins", p["id"], p["icon"])] + [os.path.join(p["src"], path) for _, path in p["shots"]] if not os.path.isfile(f)]
+if missing:
+    sys.exit("Missing pictures:\n" + "\n".join(missing))
 
 # Pictures, next to the site's own.
 out_img = os.path.join(DOCS, "images", "plugins")
